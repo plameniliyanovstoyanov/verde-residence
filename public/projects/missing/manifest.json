@@ -1,0 +1,161 @@
+{
+  "projectId": "missing",
+  "title": "Missing asset",
+  "demo": true,
+  "disclaimer": "Intentional missing model for the error state.",
+  "models": {
+    "apartment-block": "/assets/models/apartment-block.glb",
+    "pencil-building": "/assets/models/pencil-building.glb",
+    "korean-villa-block": "/assets/models/korean-villa-block.glb",
+    "mixed-tenant-block": "/assets/models/mixed-tenant-block.glb",
+    "village-house": "/assets/models/village-house.glb",
+    "corner-shop-block": "/assets/models/corner-shop-block.glb",
+    "olive-tree": "/assets/models/olive-tree.glb",
+    "ginkgo-tree": "/assets/models/ginkgo-tree.glb",
+    "red-rose-bush": "/assets/models/red-rose-bush.glb",
+    "hazel-shrub": "/assets/models/hazel-shrub.glb",
+    "estate-car": "/assets/models/estate-car.glb",
+    "pickup-truck": "/assets/models/pickup-truck.glb",
+    "hatchback": "/assets/models/hatchback.glb",
+    "city-taxi": "/assets/models/city-taxi.glb",
+    "suv": "/assets/models/suv.glb",
+    "four-lane-city-road-12-m": "/assets/models/four-lane-city-road-12-m.glb",
+    "city-sidewalk-guard-fence-12-m": "/assets/models/city-sidewalk-guard-fence-12-m.glb",
+    "casual-walker": "/assets/models/casual-walker.glb",
+    "dog-walker": "/assets/models/dog-walker.glb",
+    "city-street-lamp": "/assets/models/city-street-lamp.glb",
+    "concrete-planter": "/assets/models/concrete-planter.glb",
+    "wooden-interior-door": "/assets/models/wooden-interior-door.glb",
+    "refrigerator": "/assets/models/refrigerator.glb",
+    "kitchen-base-units": "/assets/models/kitchen-base-units.glb",
+    "kitchen-base-unit-sink": "/assets/models/kitchen-base-unit-sink.glb",
+    "kitchen-wall-units": "/assets/models/kitchen-wall-units.glb",
+    "oak-kitchen-open-shelf": "/assets/models/oak-kitchen-open-shelf.glb",
+    "ribbed-white-vase": "/assets/models/ribbed-white-vase.glb",
+    "dining-table": "/assets/models/dining-table.glb",
+    "dining-chair": "/assets/models/dining-chair.glb",
+    "green-enamel-pendant-lamp": "/assets/models/green-enamel-pendant-lamp.glb",
+    "tv-stand": "/assets/models/tv-stand.glb",
+    "sofa": "/assets/models/sofa.glb",
+    "rag-rug": "/assets/models/rag-rug.glb",
+    "coffee-table": "/assets/models/coffee-table.glb",
+    "tall-stoneware-vase": "/assets/models/tall-stoneware-vase.glb",
+    "upright-book-row": "/assets/models/upright-book-row.glb",
+    "armchair": "/assets/models/armchair.glb",
+    "floor-lamp": "/assets/models/floor-lamp.glb",
+    "bird-of-paradise-plant": "/assets/models/bird-of-paradise-plant.glb",
+    "snake-plant-in-concrete-pot": "/assets/models/snake-plant-in-concrete-pot.glb",
+    "oak-framed-abstract-print": "/assets/models/oak-framed-abstract-print.glb",
+    "framed-abstract-print": "/assets/models/framed-abstract-print.glb",
+    "sheer-linen-curtains-open": "/assets/models/sheer-linen-curtains-open.glb",
+    "double-bed": "/assets/models/double-bed.glb",
+    "nightstand": "/assets/models/nightstand.glb",
+    "table-lamp": "/assets/models/table-lamp.glb",
+    "wardrobe": "/assets/models/wardrobe.glb",
+    "bathtub": "/assets/models/bathtub.glb",
+    "toilet": "/assets/models/toilet.glb",
+    "bathroom-vanity": "/assets/models/bathroom-vanity.glb",
+    "round-bath-rug": "/assets/models/round-bath-rug.glb",
+    "folded-towel-stack": "/assets/models/folded-towel-stack.glb",
+    "leaning-oak-floor-mirror": "/assets/models/leaning-oak-floor-mirror.glb",
+    "missing-block": "/assets/models/does-not-exist.glb"
+  },
+  "building": {
+    "model": "missing-block",
+    "rotationY": 0,
+    "storeys": [
+      {
+        "id": "F01",
+        "index": 1
+      }
+    ]
+  },
+  "lighting": {
+    "day": {
+      "url": "/assets/skies/scattered-cumulus.jpg",
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "color": "#ffffff",
+      "intensity": 1,
+      "windowGlow": 0.2,
+      "fog": "#cccccc"
+    },
+    "night": {
+      "url": "/assets/skies/moonlit-night.jpg",
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "color": "#8888ff",
+      "intensity": 0.2,
+      "windowGlow": 2,
+      "fog": "#222233"
+    },
+    "studio": {
+      "url": "/assets/skies/scattered-cumulus.jpg",
+      "background": "#f1ece4",
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "color": "#ffffff",
+      "intensity": 1
+    }
+  },
+  "materials": {
+    "grass": {
+      "color": "/assets/materials/meadow-ground/color.ktx2",
+      "normal": "/assets/materials/meadow-ground/normal.ktx2",
+      "orm": "/assets/materials/meadow-ground/orm.ktx2",
+      "tile": 2
+    },
+    "paving": {
+      "color": "/assets/materials/paving-slabs/color.ktx2",
+      "normal": "/assets/materials/paving-slabs/normal.ktx2",
+      "orm": "/assets/materials/paving-slabs/orm.ktx2",
+      "tile": 2
+    },
+    "oak": {
+      "color": "/assets/materials/oak-floorboards/color.ktx2",
+      "normal": "/assets/materials/oak-floorboards/normal.ktx2",
+      "orm": "/assets/materials/oak-floorboards/orm.ktx2",
+      "tile": 2
+    },
+    "plaster": {
+      "color": "/assets/materials/white-plaster/color.ktx2",
+      "normal": "/assets/materials/white-plaster/normal.ktx2",
+      "orm": "/assets/materials/white-plaster/orm.ktx2",
+      "tile": 2
+    },
+    "tiles": {
+      "color": "/assets/materials/ceramic-tiles/color.ktx2",
+      "normal": "/assets/materials/ceramic-tiles/normal.ktx2",
+      "orm": "/assets/materials/ceramic-tiles/orm.ktx2",
+      "tile": 1.2
+    }
+  },
+  "site": {
+    "groundSize": 120,
+    "plaza": {
+      "minX": -10,
+      "maxX": 10,
+      "minZ": -10,
+      "maxZ": 10
+    },
+    "view": { "azimuth": 0.55, "polar": 1.2, "distance": 70, "targetHeight": 0.45 }
+  },
+  "apartment": {
+    "layouts": {
+      "type-a": "/projects/verde/apartment-type-a.json"
+    },
+    "door": "wooden-interior-door"
+  },
+  "context": [],
+  "people": [],
+  "lamps": []
+}

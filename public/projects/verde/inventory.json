@@ -1,0 +1,19 @@
+{
+  "projectId": "verde",
+  "demo": true,
+  "currency": "EUR",
+  "units": [
+    { "id": "A101", "floorId": "F01", "layout": "type-a", "status": "available", "areaSqm": 79, "rooms": 2, "priceEur": 158000, "orientation": "юг · запад", "reservable": true, "demo": true, "layoutNote": "Тип A — авторско демонстрационно разпределение, еднакво за всички единици. Не е архитектурен план." },
+    { "id": "A102", "floorId": "F01", "layout": "type-a", "status": "reserved", "areaSqm": 79, "rooms": 2, "priceEur": 161000, "orientation": "юг · изток", "reservable": true, "demo": true, "layoutNote": "Тип A — авторско демонстрационно разпределение, еднакво за всички единици. Не е архитектурен план." },
+    { "id": "A201", "floorId": "F02", "layout": "type-a", "status": "available", "areaSqm": 79, "rooms": 2, "priceEur": 164000, "orientation": "юг · запад", "reservable": true, "demo": true, "layoutNote": "Тип A — авторско демонстрационно разпределение, еднакво за всички единици. Не е архитектурен план." },
+    { "id": "A202", "floorId": "F02", "layout": "type-a", "status": "available", "areaSqm": 79, "rooms": 2, "priceEur": 167000, "orientation": "юг · изток", "reservable": true, "demo": true, "layoutNote": "Тип A — авторско демонстрационно разпределение, еднакво за всички единици. Не е архитектурен план." },
+    { "id": "A301", "floorId": "F03", "layout": "type-a", "status": "available", "areaSqm": 79, "rooms": 2, "priceEur": 171000, "orientation": "юг · запад", "reservable": true, "demo": true, "layoutNote": "Тип A — авторско демонстрационно разпределение, еднакво за всички единици. Не е архитектурен план." },
+    { "id": "A302", "floorId": "F03", "layout": "type-a", "status": "sold", "areaSqm": 79, "rooms": 2, "priceEur": 174000, "orientation": "юг · изток", "reservable": false, "demo": true, "layoutNote": "Тип A — авторско демонстрационно разпределение, еднакво за всички единици. Не е архитектурен план." },
+    { "id": "A401", "floorId": "F04", "layout": "type-a", "status": "reserved", "areaSqm": 79, "rooms": 2, "priceEur": 177000, "orientation": "юг · запад", "reservable": true, "demo": true, "layoutNote": "Тип A — авторско демонстрационно разпределение, еднакво за всички единици. Не е архитектурен план." },
+    { "id": "A402", "floorId": "F04", "layout": "type-a", "status": "available", "areaSqm": 79, "rooms": 2, "priceEur": 181000, "orientation": "юг · изток", "reservable": true, "demo": true, "layoutNote": "Тип A — авторско демонстрационно разпределение, еднакво за всички единици. Не е архитектурен план." },
+    { "id": "A501", "floorId": "F05", "layout": "type-a", "status": "sold", "areaSqm": 79, "rooms": 2, "priceEur": 185000, "orientation": "юг · запад", "reservable": false, "demo": true, "layoutNote": "Тип A — авторско демонстрационно разпределение, еднакво за всички единици. Не е архитектурен план." },
+    { "id": "A502", "floorId": "F05", "layout": "type-a", "status": "available", "areaSqm": 79, "rooms": 2, "priceEur": 189000, "orientation": "юг · изток", "reservable": true, "demo": true, "layoutNote": "Тип A — авторско демонстрационно разпределение, еднакво за всички единици. Не е архитектурен план." },
+    { "id": "A601", "floorId": "F06", "layout": "type-a", "status": "available", "areaSqm": 79, "rooms": 2, "priceEur": 196000, "orientation": "юг · запад", "reservable": true, "demo": true, "layoutNote": "Тип A — авторско демонстрационно разпределение, еднакво за всички единици. Не е архитектурен план." },
+    { "id": "A602", "floorId": "F06", "layout": "type-a", "status": "reserved", "areaSqm": 79, "rooms": 2, "priceEur": 199000, "orientation": "юг · изток", "reservable": true, "demo": true, "layoutNote": "Тип A — авторско демонстрационно разпределение, еднакво за всички единици. Не е архитектурен план." }
+  ]
+}
