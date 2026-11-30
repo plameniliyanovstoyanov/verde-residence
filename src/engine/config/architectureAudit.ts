@@ -226,5 +226,29 @@ export function auditArchitecture(
     }
   }
 
+  const dollhouseSources = new Map<string, string[]>();
+  for (const type of project.apartmentTypes) {
+    if (!type.dollhouse) continue;
+    const scene = project.scenes.find((entry) => entry.id === type.dollhouse);
+    if (!scene || scene.type !== "APARTMENT_DOLLHOUSE") continue;
+    const asset = project.assets[scene.asset];
+    if (!asset || !("source" in asset)) continue;
+    const list = dollhouseSources.get(asset.source) ?? [];
+    list.push(type.id);
+    dollhouseSources.set(asset.source, list);
+  }
+  for (const [source, types] of dollhouseSources) {
+    if (types.length > 1) {
+      for (const apartmentType of types) {
+        findings.push({
+          severity: "error",
+          apartmentType,
+          code: "shared-dollhouse-source",
+          message: `Apartment types ${types.join(", ")} share dollhouse master ${source} — labels cannot match both layouts`,
+        });
+      }
+    }
+  }
+
   return findings;
 }

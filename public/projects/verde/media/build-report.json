@@ -1,6 +1,6 @@
 {
   "projectId": "verde",
-  "builtAt": "2026-11-30T21:19:47.400Z",
+  "builtAt": "2026-11-30T22:06:23.311Z",
   "assets": [
     {
       "id": "exterior-day",
@@ -153,8 +153,8 @@
       "id": "type-c-dollhouse",
       "kind": "image",
       "files": 6,
-      "kb": 257,
-      "corner": "#ebddd2"
+      "kb": 273,
+      "corner": "#f6f1eb"
     },
     {
       "id": "type-c-living",
@@ -405,77 +405,77 @@
       "id": "type-c-pano-living",
       "kind": "panorama",
       "files": 6,
-      "kb": 232,
-      "corner": "#708797"
+      "kb": 664,
+      "corner": "#90a3b1"
     },
     {
       "id": "type-c-pano-kitchen",
       "kind": "panorama",
       "files": 6,
-      "kb": 231,
-      "corner": "#708797"
+      "kb": 715,
+      "corner": "#90a3b1"
     },
     {
       "id": "type-c-pano-entrance",
       "kind": "panorama",
       "files": 6,
-      "kb": 231,
-      "corner": "#708797"
+      "kb": 565,
+      "corner": "#90a3b1"
     },
     {
       "id": "type-c-pano-hall",
       "kind": "panorama",
       "files": 6,
-      "kb": 229,
-      "corner": "#708797"
+      "kb": 577,
+      "corner": "#90a3b1"
     },
     {
       "id": "type-c-pano-bathroom",
       "kind": "panorama",
       "files": 6,
-      "kb": 223,
-      "corner": "#708797"
+      "kb": 479,
+      "corner": "#90a3b1"
     },
     {
       "id": "type-c-pano-study",
       "kind": "panorama",
       "files": 6,
-      "kb": 219,
-      "corner": "#708797"
+      "kb": 619,
+      "corner": "#90a3b1"
     },
     {
       "id": "type-c-pano-bedroom",
       "kind": "panorama",
       "files": 6,
-      "kb": 221,
-      "corner": "#708797"
+      "kb": 690,
+      "corner": "#90a3b1"
     },
     {
       "id": "type-c-pano-bedroom-2",
       "kind": "panorama",
       "files": 6,
-      "kb": 222,
-      "corner": "#708797"
+      "kb": 558,
+      "corner": "#90a3b1"
     },
     {
       "id": "type-c-pano-bedroom-3",
       "kind": "panorama",
       "files": 6,
-      "kb": 223,
-      "corner": "#708797"
+      "kb": 699,
+      "corner": "#90a3b1"
     },
     {
       "id": "type-c-pano-balcony",
       "kind": "panorama",
       "files": 6,
-      "kb": 218,
-      "corner": "#708797"
+      "kb": 834,
+      "corner": "#90a3b1"
     },
     {
       "id": "type-c-hall",
       "kind": "image",
       "files": 6,
-      "kb": 7,
+      "kb": 198,
       "corner": "#6d543e"
     }
   ]

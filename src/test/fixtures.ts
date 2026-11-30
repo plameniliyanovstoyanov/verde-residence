@@ -12,7 +12,8 @@ export function readPublicJson<T = unknown>(relative: string): T {
 /** A `fetch` that serves files from `public/`, with optional per-path overrides (string body or status code). */
 export function publicFetch(overrides: Record<string, unknown | number> = {}): typeof fetch {
   return (async (input: RequestInfo | URL) => {
-    const url = String(input).replace(/^\//, "");
+    const raw = String(input).replace(/^\//, "");
+    const url = raw.split("?")[0] ?? raw;
     if (url in overrides) {
       const override = overrides[url];
       if (typeof override === "number") return new Response("", { status: override });

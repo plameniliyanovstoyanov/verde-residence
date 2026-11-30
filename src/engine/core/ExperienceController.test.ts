@@ -23,27 +23,28 @@ describe("ExperienceController reducer", () => {
   });
 
   it("walks the full journey with the configured transitions", () => {
-    const plan = run([{ type: "SELECT_UNIT", unitId: "A301" }]);
-    expect(plan).toMatchObject({ state: "APARTMENT_PLAN", unitId: "A301", transitionKey: "exteriorToPlan", navigationId: 1 });
-
-    const dollhouse = run([{ type: "SET_APARTMENT_VIEW", view: "APARTMENT_DOLLHOUSE" }], plan);
-    expect(dollhouse).toMatchObject({ state: "APARTMENT_DOLLHOUSE", transitionKey: "planToDollhouse" });
-    expect(dollhouse.transition?.kind).toBe("crossfade");
+    const dollhouse = run([{ type: "SELECT_UNIT", unitId: "A301" }]);
+    expect(dollhouse).toMatchObject({
+      state: "APARTMENT_DOLLHOUSE",
+      unitId: "A301",
+      transitionKey: "exteriorToPlan",
+      apartmentView: "APARTMENT_DOLLHOUSE",
+      navigationId: 1,
+    });
 
     const living = run([{ type: "ENTER_ROOM", roomId: "living" }], dollhouse);
-    expect(living).toMatchObject({ state: "INTERIOR_ROOM", roomId: "living", sceneId: "type-c-living", transitionKey: "apartmentToRoom" });
+    expect(living).toMatchObject({ state: "PANORAMA", roomId: "living", sceneId: "type-c-pano-living", transitionKey: "apartmentToRoom" });
 
     const kitchen = run([{ type: "ENTER_ROOM", roomId: "kitchen" }], living);
-    expect(kitchen).toMatchObject({ roomId: "kitchen", sceneId: "type-c-kitchen", transitionKey: "roomToRoom", previousSceneId: "type-c-living" });
+    expect(kitchen).toMatchObject({ roomId: "kitchen", sceneId: "type-c-pano-kitchen", transitionKey: "roomToRoom", previousSceneId: "type-c-pano-living" });
   });
 
-  it("goes back hierarchically: room → last apartment view → exterior", () => {
+  it("goes back hierarchically: room → dollhouse → exterior", () => {
     const room = run([
       { type: "SELECT_UNIT", unitId: "A301" },
-      { type: "SET_APARTMENT_VIEW", view: "APARTMENT_DOLLHOUSE" },
       { type: "ENTER_ROOM", roomId: "bedroom" },
     ]);
-    expect(room.state).toBe("INTERIOR_ROOM");
+    expect(room.state).toBe("PANORAMA");
     const apartment = run([{ type: "BACK" }], room);
     expect(apartment).toMatchObject({ state: "APARTMENT_DOLLHOUSE", roomId: null, transitionKey: "back" });
     const exterior = run([{ type: "BACK" }], apartment);
@@ -65,20 +66,19 @@ describe("ExperienceController reducer", () => {
     expect(reduce(context, start, { type: "ENTER_ROOM", roomId: "living" })).toBe(start);
     expect(reduce(context, start, { type: "SET_APARTMENT_VIEW", view: "APARTMENT_DOLLHOUSE" })).toBe(start);
     expect(reduce(context, start, { type: "SET_VARIANT", variantId: "midnight" })).toBe(start);
-    const plan = run([{ type: "SELECT_UNIT", unitId: "A301" }]);
-    expect(reduce(context, plan, { type: "SELECT_UNIT", unitId: "A302" })).toBe(plan);
-    expect(reduce(context, plan, { type: "ENTER_ROOM", roomId: "garage" })).toBe(plan);
-    expect(reduce(context, plan, { type: "SET_APARTMENT_VIEW", view: "APARTMENT_PLAN" })).toBe(plan);
-    expect(reduce(context, plan, { type: "OPEN_PANORAMA" })).toBe(plan);
+    const apartment = run([{ type: "SELECT_UNIT", unitId: "A301" }]);
+    expect(reduce(context, apartment, { type: "SELECT_UNIT", unitId: "A302" })).toBe(apartment);
+    expect(reduce(context, apartment, { type: "ENTER_ROOM", roomId: "garage" })).toBe(apartment);
+    expect(reduce(context, apartment, { type: "SET_APARTMENT_VIEW", view: "APARTMENT_PLAN" })).toBe(apartment);
+    expect(reduce(context, apartment, { type: "OPEN_PANORAMA" })).toBe(apartment);
   });
 
-  it("does not open placeholder panoramas over Type C photoreal rooms", () => {
+  it("opens Type C rooms as 360 panoramas", () => {
     const room = run([
       { type: "SELECT_UNIT", unitId: "A301" },
       { type: "ENTER_ROOM", roomId: "living" },
     ]);
-    expect(room).toMatchObject({ state: "INTERIOR_ROOM", sceneId: "type-c-living" });
-    expect(reduce(context, room, { type: "OPEN_PANORAMA" })).toBe(room);
+    expect(room).toMatchObject({ state: "PANORAMA", sceneId: "type-c-pano-living" });
   });
 
   it("keeps flat interiors when no panorama exists for that type", () => {
@@ -105,11 +105,17 @@ describe("ExperienceController", () => {
     const unsubscribe = controller.subscribe((snapshot) => seen.push(snapshot.state));
     expect(controller.dispatch({ type: "BACK" })).toBe(false);
     controller.restore("A401", "APARTMENT_DOLLHOUSE", "kitchen");
-    expect(controller.getSnapshot()).toMatchObject({ state: "INTERIOR_ROOM", unitId: "A401", roomId: "kitchen", apartmentView: "APARTMENT_DOLLHOUSE" });
-    expect(seen).toEqual(["APARTMENT_PLAN", "APARTMENT_DOLLHOUSE", "INTERIOR_ROOM"]);
+    expect(controller.getSnapshot()).toMatchObject({
+      state: "PANORAMA",
+      unitId: "A401",
+      roomId: "kitchen",
+      apartmentView: "APARTMENT_DOLLHOUSE",
+      sceneId: "type-c-pano-kitchen",
+    });
+    expect(seen).toEqual(["APARTMENT_DOLLHOUSE", "PANORAMA"]);
     unsubscribe();
     controller.dispatch({ type: "HOME" });
-    expect(seen).toHaveLength(3);
+    expect(seen).toHaveLength(2);
     controller.dispose();
   });
 

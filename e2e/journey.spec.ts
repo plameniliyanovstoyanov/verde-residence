@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { clickDrifting, collectErrors, expectPainted, settled, timings } from "./helpers";
 
 test.describe("customer journey", () => {
-  test("exterior → plan → dollhouse → rooms → back, never blank, within timing budgets", async ({ page }) => {
+  test("exterior → dollhouse → 360 rooms → back, never blank, within timing budgets", async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto("/?lang=en");
     await settled(page, "EXTERIOR");
@@ -13,36 +13,33 @@ test.describe("customer journey", () => {
     await unit.hover();
     const tooltip = page.locator(".unit-tooltip");
     await expect(tooltip).toContainText("A301");
-    await expect(tooltip).toContainText("146 m²");
+    await expect(tooltip).toContainText("136 m²");
     await expect(tooltip).toContainText("€412,000");
     await expect(tooltip).toContainText("Type C");
     await expect(page.locator('.unit-hotspot[data-unit="A301"]')).toHaveAttribute("data-hovered", "true");
 
     await unit.click();
-    await settled(page, "APARTMENT_PLAN");
-    await expectPainted(page);
-    await expect(page.locator(".apartment-panel")).toContainText("A301");
-    await expect(page.locator(".room-label.plan").first()).toBeVisible();
-    await expect(page).toHaveURL(/#\/A301\/plan$/);
-
-    await page.getByRole("button", { name: "3D view" }).click();
     await settled(page, "APARTMENT_DOLLHOUSE");
     await expectPainted(page);
+    await expect(page.locator(".apartment-panel")).toContainText("A301");
+    await expect(page.locator(".room-label.marker").first()).toBeVisible();
+    await expect(page).toHaveURL(/#\/A301\/dollhouse$/);
 
     await page.locator('.room-label.marker[data-room="bedroom"]').click();
-    await settled(page, "INTERIOR_ROOM");
+    await settled(page, "PANORAMA");
     await expectPainted(page);
     await expect(page).toHaveURL(/#\/A301\/room\/bedroom$/);
+    await expect(page.locator(".panorama-canvas")).toBeVisible();
 
     await page.locator(`.room-nav button[data-room="living"]`).click();
     await expect(page).toHaveURL(/room\/living$/);
-    await settled(page, "INTERIOR_ROOM");
+    await settled(page, "PANORAMA");
     await expectPainted(page);
 
     for (const room of ["kitchen", "entrance", "bathroom", "balcony"]) {
       await page.locator(`.room-nav button[data-room="${room}"]`).click();
       await expect(page.locator(`.room-nav button[data-room="${room}"]`)).toHaveAttribute("aria-current", "page");
-      await settled(page, "INTERIOR_ROOM");
+      await settled(page, "PANORAMA");
       await expectPainted(page);
     }
 
@@ -54,7 +51,7 @@ test.describe("customer journey", () => {
     await expect(page).toHaveURL(/\/\?lang=en$/);
 
     const measured = await timings(page);
-    const budget: Record<string, number> = { exteriorToPlan: 700, planToDollhouse: 600, apartmentToRoom: 1000, roomToRoom: 700, back: 500 };
+    const budget: Record<string, number> = { exteriorToPlan: 700, apartmentToRoom: 1000, roomToRoom: 700, back: 500 };
     for (const timing of measured) {
       const limit = budget[timing.key];
       if (limit) expect(timing.ms, `${timing.key} took ${timing.ms} ms`).toBeLessThanOrEqual(limit + 60);
@@ -78,7 +75,7 @@ test.describe("customer journey", () => {
     await page.locator('.unit-hotspot[data-unit="A502"]').focus();
     await expect(page.locator(".unit-tooltip")).toContainText("A502");
     await page.keyboard.press("Enter");
-    await settled(page, "APARTMENT_PLAN");
+    await settled(page, "APARTMENT_DOLLHOUSE");
     await expect(page.locator(".apartment-panel")).toContainText("A502");
   });
 
@@ -95,13 +92,13 @@ test.describe("customer journey", () => {
 test.describe("robustness", () => {
   test("interrupting transitions and rapid clicks end in one consistent, painted state", async ({ page }) => {
     await page.goto("/?lang=en#/A301/room/living");
-    await settled(page, "INTERIOR_ROOM");
+    await settled(page, "PANORAMA");
     for (const room of ["kitchen", "bedroom", "bathroom", "entrance", "living", "bedroom"]) {
       await page.locator(`.room-nav button[data-room="${room}"]`).click({ delay: 0 });
     }
-    await settled(page, "INTERIOR_ROOM");
+    await settled(page, "PANORAMA");
     await expect(page.locator(".stage-layer")).toHaveCount(1);
-    await expect(page.locator('.stage-layer[data-active="true"]')).toHaveAttribute("data-scene", "type-c-bedroom");
+    await expect(page.locator('.stage-layer[data-active="true"]')).toHaveAttribute("data-scene", "type-c-pano-bedroom");
     await expectPainted(page);
 
     await page.keyboard.press("Escape");
@@ -134,11 +131,9 @@ test.describe("robustness", () => {
     await page.goto("/?lang=en");
     await settled(page, "EXTERIOR");
     await page.locator('.unit-hotspot[data-unit="A301"]').click();
-    await settled(page, "APARTMENT_PLAN");
-    await page.getByRole("button", { name: "3D view" }).click();
     await settled(page, "APARTMENT_DOLLHOUSE");
     const measured = await timings(page);
-    expect(measured.map((timing) => timing.kind)).toEqual(["crossfade", "crossfade"]);
+    expect(measured.map((timing) => timing.kind)).toEqual(["crossfade"]);
     for (const timing of measured) expect(timing.ms).toBeLessThan(400);
   });
 });
@@ -172,14 +167,14 @@ test.describe("mobile @mobile", () => {
     await page.locator('.unit-hotspot[data-unit="A301"]').tap();
     await expect(page.locator(".unit-tooltip")).toContainText("A301");
     await page.locator(".unit-tooltip .button").tap();
-    await settled(page, "APARTMENT_PLAN");
+    await settled(page, "APARTMENT_DOLLHOUSE");
     await expectPainted(page);
     await page.getByRole("button", { name: /Enter the apartment/i }).tap();
-    await settled(page, "INTERIOR_ROOM");
+    await settled(page, "PANORAMA");
     await expectPainted(page);
     await page.locator('.room-nav button[data-room="bedroom"]').tap();
     await expect(page.locator('.room-nav button[data-room="bedroom"]')).toHaveAttribute("aria-current", "page");
-    await settled(page, "INTERIOR_ROOM");
+    await settled(page, "PANORAMA");
     await expectPainted(page);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);

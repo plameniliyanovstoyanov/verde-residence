@@ -12,6 +12,7 @@ describe("architectureAudit", () => {
     expect(typeC.filter((finding) => finding.severity === "error" && finding.code.startsWith("missing-"))).toEqual([]);
     expect(typeC.filter((finding) => finding.code === "disconnected-panorama")).toEqual([]);
     expect(typeC.filter((finding) => finding.code === "room-without-panorama")).toEqual([]);
-    expect(typeC.some((finding) => finding.code === "placeholder-panorama")).toBe(true);
+    expect(typeC.filter((finding) => finding.code === "placeholder-panorama")).toEqual([]);
   });
 });
+

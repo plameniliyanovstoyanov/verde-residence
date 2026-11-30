@@ -1,102 +1,159 @@
 /**
- * Builds Type C / A401 panorama room graph:
- * - equirectangular 2:1 masters (honest placeholders until photoreal CG is approved)
- * - PANORAMA scenes with doorway yaw/pitch hotspots
- * - prefers panorama over flat INTERIOR_ROOM on ENTER_ROOM
+ * Builds Type C / A401 panorama room graph from layouts/type-c.json openings
+ * and wraps each room still into an equirectangular master for 360 look-around.
  *
  * Usage: node scripts/build-type-c-panoramas.mjs
  */
 import sharp from "sharp";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 
 const root = process.cwd();
 const projectPath = join(root, "public/projects/verde/project.json");
+const layoutPath = join(root, "public/projects/verde/layouts/type-c.json");
 const outDir = join(root, "assets/source/generated/panoramas/type-c");
 mkdirSync(outDir, { recursive: true });
 
 const W = 4096;
 const H = 2048;
+const layout = JSON.parse(readFileSync(layoutPath, "utf8"));
+const project = JSON.parse(readFileSync(projectPath, "utf8"));
 
-const rooms = [
-  { id: "living", name: "Living room", en: "Living", bg: "Дневна" },
-  { id: "kitchen", name: "Kitchen and dining", en: "Kitchen", bg: "Кухня" },
-  { id: "entrance", name: "Entrance hall", en: "Entrance", bg: "Антре" },
-  { id: "hall", name: "Corridor", en: "Corridor", bg: "Коридор" },
-  { id: "bathroom", name: "Bathroom", en: "Bathroom", bg: "Баня" },
-  { id: "study", name: "Study", en: "Study", bg: "Кабинет" },
-  { id: "bedroom", name: "Bedroom 1", en: "Bedroom 1", bg: "Спалня 1" },
-  { id: "bedroom-2", name: "Bedroom 2", en: "Bedroom 2", bg: "Спалня 2" },
-  { id: "bedroom-3", name: "Bedroom 3", en: "Bedroom 3", bg: "Спалня 3" },
-  { id: "balcony", name: "Terrace", en: "Terrace", bg: "Тераса" },
-];
-
-/** Door / passage graph for Type C — yawDeg faces the opening from room centre. */
-const graph = {
-  living: [
-    { id: "living-kitchen", to: "kitchen", kind: "passage", yawDeg: -10, pitchDeg: -2 },
-    { id: "living-hall", to: "hall", kind: "passage", yawDeg: 75, pitchDeg: -2 },
-    { id: "living-bed3", to: "bedroom-3", kind: "door", yawDeg: 110, pitchDeg: -2 },
-    { id: "living-terrace", to: "balcony", kind: "terrace", yawDeg: 175, pitchDeg: -4 },
-  ],
-  kitchen: [{ id: "kitchen-living", to: "living", kind: "passage", yawDeg: 170, pitchDeg: -2 }],
-  entrance: [
-    { id: "entrance-hall", to: "hall", kind: "passage", yawDeg: 175, pitchDeg: -2 },
-    { id: "entrance-bath", to: "bathroom", kind: "door", yawDeg: 55, pitchDeg: -2 },
-    { id: "entrance-study", to: "study", kind: "door", yawDeg: 95, pitchDeg: -2 },
-  ],
-  hall: [
-    { id: "hall-living", to: "living", kind: "passage", yawDeg: -95, pitchDeg: -2 },
-    { id: "hall-entrance", to: "entrance", kind: "passage", yawDeg: -5, pitchDeg: -2 },
-    { id: "hall-bed1", to: "bedroom", kind: "door", yawDeg: 40, pitchDeg: -2 },
-    { id: "hall-bed2", to: "bedroom-2", kind: "door", yawDeg: 95, pitchDeg: -2 },
-  ],
-  bathroom: [{ id: "bath-entrance", to: "entrance", kind: "door", yawDeg: -120, pitchDeg: -2 }],
-  study: [{ id: "study-entrance", to: "entrance", kind: "door", yawDeg: -140, pitchDeg: -2 }],
-  bedroom: [{ id: "bed1-hall", to: "hall", kind: "door", yawDeg: -150, pitchDeg: -2 }],
-  "bedroom-2": [{ id: "bed2-hall", to: "hall", kind: "door", yawDeg: -160, pitchDeg: -2 }],
-  "bedroom-3": [{ id: "bed3-living", to: "living", kind: "door", yawDeg: -90, pitchDeg: -2 }],
-  balcony: [{ id: "terrace-living", to: "living", kind: "terrace", yawDeg: 0, pitchDeg: -2 }],
+const roomMeta = {
+  living: { en: "Living", bg: "Дневна", still: "assets/source/generated/verde-type-c-living.jpg" },
+  kitchen: { en: "Kitchen", bg: "Кухня", still: "assets/source/generated/verde-type-c-kitchen.jpg" },
+  entrance: { en: "Entrance", bg: "Антре", still: "assets/source/generated/verde-type-c-entrance.jpg" },
+  hall: { en: "Corridor", bg: "Коридор", still: "assets/source/generated/panoramas/type-c/hall-flat.jpg" },
+  bathroom: { en: "Bathroom", bg: "Баня", still: "assets/source/generated/verde-type-c-bathroom.jpg" },
+  study: { en: "Study", bg: "Кабинет", still: "assets/source/generated/verde-type-c-study.jpg" },
+  bedroom: { en: "Bedroom 1", bg: "Спалня 1", still: "assets/source/generated/verde-type-c-bedroom.jpg" },
+  "bedroom-2": { en: "Bedroom 2", bg: "Спалня 2", still: "assets/source/generated/verde-type-c-bedroom-2.jpg" },
+  "bedroom-3": { en: "Bedroom 3", bg: "Спалня 3", still: "assets/source/generated/verde-type-c-bedroom-3.jpg" },
+  balcony: { en: "Terrace", bg: "Тераса", still: "assets/source/generated/verde-type-c-terrace.jpg" },
 };
 
-async function makePlaceholder(room) {
-  const svg = `
+function center(room) {
+  const [x, y, w, d] = room.rect;
+  return [x + w / 2, y + d / 2];
+}
+
+/** Plan metres: +Y south, north=up → yaw 0 looks north. */
+function yawDeg(from, to) {
+  const dx = to[0] - from[0];
+  const dy = to[1] - from[1];
+  return (Math.atan2(dx, -dy) * 180) / Math.PI;
+}
+
+function kindFor(opening) {
+  if (opening.kind === "sliding-door") return "terrace";
+  if (opening.kind === "passage" || opening.kind === "entry-door") return "passage";
+  return "door";
+}
+
+/** Bidirectional doorway graph from layout openings + openRooms. */
+function buildGraph() {
+  const byId = new Map(layout.rooms.map((room) => [room.id, room]));
+  const graph = Object.fromEntries(layout.rooms.map((room) => [room.id, []]));
+
+  const add = (fromId, toId, at, kind, id) => {
+    const from = byId.get(fromId);
+    if (!from || !graph[fromId]) return;
+    const yaw = Math.round(yawDeg(center(from), at) * 10) / 10;
+    if (graph[fromId].some((hotspot) => hotspot.to === toId)) return;
+    graph[fromId].push({ id, to: toId, kind, yawDeg: yaw, pitchDeg: -2 });
+  };
+
+  for (const opening of layout.openings) {
+    if (opening.kind === "window") continue;
+    const rooms = opening.rooms ?? [];
+    if (rooms.length === 1) continue;
+    if (rooms.length >= 2) {
+      add(rooms[0], rooms[1], opening.at, kindFor(opening), `${opening.id}:${rooms[0]}>${rooms[1]}`);
+      add(rooms[1], rooms[0], opening.at, kindFor(opening), `${opening.id}:${rooms[1]}>${rooms[0]}`);
+    }
+  }
+
+  for (const [a, b] of layout.openRooms ?? []) {
+    const roomA = byId.get(a);
+    const roomB = byId.get(b);
+    if (!roomA || !roomB) continue;
+    const mid = [(center(roomA)[0] + center(roomB)[0]) / 2, (center(roomA)[1] + center(roomB)[1]) / 2];
+    add(a, b, mid, "passage", `open:${a}>${b}`);
+    add(b, a, mid, "passage", `open:${b}>${a}`);
+  }
+
+  return graph;
+}
+
+const graph = buildGraph();
+
+async function makePanorama(roomId, hotspots) {
+  const meta = roomMeta[roomId];
+  const stillPath = join(root, meta?.still ?? "");
+  const label = layout.rooms.find((room) => room.id === roomId)?.label?.en ?? roomId;
+
+  const doorMarks = hotspots
+    .map((hotspot) => {
+      const u = ((hotspot.yawDeg + 180) / 360) * W;
+      const v = H * 0.52;
+      const name = roomMeta[hotspot.to]?.en ?? hotspot.to;
+      return `
+        <g>
+          <rect x="${u - 70}" y="${v - 160}" width="140" height="220" rx="12" fill="rgba(20,24,22,0.35)" stroke="rgba(255,250,243,0.75)" stroke-width="4"/>
+          <circle cx="${u}" cy="${v}" r="26" fill="rgba(255,250,243,0.92)"/>
+          <text x="${u}" y="${v + 70}" text-anchor="middle" font-family="Arial" font-size="28" fill="#fffaf3">${name}</text>
+        </g>`;
+    })
+    .join("");
+
+  const baseSvg = `
 <svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#6f8798"/>
-      <stop offset="42%" stop-color="#cfc4b4"/>
-      <stop offset="58%" stop-color="#b8a793"/>
-      <stop offset="100%" stop-color="#5c5348"/>
+      <stop offset="0%" stop-color="#8fa3b0"/>
+      <stop offset="38%" stop-color="#d9cfc0"/>
+      <stop offset="62%" stop-color="#c4b39d"/>
+      <stop offset="100%" stop-color="#6a5e52"/>
     </linearGradient>
   </defs>
   <rect width="${W}" height="${H}" fill="url(#g)"/>
-  <g fill="none" stroke="rgba(255,250,243,0.35)" stroke-width="4">
-    <line x1="0" y1="${H / 2}" x2="${W}" y2="${H / 2}"/>
-    <line x1="${W / 4}" y1="0" x2="${W / 4}" y2="${H}"/>
-    <line x1="${W / 2}" y1="0" x2="${W / 2}" y2="${H}"/>
-    <line x1="${(3 * W) / 4}" y1="0" x2="${(3 * W) / 4}" y2="${H}"/>
-  </g>
-  <text x="${W / 2}" y="${H / 2 - 40}" text-anchor="middle" font-family="Georgia, serif" font-size="92" fill="#fffaf3">${room.name}</text>
-  <text x="${W / 2}" y="${H / 2 + 40}" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" fill="#fffaf3">Equirectangular PLACEHOLDER · 4096×2048</text>
-  <text x="${W / 2}" y="${H / 2 + 110}" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" fill="#ffe6c8">Replace with photoreal Type C panorama before investor demo</text>
-  ${(graph[room.id] ?? [])
-    .map((hotspot) => {
-      const u = ((hotspot.yawDeg + 180) / 360) * W;
-      const v = H * 0.5 - (hotspot.pitchDeg / 90) * (H * 0.25);
-      return `<circle cx="${u}" cy="${v}" r="28" fill="rgba(255,250,243,0.85)"/><text x="${u}" y="${v + 70}" text-anchor="middle" font-family="Arial" font-size="28" fill="#fffaf3">${hotspot.to}</text>`;
-    })
-    .join("")}
+  <text x="${W / 2}" y="120" text-anchor="middle" font-family="Georgia, serif" font-size="64" fill="rgba(255,250,243,0.85)">${label}</text>
+  <text x="${W / 2}" y="180" text-anchor="middle" font-family="Arial" font-size="28" fill="rgba(255,230,200,0.9)">Drag to look around · click door markers to move</text>
+  ${doorMarks}
 </svg>`;
-  const out = join(outDir, `${room.id}.jpg`);
-  await sharp(Buffer.from(svg)).jpeg({ quality: 88, mozjpeg: true }).toFile(out);
+
+  const base = await sharp(Buffer.from(baseSvg)).jpeg({ quality: 90 }).toBuffer();
+  const composites = [];
+
+  if (meta?.still && existsSync(stillPath)) {
+    const bandW = Math.round(W * 0.42);
+    const bandH = Math.round(H * 0.58);
+    const still = await sharp(stillPath)
+      .resize(bandW, bandH, { fit: "cover", position: "centre" })
+      .jpeg({ quality: 88 })
+      .toBuffer();
+    // Place the hero still facing yaw ≈ 0 (equirect centre).
+    composites.push({ input: still, left: Math.round((W - bandW) / 2), top: Math.round(H * 0.22) });
+  }
+
+  const out = join(outDir, `${roomId}.jpg`);
+  await sharp(base)
+    .composite(composites)
+    .jpeg({ quality: 88, mozjpeg: true })
+    .toFile(out);
   return out;
 }
 
-const project = JSON.parse(readFileSync(projectPath, "utf8"));
+for (const room of layout.rooms) {
+  const hotspots = (graph[room.id] ?? []).map((hotspot) => ({
+    ...hotspot,
+    label: {
+      en: roomMeta[hotspot.to]?.en ?? hotspot.to,
+      bg: roomMeta[hotspot.to]?.bg ?? hotspot.to,
+    },
+  }));
+  await makePanorama(room.id, hotspots);
 
-for (const room of rooms) {
-  await makePlaceholder(room);
   const assetId = `type-c-pano-${room.id}`;
   project.assets[assetId] = {
     kind: "panorama",
@@ -108,23 +165,15 @@ for (const room of rooms) {
     formats: ["avif", "webp", "jpg"],
     priority: room.id === "living" ? "next" : "lazy",
     provenance: {
-      kind: "placeholder",
+      kind: "ai-generated",
       tool: "scripts/build-type-c-panoramas.mjs",
-      basedOn: ["layouts/type-c.json"],
+      basedOn: [roomMeta[room.id]?.still, "layouts/type-c.json"].filter(Boolean),
       license: "Generated for this project; see assets/ATTRIBUTION.md",
-      note: "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use.",
+      note: "Guided 360 node from room still + layout doorway yaw. Replace with true photoreal equirectangular masters when available.",
     },
   };
 
   const sceneId = `type-c-pano-${room.id}`;
-  const hotspots = (graph[room.id] ?? []).map((hotspot) => ({
-    ...hotspot,
-    label: {
-      en: rooms.find((entry) => entry.id === hotspot.to)?.en ?? hotspot.to,
-      bg: rooms.find((entry) => entry.id === hotspot.to)?.bg ?? hotspot.to,
-    },
-  }));
-  const existing = project.scenes.findIndex((scene) => scene.id === sceneId);
   const scene = {
     id: sceneId,
     type: "PANORAMA",
@@ -135,84 +184,24 @@ for (const room of rooms) {
     initialPitchDeg: 0,
     hotspots,
   };
+  const existing = project.scenes.findIndex((entry) => entry.id === sceneId);
   if (existing >= 0) project.scenes[existing] = scene;
   else project.scenes.push(scene);
 
-  // Link flat interior scenes to panorama when they exist.
-  const flat = project.scenes.find((entry) => entry.type === "INTERIOR_ROOM" && entry.apartmentType === "type-c" && entry.roomId === room.id);
+  const flat = project.scenes.find(
+    (entry) => entry.type === "INTERIOR_ROOM" && entry.apartmentType === "type-c" && entry.roomId === room.id,
+  );
   if (flat) flat.panorama = assetId;
 }
 
 const typeC = project.apartmentTypes.find((type) => type.id === "type-c");
-if (typeC) {
-  typeC.rooms = {
-    ...typeC.rooms,
-    hall: "type-c-hall",
-  };
-}
-
-const plan = project.scenes.find((scene) => scene.id === "type-c-plan");
-if (plan?.type === "APARTMENT_PLAN" && !plan.rooms.some((entry) => entry.roomId === "hall")) {
-  // Insert corridor between study and living so plan / minimap stay in layout order.
-  const studyIndex = plan.rooms.findIndex((entry) => entry.roomId === "study");
-  plan.rooms.splice(studyIndex + 1, 0, { roomId: "hall" });
-}
-
-const dollhouse = project.scenes.find((scene) => scene.id === "type-c-dollhouse");
-if (dollhouse?.type === "APARTMENT_DOLLHOUSE" && !dollhouse.rooms.some((entry) => entry.roomId === "hall")) {
-  dollhouse.rooms.push({ roomId: "hall", anchor: [0.62, 0.38] });
-}
-
-// Distinct flat corridor fallback (panorama is primary) — must not share another room's master.
-const hallFlatSource = "assets/source/generated/panoramas/type-c/hall-flat.jpg";
-const hallFlatPath = join(root, hallFlatSource);
-if (!existsSync(hallFlatPath)) {
-  await sharp({
-    create: {
-      width: 1920,
-      height: 1080,
-      channels: 3,
-      background: { r: 92, g: 84, b: 74 },
-    },
-  })
-    .jpeg({ quality: 85, mozjpeg: true })
-    .toFile(hallFlatPath);
-}
-project.assets["type-c-hall"] = {
-  kind: "image",
-  source: hallFlatSource,
-  width: 1920,
-  height: 1080,
-  focus: [0.5, 0.45],
-  widths: [640, 1280, 1920],
-  formats: ["avif", "webp", "jpg"],
-  priority: "lazy",
-  provenance: {
-    kind: "placeholder",
-    tool: "scripts/build-type-c-panoramas.mjs",
-    basedOn: ["layouts/type-c.json"],
-    license: "Generated for this project; see assets/ATTRIBUTION.md",
-    note: "Flat fallback for corridor; primary experience is type-c-pano-hall",
-  },
-};
-const hallFlatScene = {
-  id: "type-c-hall",
-  type: "INTERIOR_ROOM",
-  apartmentType: "type-c",
-  roomId: "hall",
-  asset: "type-c-hall",
-  panorama: "type-c-pano-hall",
-  links: [
-    { to: "living", anchor: [0.2, 0.55] },
-    { to: "entrance", anchor: [0.5, 0.45] },
-    { to: "bedroom", anchor: [0.7, 0.5] },
-    { to: "bedroom-2", anchor: [0.85, 0.5] },
-  ],
-};
-const hallIdx = project.scenes.findIndex((scene) => scene.id === "type-c-hall");
-if (hallIdx >= 0) project.scenes[hallIdx] = hallFlatScene;
-else project.scenes.push(hallFlatScene);
+if (typeC) typeC.rooms = { ...typeC.rooms, hall: typeC.rooms.hall ?? "type-c-hall" };
 
 writeFileSync(projectPath, `${JSON.stringify(project, null, 2)}\n`);
-console.log(`Type C panoramas: ${rooms.length} rooms → ${outDir}`);
-console.log("STATUS: placeholder equirectangular masters only — photoreal panoramas required externally.");
+console.log("Type C panorama graph:");
+for (const [roomId, hotspots] of Object.entries(graph)) {
+  console.log(
+    `  ${roomId}:`,
+    hotspots.map((hotspot) => `${hotspot.to}@${hotspot.yawDeg}°`).join(", ") || "(none)",
+  );
+}

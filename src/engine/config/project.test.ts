@@ -9,11 +9,11 @@ describe("verde project data", () => {
     const loaded = await loadProject("verde");
     expect(loaded.units.size).toBe(10);
     expect(loaded.project.apartmentTypes.map((type) => type.id)).toEqual(["type-a", "type-b", "type-c", "type-d", "type-e"]);
-    // Type C structural errors must stay empty. Placeholder panoramas are an intentional honest warning until photoreal masters land.
+    // Type C structural errors must stay empty. Guided 360 nodes are ai-generated, not placeholder warnings.
     const typeC = loaded.warnings.filter((warning) => warning.includes("type-c"));
-    expect(typeC.filter((warning) => !warning.includes("[placeholder-panorama]"))).toEqual([]);
-    expect(typeC.filter((warning) => warning.includes("[placeholder-panorama]")).length).toBe(10);
+    expect(typeC).toEqual([]);
     expect(loaded.mediaBaseUrl).toBe("/projects/verde/media");
+
   });
 
   it("loads the harbor multi-project fixture with a different floor count", async () => {

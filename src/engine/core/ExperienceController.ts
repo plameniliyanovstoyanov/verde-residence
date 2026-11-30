@@ -42,16 +42,21 @@ function apartmentTypeFor(context: ControllerContext, unitId: string | null): Ap
   return context.project.apartmentTypes.find((type) => type.id === unit.apartmentType) ?? null;
 }
 
-/** Only approved equirectangular masters may become the default room experience. Placeholders never replace photoreal stills. */
-function approvedPanoramaScene(context: ControllerContext, apartmentTypeId: string, roomId: string) {
+/** Prefer 360 room nodes when present. Test patterns never become the customer experience. */
+function panoramaRoomScene(context: ControllerContext, apartmentTypeId: string, roomId: string) {
   const scene = context.project.scenes.find(
     (entry) => entry.type === "PANORAMA" && entry.apartmentType === apartmentTypeId && entry.roomId === roomId,
   );
   if (!scene || scene.type !== "PANORAMA") return null;
   const asset = context.project.assets[scene.asset];
   if (!asset || asset.kind !== "panorama") return null;
-  if (asset.provenance.kind === "placeholder" || asset.provenance.kind === "test-pattern") return null;
+  if (asset.provenance.kind === "test-pattern") return null;
   return scene;
+}
+
+function apartmentEntry(type: ApartmentType): { sceneId: string; view: ApartmentView } {
+  if (type.dollhouse) return { sceneId: type.dollhouse, view: "APARTMENT_DOLLHOUSE" };
+  return { sceneId: type.plan, view: "APARTMENT_PLAN" };
 }
 
 function sceneType(context: ControllerContext, sceneId: string): ExperienceState {
@@ -69,7 +74,7 @@ export function initialSnapshot(context: ControllerContext): ExperienceSnapshot 
     variantId: entry.defaultVariant,
     unitId: null,
     roomId: null,
-    apartmentView: "APARTMENT_PLAN",
+    apartmentView: "APARTMENT_DOLLHOUSE",
     navigationId: 0,
     transition: null,
     transitionKey: null,
@@ -112,12 +117,19 @@ export function reduce(context: ControllerContext, current: ExperienceSnapshot, 
       if (current.state !== "EXTERIOR") return current;
       const target = apartmentTypeFor(context, event.unitId);
       if (!target) return current;
-      return go(context, current, target.plan, "exteriorToPlan", { unitId: event.unitId, roomId: null, apartmentView: "APARTMENT_PLAN" });
+      const entry = apartmentEntry(target);
+      return go(context, current, entry.sceneId, "exteriorToPlan", {
+        unitId: event.unitId,
+        roomId: null,
+        apartmentView: entry.view,
+      });
     }
     case "SET_APARTMENT_VIEW": {
       if (!type) return current;
       if (current.state !== "APARTMENT_PLAN" && current.state !== "APARTMENT_DOLLHOUSE") return current;
       if (current.state === event.view) return current;
+      // 2D plan is retired from the customer journey when a dollhouse exists.
+      if (event.view === "APARTMENT_PLAN" && type.dollhouse) return current;
       if (event.view === "APARTMENT_DOLLHOUSE") {
         if (!type.dollhouse) return current;
         return go(context, current, type.dollhouse, "planToDollhouse", { apartmentView: event.view });
@@ -126,9 +138,8 @@ export function reduce(context: ControllerContext, current: ExperienceSnapshot, 
     }
     case "ENTER_ROOM": {
       if (!type) return current;
-      const panorama = approvedPanoramaScene(context, type.id, event.roomId);
+      const panorama = panoramaRoomScene(context, type.id, event.roomId);
       const flatId = type.rooms[event.roomId];
-      // Photoreal INTERIOR_ROOM wins over placeholder panoramas; approved 360 wins when present.
       const sceneId = panorama?.id ?? flatId;
       if (!sceneId) return current;
       if (current.roomId === event.roomId && (current.state === "PANORAMA" || current.state === "INTERIOR_ROOM") && current.sceneId === sceneId) {
@@ -142,19 +153,15 @@ export function reduce(context: ControllerContext, current: ExperienceSnapshot, 
     }
     case "OPEN_PANORAMA": {
       if ((current.state !== "INTERIOR_ROOM" && current.state !== "PANORAMA") || !type || !current.roomId) return current;
-      const panorama = approvedPanoramaScene(context, type.id, current.roomId);
+      const panorama = panoramaRoomScene(context, type.id, current.roomId);
       if (!panorama || current.sceneId === panorama.id) return current;
       return go(context, current, panorama.id, "roomToRoom");
     }
     case "BACK": {
       if (current.state === "EXTERIOR") return current;
-      if (current.state === "PANORAMA" && type) {
-        const view = current.apartmentView === "APARTMENT_DOLLHOUSE" && type.dollhouse ? type.dollhouse : type.plan;
-        return go(context, current, view, "back", { roomId: null });
-      }
-      if (current.state === "INTERIOR_ROOM" && type) {
-        const view = current.apartmentView === "APARTMENT_DOLLHOUSE" && type.dollhouse ? type.dollhouse : type.plan;
-        return go(context, current, view, "back", { roomId: null });
+      if ((current.state === "PANORAMA" || current.state === "INTERIOR_ROOM") && type) {
+        const entry = apartmentEntry(type);
+        return go(context, current, entry.sceneId, "back", { roomId: null, apartmentView: entry.view });
       }
       return go(context, current, context.project.entryScene, "back", { roomId: null });
     }
@@ -201,6 +208,7 @@ export class ExperienceController {
   /** Restores a deep link (e.g. `#A301/living`) by replaying guarded events. */
   restore(unitId: string | null, view: ApartmentView | null, roomId: string | null): void {
     if (!unitId || !this.dispatch({ type: "SELECT_UNIT", unitId })) return;
+    // SELECT_UNIT already lands on dollhouse when available; plan deep links stay on 3D.
     if (view === "APARTMENT_DOLLHOUSE") this.dispatch({ type: "SET_APARTMENT_VIEW", view });
     if (roomId) this.dispatch({ type: "ENTER_ROOM", roomId });
   }

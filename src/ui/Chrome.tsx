@@ -406,32 +406,17 @@ function ApartmentPanel({ onRequest }: { onRequest: () => void }) {
   );
 }
 
-function ViewSwitch() {
+function ApartmentEnter() {
   const engine = useEngine();
-  const snapshot = useSnapshot();
   const { t } = useLocale();
-  const type = engine.scenes.apartmentTypeForUnit(snapshot.unitId);
+  const type = engine.scenes.apartmentTypeForUnit(useSnapshot().unitId);
   if (!type) return null;
   return (
     <div className="view-switch">
-      <div className="segmented large" role="group">
-        <button type="button" aria-pressed={snapshot.state === "APARTMENT_PLAN"} onClick={() => engine.controller.dispatch({ type: "SET_APARTMENT_VIEW", view: "APARTMENT_PLAN" })}>
-          {t("plan")}
-        </button>
-        {type.dollhouse ? (
-          <button
-            type="button"
-            aria-pressed={snapshot.state === "APARTMENT_DOLLHOUSE"}
-            onClick={() => engine.controller.dispatch({ type: "SET_APARTMENT_VIEW", view: "APARTMENT_DOLLHOUSE" })}
-          >
-            {t("dollhouse")}
-          </button>
-        ) : null}
-      </div>
       <button type="button" className="button dark" onClick={() => engine.controller.dispatch({ type: "ENTER_ROOM", roomId: type.entryRoom })}>
         {t("enter")} <span aria-hidden="true">→</span>
       </button>
-      <p className="view-hint">{snapshot.state === "APARTMENT_PLAN" ? t("planHint") : t("dollhouseHint")}</p>
+      <p className="view-hint">{t("dollhouseHint")}</p>
     </div>
   );
 }
@@ -482,25 +467,21 @@ function RoomNav() {
   const roomIds = layout.rooms
     .map((room) => room.id)
     .filter((id) => {
+      const panorama = engine.loaded.project.scenes.find(
+        (entry) => entry.type === "PANORAMA" && entry.apartmentType === type.id && entry.roomId === id,
+      );
+      if (panorama?.type === "PANORAMA") {
+        const asset = engine.loaded.project.assets[panorama.asset];
+        if (asset?.kind === "panorama" && asset.provenance.kind !== "test-pattern") return true;
+      }
       const sceneId = type.rooms[id];
       if (!sceneId) return false;
       const roomScene = engine.loaded.project.scenes.find((entry) => entry.id === sceneId);
       if (!roomScene || roomScene.type !== "INTERIOR_ROOM") return Boolean(sceneId);
       const asset = engine.loaded.project.assets[roomScene.asset];
-      // Do not offer placeholder flat masters in the customer room rail.
       if (asset && "provenance" in asset && (asset.provenance.kind === "placeholder" || asset.provenance.kind === "test-pattern")) return false;
       return true;
     });
-  const scene = engine.scenes.scene(snapshot.sceneId);
-  const panoramaScene = engine.loaded.project.scenes.find(
-    (entry) => entry.type === "PANORAMA" && entry.apartmentType === type.id && entry.roomId === snapshot.roomId,
-  );
-  const panoramaAsset = panoramaScene?.type === "PANORAMA" ? engine.loaded.project.assets[panoramaScene.asset] : undefined;
-  const hasApprovedPanorama =
-    panoramaAsset?.kind === "panorama" &&
-    panoramaAsset.provenance.kind !== "placeholder" &&
-    panoramaAsset.provenance.kind !== "test-pattern";
-  const showingFlat = scene.type === "INTERIOR_ROOM" && hasApprovedPanorama;
   return (
     <nav className="room-nav glass" aria-label={t("rooms")}>
       {roomIds.map((roomId) => {
@@ -517,11 +498,6 @@ function RoomNav() {
           </button>
         );
       })}
-      {showingFlat ? (
-        <button type="button" className="pano-button" onClick={() => engine.controller.dispatch({ type: "OPEN_PANORAMA" })}>
-          {t("panorama")}
-        </button>
-      ) : null}
     </nav>
   );
 }
@@ -625,7 +601,7 @@ export function Chrome() {
       {state === "EXTERIOR" ? <ExteriorIntro onOpenUnits={() => setUnitsOpen(true)} /> : null}
       <UnitDrawer open={unitsOpen && state === "EXTERIOR"} onClose={() => setUnitsOpen(false)} />
       {state !== "EXTERIOR" ? <ApartmentPanel onRequest={() => setLeadOpen(true)} /> : null}
-      {state === "APARTMENT_PLAN" || state === "APARTMENT_DOLLHOUSE" ? <ViewSwitch /> : null}
+      {state === "APARTMENT_PLAN" || state === "APARTMENT_DOLLHOUSE" ? <ApartmentEnter /> : null}
       {state === "INTERIOR_ROOM" || state === "PANORAMA" ? (
         <>
           <Minimap />
