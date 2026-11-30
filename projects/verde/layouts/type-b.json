@@ -1,0 +1,55 @@
+{
+  "id": "type-b",
+  "name": { "bg": "Тип B · тристаен", "en": "Type B · two bedroom" },
+  "provenance": "Demonstration layout authored in metres for VERDE Type B. Distinct from Type A. Not an architect-supplied drawing.",
+  "units": "m",
+  "orientation": { "north": "up" },
+  "outline": { "width": 12.6, "depth": 8.4 },
+  "wallThickness": { "exterior": 0.25, "interior": 0.12 },
+  "ceilingHeight": 2.7,
+  "rooms": [
+    { "id": "living", "kind": "living", "label": { "bg": "Дневна", "en": "Living room" }, "rect": [0.25, 3.4, 7.1, 4.75] },
+    { "id": "kitchen", "kind": "kitchen", "label": { "bg": "Кухня", "en": "Kitchen" }, "rect": [0.25, 0.25, 4.4, 3.0] },
+    { "id": "entrance", "kind": "entrance", "label": { "bg": "Антре", "en": "Entrance" }, "rect": [4.8, 0.25, 1.7, 3.0] },
+    { "id": "bathroom", "kind": "bathroom", "label": { "bg": "Баня", "en": "Bathroom" }, "rect": [6.7, 0.25, 2.4, 3.0] },
+    { "id": "bedroom", "kind": "bedroom", "label": { "bg": "Спалня 1", "en": "Bedroom 1" }, "rect": [9.3, 0.25, 3.05, 4.0] },
+    { "id": "bedroom-2", "kind": "bedroom", "label": { "bg": "Спалня 2", "en": "Bedroom 2" }, "rect": [9.3, 4.4, 3.05, 3.75] },
+    { "id": "balcony", "kind": "balcony", "label": { "bg": "Тераса", "en": "Terrace" }, "rect": [0.0, 8.4, 9.0, 2.0], "outdoor": true }
+  ],
+  "openRooms": [["living", "kitchen"]],
+  "openings": [
+    { "id": "entry", "kind": "entry-door", "wall": "north", "at": [5.6, 0.125], "width": 1.0, "rooms": ["entrance"] },
+    { "id": "hall-living", "kind": "passage", "wall": "core", "at": [6.5, 3.2], "width": 1.2, "rooms": ["entrance", "living"] },
+    { "id": "bed1-door", "kind": "door", "wall": "bed-wall", "at": [9.2, 2.2], "width": 0.9, "rooms": ["entrance", "bedroom"] },
+    { "id": "bed2-door", "kind": "door", "wall": "bed-wall", "at": [9.2, 5.6], "width": 0.9, "rooms": ["living", "bedroom-2"] },
+    { "id": "bath-door", "kind": "door", "wall": "hall-bath", "at": [6.6, 1.7], "width": 0.8, "rooms": ["entrance", "bathroom"] },
+    { "id": "slider", "kind": "sliding-door", "wall": "south", "at": [3.5, 8.275], "width": 3.2, "rooms": ["living", "balcony"] },
+    { "id": "w-kitchen", "kind": "window", "wall": "west", "at": [0.125, 1.7], "width": 1.6, "sill": 0.9, "rooms": ["kitchen"] },
+    { "id": "w-bed1", "kind": "window", "wall": "east", "at": [12.475, 2.1], "width": 1.4, "sill": 0.8, "rooms": ["bedroom"] },
+    { "id": "w-bed2", "kind": "window", "wall": "east", "at": [12.475, 6.1], "width": 1.4, "sill": 0.8, "rooms": ["bedroom-2"] },
+    { "id": "w-bath", "kind": "window", "wall": "north", "at": [7.9, 0.125], "width": 0.7, "sill": 1.5, "rooms": ["bathroom"] }
+  ],
+  "walls": [
+    { "id": "north", "from": [0, 0.125], "to": [12.6, 0.125], "kind": "exterior" },
+    { "id": "south", "from": [0, 8.275], "to": [12.6, 8.275], "kind": "exterior" },
+    { "id": "west", "from": [0.125, 0], "to": [0.125, 8.4], "kind": "exterior" },
+    { "id": "east", "from": [12.475, 0], "to": [12.475, 8.4], "kind": "exterior" },
+    { "id": "core", "from": [6.55, 0.25], "to": [6.55, 3.25], "kind": "interior" },
+    { "id": "bed-wall", "from": [9.2, 0.25], "to": [9.2, 8.15], "kind": "interior" },
+    { "id": "hall-bath", "from": [6.6, 0.25], "to": [6.6, 3.25], "kind": "interior" },
+    { "id": "bed-split", "from": [9.26, 4.3], "to": [12.35, 4.3], "kind": "interior" }
+  ],
+  "furniture": [
+    { "id": "kitchen-run", "room": "kitchen", "label": "L-shaped oak kitchen with stone worktop along north and west walls", "rect": [0.35, 0.35, 3.8, 0.65] },
+    { "id": "island", "room": "kitchen", "label": "Oak breakfast island for three", "rect": [1.6, 1.6, 2.0, 0.9] },
+    { "id": "sofa", "room": "living", "label": "Large ivory sectional sofa facing the terrace", "rect": [1.2, 4.2, 3.4, 2.4] },
+    { "id": "dining", "room": "living", "label": "Oak dining table for six near the kitchen opening", "rect": [4.6, 3.7, 2.2, 1.1] },
+    { "id": "media", "room": "living", "label": "Walnut media wall on the bedroom partition", "rect": [8.5, 5.2, 0.4, 2.0] },
+    { "id": "bed1", "room": "bedroom", "label": "Oak double bed facing west", "rect": [10.0, 1.2, 2.0, 1.8] },
+    { "id": "wardrobe1", "room": "bedroom", "label": "Full-height wardrobe", "rect": [9.4, 0.4, 0.6, 2.4] },
+    { "id": "bed2", "room": "bedroom-2", "label": "Twin beds / flexible second bedroom with desk", "rect": [10.0, 5.2, 2.0, 1.6] },
+    { "id": "vanity", "room": "bathroom", "label": "Double oak vanity", "rect": [7.0, 2.5, 1.6, 0.5] },
+    { "id": "shower", "room": "bathroom", "label": "Walk-in shower", "rect": [8.2, 0.4, 0.8, 1.4] },
+    { "id": "terrace-set", "room": "balcony", "label": "Lounge chairs, dining for four and planters", "rect": [1.0, 8.7, 5.5, 1.3] }
+  ]
+}

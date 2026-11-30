@@ -1,0 +1,72 @@
+{
+  "id": "type-c",
+  "name": { "bg": "Тип C · четиристаен семеен", "en": "Type C · three bedroom family" },
+  "provenance": "Authoritative demonstration layout in metres for VERDE Type C. All Type C plans, hotspots, areas and interiors must derive from this file. Not an architect-approved drawing.",
+  "units": "m",
+  "orientation": { "north": "up" },
+  "outline": { "width": 14.6, "depth": 11.4 },
+  "wallThickness": { "exterior": 0.25, "interior": 0.12 },
+  "ceilingHeight": 2.75,
+  "areas": {
+    "interiorSqm": 114.3,
+    "terraceSqm": 22.1,
+    "grossSqm": 136.4,
+    "note": "Interior includes corridor; terrace is outdoor only. Conceptual demo values derived from room rects."
+  },
+  "rooms": [
+    { "id": "kitchen", "kind": "kitchen", "label": { "bg": "Кухня и трапезария", "en": "Kitchen and dining" }, "rect": [0.25, 0.25, 6.3, 2.9] },
+    { "id": "entrance", "kind": "entrance", "label": { "bg": "Антре", "en": "Entrance" }, "rect": [6.8, 0.25, 1.9, 2.9] },
+    { "id": "bathroom", "kind": "bathroom", "label": { "bg": "Баня", "en": "Bathroom" }, "rect": [8.9, 0.25, 2.4, 2.9] },
+    { "id": "study", "kind": "study", "label": { "bg": "Кабинет", "en": "Study" }, "rect": [11.5, 0.25, 2.85, 2.9] },
+    { "id": "hall", "kind": "other", "label": { "bg": "Коридор", "en": "Corridor" }, "rect": [6.8, 3.3, 7.55, 1.0] },
+    { "id": "living", "kind": "living", "label": { "bg": "Дневна", "en": "Living room" }, "rect": [0.25, 3.3, 6.3, 5.4] },
+    { "id": "bedroom", "kind": "bedroom", "label": { "bg": "Спалня 1", "en": "Bedroom 1" }, "rect": [6.8, 4.5, 3.7, 2.9] },
+    { "id": "bedroom-2", "kind": "bedroom", "label": { "bg": "Спалня 2", "en": "Bedroom 2" }, "rect": [10.7, 4.5, 3.65, 2.9] },
+    { "id": "bedroom-3", "kind": "bedroom", "label": { "bg": "Спалня 3", "en": "Bedroom 3" }, "rect": [6.8, 7.6, 7.55, 1.65] },
+    { "id": "balcony", "kind": "balcony", "label": { "bg": "Тераса", "en": "Terrace" }, "rect": [0.25, 8.9, 9.8, 2.25], "outdoor": true }
+  ],
+  "openRooms": [["living", "kitchen"]],
+  "openings": [
+    { "id": "entry", "kind": "entry-door", "wall": "north", "at": [7.75, 0.125], "width": 1.0, "rooms": ["entrance"] },
+    { "id": "entry-hall", "kind": "passage", "wall": "entry-south", "at": [7.75, 3.25], "width": 1.2, "rooms": ["entrance", "hall"] },
+    { "id": "hall-living", "kind": "passage", "wall": "core", "at": [6.7, 3.7], "width": 1.1, "rooms": ["hall", "living"] },
+    { "id": "bath-door", "kind": "door", "wall": "wet", "at": [8.85, 1.5], "width": 0.8, "rooms": ["entrance", "bathroom"] },
+    { "id": "study-door", "kind": "door", "wall": "study-wall", "at": [11.45, 1.5], "width": 0.8, "rooms": ["entrance", "study"] },
+    { "id": "bed1-door", "kind": "door", "wall": "hall-south", "at": [8.4, 4.45], "width": 0.9, "rooms": ["hall", "bedroom"] },
+    { "id": "bed2-door", "kind": "door", "wall": "hall-south", "at": [12.2, 4.45], "width": 0.9, "rooms": ["hall", "bedroom-2"] },
+    { "id": "bed3-door", "kind": "door", "wall": "core", "at": [6.7, 8.2], "width": 0.9, "rooms": ["living", "bedroom-3"] },
+    { "id": "slider", "kind": "sliding-door", "wall": "terrace-line", "at": [3.2, 8.85], "width": 3.4, "rooms": ["living", "balcony"] },
+    { "id": "w-kitchen", "kind": "window", "wall": "west", "at": [0.125, 1.5], "width": 1.6, "sill": 0.85, "rooms": ["kitchen"] },
+    { "id": "w-living", "kind": "window", "wall": "west", "at": [0.125, 5.8], "width": 2.0, "sill": 0.1, "rooms": ["living"] },
+    { "id": "w-study", "kind": "window", "wall": "east", "at": [14.475, 1.5], "width": 1.2, "sill": 0.8, "rooms": ["study"] },
+    { "id": "w-bed2", "kind": "window", "wall": "east", "at": [14.475, 5.8], "width": 1.3, "sill": 0.8, "rooms": ["bedroom-2"] },
+    { "id": "w-bed3", "kind": "window", "wall": "south", "at": [11.2, 11.275], "width": 2.0, "sill": 0.05, "rooms": ["bedroom-3"] }
+  ],
+  "walls": [
+    { "id": "north", "from": [0, 0.125], "to": [14.6, 0.125], "kind": "exterior" },
+    { "id": "south", "from": [0, 11.275], "to": [14.6, 11.275], "kind": "exterior" },
+    { "id": "west", "from": [0.125, 0], "to": [0.125, 11.4], "kind": "exterior" },
+    { "id": "east", "from": [14.475, 0], "to": [14.475, 11.4], "kind": "exterior" },
+    { "id": "core", "from": [6.7, 0.25], "to": [6.7, 8.8], "kind": "interior" },
+    { "id": "wet", "from": [8.85, 0.25], "to": [8.85, 3.15], "kind": "interior" },
+    { "id": "study-wall", "from": [11.45, 0.25], "to": [11.45, 3.15], "kind": "interior" },
+    { "id": "entry-south", "from": [6.8, 3.25], "to": [14.45, 3.25], "kind": "interior" },
+    { "id": "hall-south", "from": [6.8, 4.45], "to": [14.45, 4.45], "kind": "interior" },
+    { "id": "bed-split", "from": [10.65, 4.5], "to": [10.65, 7.4], "kind": "interior" },
+    { "id": "bed3-north", "from": [6.8, 7.55], "to": [14.45, 7.55], "kind": "interior" },
+    { "id": "terrace-line", "from": [0.25, 8.85], "to": [10.1, 8.85], "kind": "interior" }
+  ],
+  "furniture": [
+    { "id": "kitchen-run", "room": "kitchen", "label": "L-shaped oak kitchen with stone worktop along north wall", "rect": [0.4, 0.4, 4.8, 0.65] },
+    { "id": "dining", "room": "kitchen", "label": "Oak dining table for six", "rect": [1.6, 1.5, 2.8, 1.2] },
+    { "id": "sofa", "room": "living", "label": "L-shaped ivory sofa facing terrace", "rect": [1.0, 4.6, 3.4, 2.8] },
+    { "id": "coffee", "room": "living", "label": "Round oak coffee table on wool rug", "rect": [2.2, 6.0, 1.2, 1.2] },
+    { "id": "hall-bench", "room": "entrance", "label": "Oak bench, mirror and coat storage", "rect": [6.95, 0.4, 0.45, 1.5] },
+    { "id": "vanity", "room": "bathroom", "label": "Floating vanity, WC and walk-in shower", "rect": [9.1, 0.45, 2.0, 2.2] },
+    { "id": "desk", "room": "study", "label": "Walnut desk, two chairs and bookshelf — office furniture only", "rect": [11.7, 0.5, 2.4, 1.5] },
+    { "id": "bed1", "room": "bedroom", "label": "Double bed with two nightstands", "rect": [7.4, 5.0, 2.4, 1.9] },
+    { "id": "bed2", "room": "bedroom-2", "label": "Double bed with wardrobe — distinct composition from bedroom 1", "rect": [11.3, 5.0, 2.4, 1.9] },
+    { "id": "bed3", "room": "bedroom-3", "label": "Twin guest beds along south wall", "rect": [8.2, 7.85, 4.2, 1.1] },
+    { "id": "terrace-set", "room": "balcony", "label": "Two lounge chairs, table and planters", "rect": [1.2, 9.35, 5.5, 1.4] }
+  ]
+}

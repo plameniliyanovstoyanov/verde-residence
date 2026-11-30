@@ -1,0 +1,111 @@
+{
+  "projectId": "harbor",
+  "builtAt": "2026-11-30T18:15:31.843Z",
+  "assets": [
+    {
+      "id": "harbor-exterior",
+      "kind": "image",
+      "files": 6,
+      "kb": 652,
+      "corner": "#859ec6"
+    },
+    {
+      "id": "harbor-loft-plan",
+      "kind": "image",
+      "files": 6,
+      "kb": 162,
+      "corner": "#f8eee4"
+    },
+    {
+      "id": "harbor-loft-dollhouse",
+      "kind": "image",
+      "files": 6,
+      "kb": 205,
+      "corner": "#f7ede4"
+    },
+    {
+      "id": "harbor-loft-living",
+      "kind": "image",
+      "files": 6,
+      "kb": 319,
+      "corner": "#643d1c"
+    },
+    {
+      "id": "harbor-loft-kitchen",
+      "kind": "image",
+      "files": 6,
+      "kb": 190,
+      "corner": "#a88c76"
+    },
+    {
+      "id": "harbor-loft-bedroom",
+      "kind": "image",
+      "files": 6,
+      "kb": 219,
+      "corner": "#7d5635"
+    },
+    {
+      "id": "harbor-loft-bathroom",
+      "kind": "image",
+      "files": 6,
+      "kb": 154,
+      "corner": "#a28d78"
+    },
+    {
+      "id": "harbor-loft-entrance",
+      "kind": "image",
+      "files": 6,
+      "kb": 197,
+      "corner": "#a08a75"
+    },
+    {
+      "id": "harbor-loft-terrace",
+      "kind": "image",
+      "files": 6,
+      "kb": 370,
+      "corner": "#d2deec"
+    },
+    {
+      "id": "harbor-cabin-plan",
+      "kind": "image",
+      "files": 6,
+      "kb": 167,
+      "corner": "#f9f6f1"
+    },
+    {
+      "id": "harbor-cabin-dollhouse",
+      "kind": "image",
+      "files": 6,
+      "kb": 234,
+      "corner": "#f4ede7"
+    },
+    {
+      "id": "harbor-cabin-living",
+      "kind": "image",
+      "files": 6,
+      "kb": 369,
+      "corner": "#523d28"
+    },
+    {
+      "id": "harbor-cabin-kitchen",
+      "kind": "image",
+      "files": 6,
+      "kb": 233,
+      "corner": "#cec5be"
+    },
+    {
+      "id": "harbor-cabin-bathroom",
+      "kind": "image",
+      "files": 6,
+      "kb": 268,
+      "corner": "#433a31"
+    },
+    {
+      "id": "harbor-cabin-entrance",
+      "kind": "image",
+      "files": 6,
+      "kb": 209,
+      "corner": "#5c554d"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "projectId": "harbor",
+  "demo": true,
+  "currency": "EUR",
+  "updatedAt": "2026-11-30",
+  "units": [
+    {
+      "id": "H101",
+      "floorId": "F01",
+      "floor": 1,
+      "apartmentType": "cabin",
+      "status": "available",
+      "areaSqm": 46,
+      "rooms": 1,
+      "price": 161000,
+      "facade": "SW",
+      "demo": true
+    },
+    {
+      "id": "H102",
+      "floorId": "F01",
+      "floor": 1,
+      "apartmentType": "loft-a",
+      "status": "reserved",
+      "areaSqm": 79,
+      "rooms": 2,
+      "price": 221000,
+      "facade": "SE",
+      "terraceAreaSqm": 7,
+      "demo": true
+    },
+    {
+      "id": "H201",
+      "floorId": "F02",
+      "floor": 2,
+      "apartmentType": "loft-a",
+      "status": "available",
+      "areaSqm": 79,
+      "rooms": 2,
+      "price": 239000,
+      "facade": "SW",
+      "terraceAreaSqm": 7,
+      "demo": true
+    },
+    {
+      "id": "H301",
+      "floorId": "F03",
+      "floor": 3,
+      "apartmentType": "cabin",
+      "status": "sold",
+      "areaSqm": 46,
+      "rooms": 1,
+      "price": 175000,
+      "facade": "SE",
+      "demo": true
+    }
+  ]
+}
