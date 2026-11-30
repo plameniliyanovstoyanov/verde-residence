@@ -65,7 +65,7 @@ export function Stage({ originRef }: { originRef: MutableRefObject<Point | null>
 
   useEffect(() => {
     const initial = engine.controller.getSnapshot();
-    const assetId = engine.scenes.primaryAsset(initial.sceneId, initial.variantId);
+    const assetId = engine.scenes.primaryAsset(initial.sceneId, initial.variantId, initial.unitId);
     let active = true;
     engine.assets.load(assetId, undefined, "hero").catch(() => {
       if (!active) return;
@@ -88,7 +88,7 @@ export function Stage({ originRef }: { originRef: MutableRefObject<Point | null>
     setBusy(true);
     let cancelled = false;
     void (async () => {
-      const presentation = engine.scenes.presentation(target.sceneId, target.variantId);
+      const presentation = engine.scenes.presentation(target.sceneId, target.variantId, target.unitId);
       let error: string | null = null;
       try {
         await engine.assets.load(presentation.assetId, undefined, "hero");

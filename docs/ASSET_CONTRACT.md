@@ -19,15 +19,17 @@ Validate with `npm run validate:project -- <projectId>`.
 
 Scenes declare one of:
 
-- `EXTERIOR` — hero building imagery or an orbit **image sequence** (12–36 frames); hotspots for unit selection; day/evening variants; optional `orbit` + `frameHotspots`
+- `EXTERIOR` — hero building imagery or an orbit **image sequence** (production target 120–240 frames; demos may ship partial rings with `orbit.completeness: "partial"`); hotspots for unit selection; day/evening variants; optional `orbit` + `frameHotspots`
 - `APARTMENT_PLAN` — photoreal top-down plan on a studio background
 - `APARTMENT_DOLLHOUSE` — isometric / cutaway dollhouse
 - `INTERIOR_ROOM` — guided room stills with optional link anchors
-- `PANORAMA` — equirectangular 360 only when a true panorama asset exists (never a perspective still)
+- `PANORAMA` — equirectangular 360 only when a true panorama asset exists (never a perspective still). Doorway navigation uses yaw/pitch hotspots; see `docs/ROOM_PANORAMA_SPEC.md`.
+
+See `docs/ORBIT_ASSET_SPEC.md` for the production orbit delivery contract.
 
 ### Apartment types
 
-`apartmentTypes[]` is the reusable product model. Each type owns layout, plan, dollhouse, room scenes and optional transition overrides. Inventory units reference a type plus commercial fields (`price`, `status`, `mirrored`, `viewVariant`). Do not hardcode a single layout for every unit.
+`apartmentTypes[]` is the reusable product model. Each type owns layout, plan, dollhouse, room scenes, optional `bedrooms` / `designCollection`, and transition overrides. Inventory **instances** reference a type plus commercial fields (`price`, `status`, `mirrored`, `facade`, `viewDirection`, `viewVariant`, `windowViewAsset`, area splits). Do not hardcode a single layout for every unit. Multi-project: load with `?project=<id>` (e.g. `harbor`).
 
 Navigation and timing are owned by `ExperienceController` + `TransitionController`. Transition kinds: `zoom`, `push`, `crossfade`, `sequence`, `video`.
 

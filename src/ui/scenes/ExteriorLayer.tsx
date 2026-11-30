@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import { useEngine, useLocale, useReducedMotion, useSelection, useSnapshot, useViewport } from "../../app/context";
 import type { ExteriorScene, Point, Unit } from "../../engine/config/schema";
 import { polygonBounds, shapeAnchor } from "../../engine/hotspots/geometry";
-import { ExteriorSequenceViewer } from "../../engine/media/ExteriorSequenceViewer";
+import { ExteriorSequenceViewer, type FacadeId } from "../../engine/media/ExteriorSequenceViewer";
 import { formatPrice } from "../strings";
 import type { SceneLayerProps } from "./SceneLayer";
 import { percent, usePresentation } from "./frame";
@@ -71,12 +71,14 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
   const [shownVariants, setShownVariants] = useState<string[]>([variantId]);
   const [touchPreview, setTouchPreview] = useState(false);
   const [orbitBusy, setOrbitBusy] = useState(false);
+  const [autoOrbit, setAutoOrbit] = useState(false);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const gesture = useRef<{ startX: number; startY: number; view: View; distance: number; moved: boolean; mode: "pan" | "orbit" | "pinch" } | null>(null);
   const lastPointerType = useRef<string>("mouse");
   const hoverTracked = useRef(new Set<string>());
   const orbit = useRef<ExteriorSequenceViewer | null>(null);
   const { min, max } = scene.zoom;
+  const orbitIncomplete = isSequence && (orbitConfig?.completeness ?? "partial") !== "complete";
 
   useEffect(() => {
     if (!isSequence) {
@@ -94,6 +96,11 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
         primaryFrame: orbitConfig?.primaryFrame ?? 0,
         selectionRadius: orbitConfig?.selectionRadius ?? 2,
         pixelsPerFrame: orbitConfig?.pixelsPerFrame ?? 28,
+        targetFrameCount: orbitConfig?.targetFrameCount ?? 180,
+        completeness: orbitConfig?.completeness ?? "partial",
+        startAzimuthDeg: orbitConfig?.startAzimuthDeg ?? 180,
+        autoOrbitRpm: orbitConfig?.autoOrbitRpm ?? 0,
+        facadeHalfAngleDeg: orbitConfig?.facadeHalfAngleDeg ?? 95,
       },
       { day, evening },
       { initialFrame: orbitConfig?.primaryFrame ?? 0, reducedMotion },
@@ -108,7 +115,7 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
     });
     const order = viewer.preloadOrder();
     void (async () => {
-      for (const index of order.slice(0, 7)) {
+      for (const index of order.slice(0, Math.min(9, frameCount))) {
         try {
           await engine.assets.load(viewer.assetId, index, index === viewer.currentFrame ? "hero" : "next");
         } catch {
@@ -123,6 +130,13 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
       if (orbit.current === viewer) orbit.current = null;
     };
   }, [engine, isSequence, frameCount, presentation.assetId, orbitConfig, reducedMotion, scene.variants, variantId]);
+
+  useEffect(() => {
+    const viewer = orbit.current;
+    if (!viewer) return;
+    if (autoOrbit && !reducedMotion) viewer.startAutoOrbit(orbitConfig?.autoOrbitRpm || 1.2);
+    else viewer.stopAutoOrbit();
+  }, [autoOrbit, reducedMotion, orbitConfig?.autoOrbitRpm, frame, isSequence]);
 
   useEffect(() => {
     orbit.current?.setVariant(variantId === "evening" ? "evening" : "day");
@@ -149,7 +163,15 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
     [clamp, max, min],
   );
 
-  const shapes = engine.hotspots.unitShapes(scene, variantId, isSequence ? frame : undefined);
+  const shapes = useMemo(() => {
+    const all = engine.hotspots.unitShapes(scene, variantId, isSequence ? frame : undefined);
+    return all.filter((shape) => {
+      const unit = engine.selection.unit(shape.unitId);
+      if (!unit) return false;
+      if (!isSequence || !unit.facade || !orbit.current) return true;
+      return orbit.current.isFacadeVisible(unit.facade as FacadeId, frame);
+    });
+  }, [engine, scene, variantId, isSequence, frame]);
   const hovered = interactive && selectable ? selection.hoveredUnitId : null;
   const hoveredUnit = engine.selection.unit(hovered);
   const hoveredShape = shapes.find((shape) => shape.unitId === hovered);
@@ -208,7 +230,10 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
     const pannable = base.width * view.scale > viewport.width + 1 || base.height * view.scale > viewport.height + 1;
     const mode = points.length === 2 ? "pinch" : isSequence && view.scale <= 1.05 ? "orbit" : pannable ? "pan" : isSequence ? "orbit" : "pan";
     gesture.current = { startX: event.clientX, startY: event.clientY, view, distance, moved: false, mode };
-    if (mode === "orbit") orbit.current?.beginDrag(event.clientX);
+    if (mode === "orbit") {
+      setAutoOrbit(false);
+      orbit.current?.beginDrag(event.clientX);
+    }
   };
 
   const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -278,6 +303,7 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
       data-variant={variantId}
       data-frame={frame}
       data-orbit={isSequence ? "true" : "false"}
+      data-orbit-complete={orbitIncomplete ? "false" : "true"}
       data-selectable={selectable ? "true" : "false"}
       data-zoom={view.scale.toFixed(2)}
       onPointerDown={onPointerDown}
@@ -377,17 +403,27 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
         <>
           {isSequence ? (
             <div className="orbit-controls" onPointerDown={(event) => event.stopPropagation()}>
-              <button type="button" className="icon-button" aria-label={t("orbitLeft")} onClick={() => orbit.current?.step(-1)}>
+              <button type="button" className="icon-button" aria-label={t("orbitLeft")} onClick={() => { setAutoOrbit(false); orbit.current?.step(-1); }}>
                 ‹
               </button>
               <span className="orbit-meter" aria-live="polite">
                 {frame + 1}/{frameCount}
               </span>
-              <button type="button" className="icon-button" aria-label={t("orbitRight")} onClick={() => orbit.current?.step(1)}>
+              <button type="button" className="icon-button" aria-label={t("orbitRight")} onClick={() => { setAutoOrbit(false); orbit.current?.step(1); }}>
                 ›
+              </button>
+              <button
+                type="button"
+                className="icon-button"
+                aria-pressed={autoOrbit}
+                aria-label={t("orbitAuto")}
+                onClick={() => setAutoOrbit((value) => !value)}
+              >
+                {autoOrbit ? "❚❚" : "▷"}
               </button>
             </div>
           ) : null}
+          {orbitIncomplete ? <p className="orbit-incomplete">{t("orbitIncomplete")}</p> : null}
           <div className="zoom-controls" onPointerDown={(event) => event.stopPropagation()}>
             <button type="button" className="icon-button" aria-label={t("zoomIn")} onClick={() => zoomAt(1.35, viewport.width / 2, viewport.height / 2)}>
               +

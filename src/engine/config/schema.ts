@@ -128,6 +128,8 @@ const sceneBase = {
   title: localizedSchema.optional(),
 };
 
+const facadeIdSchema = z.enum(["N", "NE", "E", "SE", "S", "SW", "W", "NW"]);
+
 const exteriorOrbitSchema = z.object({
   /** Prefer sequence assets on variants; still images remain valid for single-angle projects. */
   primaryFrame: z.number().int().min(0).default(0),
@@ -136,6 +138,15 @@ const exteriorOrbitSchema = z.object({
   pixelsPerFrame: z.number().positive().default(28),
   /** Explicit keyframes that carry hotspot maps; defaults to primaryFrame only. */
   selectionFrames: z.array(z.number().int().min(0)).optional(),
+  /** Production target for a full cinematic orbit (typically 120–240). */
+  targetFrameCount: z.number().int().min(12).max(360).default(180),
+  /** Honest status until a consistent full orbit ships. */
+  completeness: z.enum(["partial", "complete"]).default("partial"),
+  /** Camera azimuth at frame 0 (degrees). */
+  startAzimuthDeg: z.number().default(225),
+  /** Optional automatic cinematic orbit (revolutions per minute). */
+  autoOrbitRpm: z.number().min(0).max(4).default(0),
+  facadeHalfAngleDeg: z.number().positive().max(120).default(78),
 });
 
 const exteriorSceneSchema = z.object({
@@ -168,12 +179,23 @@ const roomLinkSchema = z.object({
   anchor: point,
 });
 
+/** Door / passage hotspot on an equirectangular panorama (degrees). */
+const panoramaHotspotSchema = z.object({
+  id: z.string().min(1),
+  to: z.string().min(1),
+  kind: z.enum(["door", "passage", "terrace", "return"]).default("door"),
+  yawDeg: z.number(),
+  pitchDeg: z.number().default(0),
+  label: localizedSchema.optional(),
+});
+
 const interiorSceneSchema = z.object({
   ...sceneBase,
   type: z.literal("INTERIOR_ROOM"),
   apartmentType: z.string().min(1),
   roomId: z.string().min(1),
   asset: z.string().min(1),
+  /** Optional linked PANORAMA scene asset id; preferred when present. */
   panorama: z.string().optional(),
   links: z.array(roomLinkSchema).default([]),
 });
@@ -185,9 +207,20 @@ const panoramaSceneSchema = z.object({
   roomId: z.string().min(1),
   asset: z.string().min(1),
   initialYawDeg: z.number().default(0),
+  initialPitchDeg: z.number().default(0),
+  /** Doorway / passage hotspots in panorama space. */
+  hotspots: z.array(panoramaHotspotSchema).default([]),
 });
 
 export const sceneSchema = z.discriminatedUnion("type", [exteriorSceneSchema, apartmentSceneSchema, interiorSceneSchema, panoramaSceneSchema]);
+
+const designCollectionSchema = z.enum([
+  "japandi",
+  "contemporary-luxury",
+  "scandinavian",
+  "modern-urban",
+  "premium-natural",
+]);
 
 const apartmentTypeSchema = z.object({
   id: z.string().min(1),
@@ -196,6 +229,10 @@ const apartmentTypeSchema = z.object({
   plan: z.string().min(1),
   dollhouse: z.string().optional(),
   entryRoom: z.string().min(1),
+  /** Bedrooms only (studio = 0). Inventory `rooms` may still include living spaces. */
+  bedrooms: z.number().int().min(0).max(8).optional(),
+  /** Reusable interior design collection for this layout. */
+  designCollection: designCollectionSchema.optional(),
   /** roomId -> INTERIOR_ROOM scene id */
   rooms: z.record(z.string(), z.string()),
   /** Optional mirrored sibling type used by inventory instances. */
@@ -288,8 +325,27 @@ export const projectSchema = z
           ctx.addIssue({ code: "custom", message: `Asset "${scene.panorama}" is not an equirectangular panorama`, path: ["scenes", index, "panorama"] });
         }
       }
-      if (scene.type === "PANORAMA" && project.assets[scene.asset]?.kind !== "panorama") {
-        ctx.addIssue({ code: "custom", message: `PANORAMA scene needs a panorama asset`, path: ["scenes", index, "asset"] });
+      if (scene.type === "PANORAMA") {
+        if (project.assets[scene.asset]?.kind !== "panorama") {
+          ctx.addIssue({ code: "custom", message: `PANORAMA scene needs a panorama asset`, path: ["scenes", index, "asset"] });
+        }
+        const type = project.apartmentTypes.find((entry) => entry.id === scene.apartmentType);
+        scene.hotspots.forEach((hotspot, h) => {
+          const hasPano = project.scenes.some(
+            (entry) => entry.type === "PANORAMA" && entry.apartmentType === scene.apartmentType && entry.roomId === hotspot.to,
+          );
+          const hasFlat = Boolean(type?.rooms[hotspot.to]);
+          if (!hasPano && !hasFlat) {
+            ctx.addIssue({
+              code: "custom",
+              message: `Hotspot target room "${hotspot.to}" has no scene`,
+              path: ["scenes", index, "hotspots", h, "to"],
+            });
+          }
+          if (Math.abs(hotspot.pitchDeg) > 85) {
+            ctx.addIssue({ code: "custom", message: "Hotspot pitchDeg must be within ±85", path: ["scenes", index, "hotspots", h, "pitchDeg"] });
+          }
+        });
       }
     });
     project.apartmentTypes.forEach((type, index) => {
@@ -340,13 +396,24 @@ export const unitSchema = z.object({
   apartmentType: z.string().min(1),
   status: z.enum(["available", "reserved", "sold"]),
   areaSqm: z.number().positive(),
+  /** Interior area when different from marketed total. */
+  interiorAreaSqm: z.number().positive().optional(),
+  terraceAreaSqm: z.number().nonnegative().optional(),
   rooms: z.number().int().positive(),
   price: z.number().positive(),
   orientation: localizedSchema.optional(),
+  /** Primary facade face used for orbit occlusion / highlight culling. */
+  facade: facadeIdSchema.optional(),
+  /** Compass view direction for window-view compositing. */
+  viewDirection: facadeIdSchema.optional(),
   /** When true, presentation may flip the layout / prefer mirroredOf media. */
   mirrored: z.boolean().optional(),
   /** Optional marketing view label override (e.g. mountain / courtyard). */
   viewVariant: z.string().optional(),
+  /** Optional per-instance window / balcony view still (asset id). */
+  windowViewAsset: z.string().optional(),
+  /** Optional per-instance design override. */
+  designCollection: designCollectionSchema.optional(),
   demo: z.boolean(),
 });
 
@@ -369,6 +436,7 @@ export type ExteriorScene = z.infer<typeof exteriorSceneSchema>;
 export type ApartmentScene = z.infer<typeof apartmentSceneSchema>;
 export type InteriorScene = z.infer<typeof interiorSceneSchema>;
 export type PanoramaScene = z.infer<typeof panoramaSceneSchema>;
+export type PanoramaHotspot = z.infer<typeof panoramaHotspotSchema>;
 export type AssetConfig = z.infer<typeof assetSchema>;
 export type ImageLikeAsset = Extract<AssetConfig, { kind: "image" | "sequence" | "panorama" }>;
 export type FacadeGrid = z.infer<typeof facadeGridSchema>;
@@ -381,6 +449,8 @@ export type Layout = z.infer<typeof layoutSchema>;
 export type LayoutRoom = Layout["rooms"][number];
 export type Unit = z.infer<typeof unitSchema>;
 export type Inventory = z.infer<typeof inventorySchema>;
+export type FacadeId = z.infer<typeof facadeIdSchema>;
+export type DesignCollection = z.infer<typeof designCollectionSchema>;
 export type Point = [number, number];
 export type Polygon = Point[];
 export type Localized = Record<string, string>;

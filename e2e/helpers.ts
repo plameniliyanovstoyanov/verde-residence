@@ -5,12 +5,14 @@ export async function settled(page: Page, state?: string): Promise<void> {
   await page.waitForSelector(selector);
 }
 
-/** Fails when the visible stage layer has no decoded image: a blank frame is a failed acceptance test. */
+/** Fails when the visible stage layer has no decoded image / panorama: a blank frame is a failed acceptance test. */
 export async function expectPainted(page: Page): Promise<void> {
   const painted = await page.evaluate(() => {
     const layer = document.querySelector('.stage-layer[data-active="true"]');
     if (!layer) return "no active layer";
     if (layer.querySelector(".media-error")) return "media error";
+    const canvas = layer.querySelector<HTMLCanvasElement>("canvas.panorama-canvas");
+    if (canvas && canvas.width > 0 && canvas.height > 0 && !layer.querySelector(".panorama-loading")) return "ok";
     const images = [...layer.querySelectorAll<HTMLImageElement>("img.scene-image")];
     const visible = images.filter((image) => getComputedStyle(image).opacity !== "0");
     if (!visible.some((image) => image.complete && image.naturalWidth > 0)) return "no decoded image";

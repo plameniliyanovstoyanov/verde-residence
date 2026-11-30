@@ -1,5 +1,6 @@
 import type { InventoryProvider } from "../../platform/interfaces";
 import { resolveUnitHotspots } from "../hotspots/geometry";
+import { auditArchitecture } from "./architectureAudit";
 import { formatIssues, layoutSchema, projectSchema, type Inventory, type Layout, type ProjectConfig, type Unit } from "./schema";
 
 export interface LoadedProject {
@@ -117,10 +118,19 @@ export class ProjectConfigurationManager {
     const { errors, warnings } = crossValidate(project, inventory, layouts);
     if (errors.length) throw new ProjectLoadError(`Inconsistent project: ${errors.join("; ")}`, "invalid");
 
+    const units = new Map(inventory.units.map((unit) => [unit.id, unit]));
+    const architecture = auditArchitecture(project, layouts, units);
+    for (const finding of architecture) {
+      const line = `[${finding.code}] ${finding.apartmentType}${finding.roomId ? "/" + finding.roomId : ""}: ${finding.message}`;
+      if (finding.severity === "error") errors.push(line);
+      else warnings.push(line);
+    }
+    if (errors.length) throw new ProjectLoadError(`Inconsistent project: ${errors.join("; ")}`, "invalid");
+
     return {
       project,
       inventory,
-      units: new Map(inventory.units.map((unit) => [unit.id, unit])),
+      units,
       layouts,
       mediaBaseUrl: this.mediaBaseOverride ? `${this.mediaBaseOverride.replace(/\/$/, "")}/${projectId}` : `${root}/media`,
       warnings,

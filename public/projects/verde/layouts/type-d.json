@@ -1,55 +1,272 @@
 {
   "id": "type-d",
-  "name": { "bg": "Тип D · пентхаус", "en": "Type D · penthouse" },
-  "provenance": "Demonstration layout authored in metres for VERDE Type D penthouse with oversized terrace. Not an architect-supplied drawing.",
+  "name": {
+    "bg": "Тип D · студио",
+    "en": "Type D · studio"
+  },
+  "provenance": "Demonstration compact studio (~45 m²) for VERDE. Not architect-approved.",
   "units": "m",
-  "orientation": { "north": "up" },
-  "outline": { "width": 16.2, "depth": 10.0 },
-  "wallThickness": { "exterior": 0.28, "interior": 0.12 },
-  "ceilingHeight": 3.0,
+  "orientation": {
+    "north": "up"
+  },
+  "outline": {
+    "width": 7.2,
+    "depth": 6.4
+  },
+  "wallThickness": {
+    "exterior": 0.22,
+    "interior": 0.1
+  },
+  "ceilingHeight": 2.7,
   "rooms": [
-    { "id": "living", "kind": "living", "label": { "bg": "Дневна", "en": "Living room" }, "rect": [0.3, 3.8, 8.2, 5.9] },
-    { "id": "kitchen", "kind": "kitchen", "label": { "bg": "Кухня", "en": "Kitchen" }, "rect": [0.3, 0.3, 5.2, 3.3] },
-    { "id": "dining", "kind": "dining", "label": { "bg": "Трапезария", "en": "Dining" }, "rect": [5.7, 0.3, 2.8, 3.3] },
-    { "id": "entrance", "kind": "entrance", "label": { "bg": "Антре", "en": "Entrance" }, "rect": [8.8, 0.3, 2.2, 3.3] },
-    { "id": "bathroom", "kind": "bathroom", "label": { "bg": "Баня", "en": "Bathroom" }, "rect": [11.2, 0.3, 2.4, 2.4] },
-    { "id": "bedroom", "kind": "bedroom", "label": { "bg": "Главна спалня", "en": "Master bedroom" }, "rect": [11.2, 2.9, 4.7, 4.2] },
-    { "id": "bedroom-2", "kind": "bedroom", "label": { "bg": "Спалня 2", "en": "Bedroom 2" }, "rect": [8.8, 7.2, 3.6, 2.5] },
-    { "id": "bathroom-2", "kind": "bathroom", "label": { "bg": "Баня en-suite", "en": "En-suite" }, "rect": [13.8, 0.3, 2.1, 2.4] },
-    { "id": "balcony", "kind": "balcony", "label": { "bg": "Покривна тераса", "en": "Roof terrace" }, "rect": [0.0, 10.0, 16.2, 4.2], "outdoor": true }
+    {
+      "id": "living",
+      "kind": "living",
+      "label": {
+        "bg": "Дневна / спалня",
+        "en": "Living / sleep"
+      },
+      "rect": [
+        0.25,
+        2.4,
+        4.7,
+        3.75
+      ]
+    },
+    {
+      "id": "kitchen",
+      "kind": "kitchen",
+      "label": {
+        "bg": "Кухненски бокс",
+        "en": "Kitchenette"
+      },
+      "rect": [
+        0.25,
+        0.25,
+        3.4,
+        2
+      ]
+    },
+    {
+      "id": "entrance",
+      "kind": "entrance",
+      "label": {
+        "bg": "Антре",
+        "en": "Entrance"
+      },
+      "rect": [
+        3.8,
+        0.25,
+        1.5,
+        2
+      ]
+    },
+    {
+      "id": "bathroom",
+      "kind": "bathroom",
+      "label": {
+        "bg": "Баня",
+        "en": "Bathroom"
+      },
+      "rect": [
+        5.45,
+        0.25,
+        1.5,
+        2.4
+      ]
+    }
   ],
-  "openRooms": [["living", "kitchen", "dining"]],
+  "openRooms": [
+    [
+      "living",
+      "kitchen"
+    ]
+  ],
   "openings": [
-    { "id": "entry", "kind": "entry-door", "wall": "north", "at": [9.8, 0.14], "width": 1.2, "rooms": ["entrance"] },
-    { "id": "hall-living", "kind": "passage", "wall": "core", "at": [8.7, 3.5], "width": 1.4, "rooms": ["entrance", "living"] },
-    { "id": "master-door", "kind": "door", "wall": "suite", "at": [11.1, 4.5], "width": 1.0, "rooms": ["entrance", "bedroom"] },
-    { "id": "ensuite-door", "kind": "door", "wall": "suite", "at": [13.7, 2.0], "width": 0.8, "rooms": ["bedroom", "bathroom-2"] },
-    { "id": "bath-door", "kind": "door", "wall": "suite", "at": [11.1, 1.4], "width": 0.8, "rooms": ["entrance", "bathroom"] },
-    { "id": "bed2-door", "kind": "door", "wall": "suite", "at": [10.2, 7.1], "width": 0.9, "rooms": ["living", "bedroom-2"] },
-    { "id": "slider-main", "kind": "sliding-door", "wall": "south", "at": [3.5, 9.86], "width": 4.2, "rooms": ["living", "balcony"] },
-    { "id": "slider-master", "kind": "sliding-door", "wall": "south", "at": [12.8, 9.86], "width": 2.4, "rooms": ["bedroom", "balcony"] },
-    { "id": "w-kitchen", "kind": "window", "wall": "west", "at": [0.14, 1.8], "width": 2.0, "sill": 0.9, "rooms": ["kitchen"] },
-    { "id": "w-dining", "kind": "window", "wall": "north", "at": [7.0, 0.14], "width": 1.6, "sill": 0.9, "rooms": ["dining"] }
+    {
+      "id": "entry",
+      "kind": "entry-door",
+      "wall": "north",
+      "at": [
+        4.4,
+        0.11
+      ],
+      "width": 0.9,
+      "rooms": [
+        "entrance"
+      ]
+    },
+    {
+      "id": "bath-door",
+      "kind": "door",
+      "wall": "core",
+      "at": [
+        5.35,
+        1.2
+      ],
+      "width": 0.75,
+      "rooms": [
+        "entrance",
+        "bathroom"
+      ]
+    },
+    {
+      "id": "w-south",
+      "kind": "window",
+      "wall": "south",
+      "at": [
+        2.2,
+        6.29
+      ],
+      "width": 2.4,
+      "sill": 0.1,
+      "rooms": [
+        "living"
+      ]
+    },
+    {
+      "id": "w-west",
+      "kind": "window",
+      "wall": "west",
+      "at": [
+        0.11,
+        1.2
+      ],
+      "width": 1.2,
+      "sill": 0.9,
+      "rooms": [
+        "kitchen"
+      ]
+    }
   ],
   "walls": [
-    { "id": "north", "from": [0, 0.14], "to": [16.2, 0.14], "kind": "exterior" },
-    { "id": "south", "from": [0, 9.86], "to": [16.2, 9.86], "kind": "exterior" },
-    { "id": "west", "from": [0.14, 0], "to": [0.14, 10.0], "kind": "exterior" },
-    { "id": "east", "from": [16.06, 0], "to": [16.06, 10.0], "kind": "exterior" },
-    { "id": "core", "from": [8.7, 0.3], "to": [8.7, 7.1], "kind": "interior" },
-    { "id": "suite", "from": [11.1, 0.3], "to": [11.1, 7.1], "kind": "interior" },
-    { "id": "dining-split", "from": [5.6, 0.3], "to": [5.6, 3.5], "kind": "interior" },
-    { "id": "guest-wall", "from": [8.8, 7.1], "to": [16.0, 7.1], "kind": "interior" }
+    {
+      "id": "north",
+      "from": [
+        0,
+        0.11
+      ],
+      "to": [
+        7.2,
+        0.11
+      ],
+      "kind": "exterior"
+    },
+    {
+      "id": "south",
+      "from": [
+        0,
+        6.29
+      ],
+      "to": [
+        7.2,
+        6.29
+      ],
+      "kind": "exterior"
+    },
+    {
+      "id": "west",
+      "from": [
+        0.11,
+        0
+      ],
+      "to": [
+        0.11,
+        6.4
+      ],
+      "kind": "exterior"
+    },
+    {
+      "id": "east",
+      "from": [
+        7.09,
+        0
+      ],
+      "to": [
+        7.09,
+        6.4
+      ],
+      "kind": "exterior"
+    },
+    {
+      "id": "core",
+      "from": [
+        5.35,
+        0.25
+      ],
+      "to": [
+        5.35,
+        2.75
+      ],
+      "kind": "interior"
+    }
   ],
   "furniture": [
-    { "id": "kitchen", "room": "kitchen", "label": "Statement stone island and oak cabinetry", "rect": [0.5, 0.5, 4.4, 2.6] },
-    { "id": "dining", "room": "dining", "label": "Sculptural dining table for eight", "rect": [6.0, 1.0, 2.2, 1.8] },
-    { "id": "sofa", "room": "living", "label": "Oversized ivory modular sofa and fireplace wall", "rect": [1.2, 4.6, 4.8, 3.2] },
-    { "id": "lounge", "room": "living", "label": "Conversation chairs toward terrace", "rect": [6.2, 6.4, 2.0, 2.2] },
-    { "id": "master-bed", "room": "bedroom", "label": "King bed with lounge corner", "rect": [12.0, 3.6, 3.2, 2.4] },
-    { "id": "guest-bed", "room": "bedroom-2", "label": "Guest double with wardrobe", "rect": [9.2, 7.5, 2.8, 1.8] },
-    { "id": "ensuite", "room": "bathroom-2", "label": "Stone wet-room en-suite", "rect": [14.0, 0.5, 1.7, 2.0] },
-    { "id": "bath", "room": "bathroom", "label": "Guest bath with freestanding tub", "rect": [11.4, 0.5, 2.0, 2.0] },
-    { "id": "terrace", "room": "balcony", "label": "Roof garden, outdoor kitchen, lounge and dining", "rect": [1.0, 10.5, 13.5, 3.0] }
+    {
+      "id": "sofa-bed",
+      "room": "living",
+      "label": "Compact sofa-bed facing the south window",
+      "rect": [
+        1.2,
+        4.2,
+        2.2,
+        0.9
+      ]
+    },
+    {
+      "id": "desk",
+      "room": "living",
+      "label": "Wall desk and stool",
+      "rect": [
+        4.2,
+        2.6,
+        0.5,
+        1.2
+      ]
+    },
+    {
+      "id": "kitchen-run",
+      "room": "kitchen",
+      "label": "Linear kitchenette with induction hob",
+      "rect": [
+        0.35,
+        0.35,
+        2.8,
+        0.55
+      ]
+    },
+    {
+      "id": "table",
+      "room": "kitchen",
+      "label": "Two-seat dining ledge",
+      "rect": [
+        1,
+        1.3,
+        1.4,
+        0.6
+      ]
+    },
+    {
+      "id": "shower",
+      "room": "bathroom",
+      "label": "Walk-in shower",
+      "rect": [
+        5.55,
+        0.35,
+        1.2,
+        1
+      ]
+    },
+    {
+      "id": "vanity",
+      "room": "bathroom",
+      "label": "Compact vanity",
+      "rect": [
+        5.55,
+        1.8,
+        0.9,
+        0.45
+      ]
+    }
   ]
 }

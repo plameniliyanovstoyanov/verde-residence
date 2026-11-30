@@ -1,9 +1,17 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useEngine, useLocale, useViewport } from "../../app/context";
 import type { ApartmentScene, Point } from "../../engine/config/schema";
 import { pick } from "../strings";
 import type { SceneLayerProps } from "./SceneLayer";
 import { frameStyle, percent, usePresentation } from "./frame";
+
+function useHotspotDebug(): boolean {
+  return useMemo(() => {
+    if (typeof window === "undefined") return false;
+    if (!import.meta.env.DEV) return false;
+    return new URLSearchParams(window.location.search).get("hotspotDebug") === "1";
+  }, []);
+}
 
 export function ApartmentLayer({ scene, interactive, originRef }: SceneLayerProps & { scene: ApartmentScene }) {
   const engine = useEngine();
@@ -11,6 +19,7 @@ export function ApartmentLayer({ scene, interactive, originRef }: SceneLayerProp
   const { t, locale } = useLocale();
   const presentation = usePresentation(scene.id, "");
   const [hovered, setHovered] = useState<string | null>(null);
+  const hotspotDebug = useHotspotDebug();
   const type = engine.scenes.apartmentType(scene.apartmentType);
   const layout = engine.scenes.layoutFor(type);
   const rooms = engine.hotspots.roomShapes(scene, layout);
@@ -29,20 +38,38 @@ export function ApartmentLayer({ scene, interactive, originRef }: SceneLayerProp
       <div className="scene-frame" style={frameStyle(fit)}>
         <img className="scene-image" src={presentation.src} alt="" draggable={false} />
         {isPlan ? (
-          <svg className="room-hotspots" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+          <svg
+            className="room-hotspots"
+            viewBox="0 0 1 1"
+            preserveAspectRatio="none"
+            aria-hidden={hotspotDebug ? undefined : true}
+            data-debug={hotspotDebug ? "true" : "false"}
+          >
             {rooms.map((room) =>
               room.polygon ? (
-                <polygon
-                  key={room.roomId}
-                  className="room-hotspot"
-                  data-room={room.roomId}
-                  data-hovered={hovered === room.roomId ? "true" : "false"}
-                  points={room.polygon.map(([x, y]) => `${x},${y}`).join(" ")}
-                  vectorEffect="non-scaling-stroke"
-                  onPointerEnter={() => interactive && setHovered(room.roomId)}
-                  onPointerLeave={() => setHovered(null)}
-                  onClick={() => interactive && enter(room.roomId, room.anchor)}
-                />
+                <g key={room.roomId}>
+                  <polygon
+                    className="room-hotspot"
+                    data-room={room.roomId}
+                    data-hovered={hovered === room.roomId ? "true" : "false"}
+                    points={room.polygon.map(([x, y]) => `${x},${y}`).join(" ")}
+                    vectorEffect="non-scaling-stroke"
+                    onPointerEnter={() => interactive && setHovered(room.roomId)}
+                    onPointerLeave={() => setHovered(null)}
+                    onClick={() => interactive && enter(room.roomId, room.anchor)}
+                  />
+                  {hotspotDebug ? (
+                    <text
+                      x={room.anchor[0]}
+                      y={room.anchor[1]}
+                      className="hotspot-debug-label"
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                    >
+                      {room.roomId}
+                    </text>
+                  ) : null}
+                </g>
               ) : null,
             )}
           </svg>

@@ -53,7 +53,7 @@ export function App() {
         engine.controller.restore(unitId, view, roomId);
         const snapshot = engine.controller.getSnapshot();
         try {
-          await engine.assets.load(engine.scenes.primaryAsset(snapshot.sceneId, snapshot.variantId), undefined, "hero");
+          await engine.assets.load(engine.scenes.primaryAsset(snapshot.sceneId, snapshot.variantId, snapshot.unitId), undefined, "hero");
         } catch {
           // The stage renders an explicit media error for this scene; boot continues.
         }

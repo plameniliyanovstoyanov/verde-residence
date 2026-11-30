@@ -12,6 +12,7 @@ VERDE demonstration stills and the plan→dollhouse sequence under `assets/sourc
 | `verde-type-a-dollhouse.jpg` | Plan + layout | Matching cutaway |
 | `plan-to-dollhouse-frames/` | Plan + dollhouse masters | 30 extracted frames from image-to-video |
 | Room stills (`living`, `kitchen`, `bedroom`, `bathroom`, `entrance`, `terrace`) | Plan + dollhouse (+ interior concept refs) | Guided interiors; kitchen edited to remove plan-inconsistent island |
+| Type C equirectangular panoramas (`assets/source/generated/panoramas/type-c/*.jpg`) | `layouts/type-c.json` door graph | **PLACEHOLDER** 4096×2048 masters for node-based 360 navigation. Must be replaced with photoreal Type C panoramas before commercial / investor use. See `docs/ROOM_PANORAMA_SPEC.md`. |
 
 License: generated for this repository’s demo. Redistribute only with the in-product disclosure that data and imagery are conceptual / demo. Not a real property offer.
 

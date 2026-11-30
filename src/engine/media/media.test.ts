@@ -56,7 +56,7 @@ describe("effectiveSpec", () => {
 
 describe("clampView", () => {
   it("wraps yaw into [-180, 180) and limits pitch and field of view", () => {
-    expect(clampView({ yawDeg: 190, pitchDeg: 100, fovDeg: 10 })).toEqual({ yawDeg: -170, pitchDeg: 85, fovDeg: 35 });
-    expect(clampView({ yawDeg: -540, pitchDeg: -100, fovDeg: 200 })).toEqual({ yawDeg: -180, pitchDeg: -85, fovDeg: 100 });
+    expect(clampView({ yawDeg: 190, pitchDeg: 100, fovDeg: 10 })).toEqual({ yawDeg: -170, pitchDeg: 85, fovDeg: 40 });
+    expect(clampView({ yawDeg: -540, pitchDeg: -100, fovDeg: 200 })).toEqual({ yawDeg: -180, pitchDeg: -85, fovDeg: 95 });
   });
 });

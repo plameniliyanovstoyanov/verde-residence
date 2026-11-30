@@ -56,7 +56,8 @@
     "type-a": "layouts/type-a.json",
     "type-b": "layouts/type-b.json",
     "type-c": "layouts/type-c.json",
-    "type-d": "layouts/type-d.json"
+    "type-d": "layouts/type-d.json",
+    "type-e": "layouts/type-e.json"
   },
   "assets": {
     "exterior-day": {
@@ -626,11 +627,13 @@
         0.45
       ],
       "provenance": {
-        "kind": "ai-generated",
-        "tool": "Cursor GenerateImage / GenerateVideo",
-        "basedOn": [],
+        "kind": "rendered",
+        "tool": "scripts/rebuild-type-c-from-layout.mjs",
+        "basedOn": [
+          "layouts/type-c.json"
+        ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "Type C plan"
+        "note": "Geometric plan rendered from authoritative Type C layout — hotspot source of truth"
       }
     },
     "type-c-dollhouse": {
@@ -654,12 +657,13 @@
       ],
       "provenance": {
         "kind": "ai-generated",
-        "tool": "Cursor GenerateImage / GenerateVideo",
+        "tool": "Cursor GenerateImage",
         "basedOn": [
-          "type-c-plan"
+          "type-c-plan",
+          "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "Type C dollhouse"
+        "note": "Type C dollhouse conditioned on authoritative plan"
       }
     },
     "type-c-living": {
@@ -722,7 +726,7 @@
     },
     "type-c-kitchen": {
       "kind": "image",
-      "source": "assets/source/generated/verde-type-c-living.jpg",
+      "source": "assets/source/generated/verde-type-c-kitchen.jpg",
       "width": 1280,
       "height": 720,
       "widths": [
@@ -741,17 +745,18 @@
       ],
       "provenance": {
         "kind": "ai-generated",
-        "tool": "Cursor GenerateImage / GenerateVideo",
+        "tool": "Cursor GenerateImage",
         "basedOn": [
-          "type-c-plan"
+          "type-c-plan",
+          "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "Type C kitchen pending dedicated still"
+        "note": "Type C dedicated interior conditioned on authoritative plan"
       }
     },
     "type-c-bathroom": {
       "kind": "image",
-      "source": "assets/source/generated/verde-type-a-bathroom.jpg",
+      "source": "assets/source/generated/verde-type-c-bathroom.jpg",
       "width": 1280,
       "height": 720,
       "widths": [
@@ -770,17 +775,18 @@
       ],
       "provenance": {
         "kind": "ai-generated",
-        "tool": "Cursor GenerateImage / GenerateVideo",
+        "tool": "Cursor GenerateImage",
         "basedOn": [
-          "type-a-bathroom"
+          "type-c-plan",
+          "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "Placeholder bathroom"
+        "note": "Dedicated Type C bathroom"
       }
     },
     "type-c-entrance": {
       "kind": "image",
-      "source": "assets/source/generated/verde-type-a-entrance.jpg",
+      "source": "assets/source/generated/verde-type-c-entrance.jpg",
       "width": 1280,
       "height": 720,
       "widths": [
@@ -799,17 +805,18 @@
       ],
       "provenance": {
         "kind": "ai-generated",
-        "tool": "Cursor GenerateImage / GenerateVideo",
+        "tool": "Cursor GenerateImage",
         "basedOn": [
-          "type-a-entrance"
+          "type-c-plan",
+          "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "Placeholder entrance"
+        "note": "Dedicated Type C entrance"
       }
     },
     "type-c-study": {
       "kind": "image",
-      "source": "assets/source/generated/verde-type-c-bedroom.jpg",
+      "source": "assets/source/generated/verde-type-c-study.jpg",
       "width": 1280,
       "height": 720,
       "widths": [
@@ -828,17 +835,18 @@
       ],
       "provenance": {
         "kind": "ai-generated",
-        "tool": "Cursor GenerateImage / GenerateVideo",
+        "tool": "Cursor GenerateImage",
         "basedOn": [
-          "type-c-plan"
+          "type-c-plan",
+          "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "Study pending dedicated still"
+        "note": "Type C dedicated interior conditioned on authoritative plan"
       }
     },
     "type-c-bedroom-2": {
       "kind": "image",
-      "source": "assets/source/generated/verde-type-c-bedroom.jpg",
+      "source": "assets/source/generated/verde-type-c-bedroom-2.jpg",
       "width": 1280,
       "height": 720,
       "widths": [
@@ -857,17 +865,18 @@
       ],
       "provenance": {
         "kind": "ai-generated",
-        "tool": "Cursor GenerateImage / GenerateVideo",
+        "tool": "Cursor GenerateImage",
         "basedOn": [
-          "type-c-bedroom"
+          "type-c-plan",
+          "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "Bedroom 2 pending dedicated still"
+        "note": "Type C dedicated interior conditioned on authoritative plan"
       }
     },
     "type-c-bedroom-3": {
       "kind": "image",
-      "source": "assets/source/generated/verde-type-c-bedroom.jpg",
+      "source": "assets/source/generated/verde-type-c-bedroom-3.jpg",
       "width": 1280,
       "height": 720,
       "widths": [
@@ -886,17 +895,18 @@
       ],
       "provenance": {
         "kind": "ai-generated",
-        "tool": "Cursor GenerateImage / GenerateVideo",
+        "tool": "Cursor GenerateImage",
         "basedOn": [
-          "type-c-bedroom"
+          "type-c-plan",
+          "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "Bedroom 3 pending dedicated still"
+        "note": "Type C dedicated interior conditioned on authoritative plan"
       }
     },
     "type-c-terrace": {
       "kind": "image",
-      "source": "assets/source/generated/verde-type-b-terrace.jpg",
+      "source": "assets/source/generated/verde-type-c-terrace.jpg",
       "width": 1280,
       "height": 720,
       "widths": [
@@ -915,17 +925,18 @@
       ],
       "provenance": {
         "kind": "ai-generated",
-        "tool": "Cursor GenerateImage / GenerateVideo",
+        "tool": "Cursor GenerateImage",
         "basedOn": [
-          "type-c-living"
+          "type-c-plan",
+          "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "Type C terrace pending dedicated still"
+        "note": "Type C dedicated interior conditioned on authoritative plan"
       }
     },
     "type-d-plan": {
       "kind": "image",
-      "source": "assets/source/generated/verde-type-d-plan.jpg",
+      "source": "assets/source/generated/verde-type-d-studio-plan.jpg",
       "width": 1280,
       "height": 720,
       "widths": [
@@ -940,19 +951,19 @@
       "priority": "lazy",
       "focus": [
         0.5,
-        0.48
+        0.45
       ],
       "provenance": {
         "kind": "ai-generated",
-        "tool": "Cursor GenerateImage / GenerateVideo",
+        "tool": "Cursor GenerateImage",
         "basedOn": [],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "Type D penthouse plan"
+        "note": "Type D compact studio plan"
       }
     },
     "type-d-dollhouse": {
       "kind": "image",
-      "source": "assets/source/generated/verde-type-d-dollhouse.jpg",
+      "source": "assets/source/generated/verde-type-d-studio-dollhouse.jpg",
       "width": 1280,
       "height": 720,
       "widths": [
@@ -971,17 +982,17 @@
       ],
       "provenance": {
         "kind": "ai-generated",
-        "tool": "Cursor GenerateImage / GenerateVideo",
+        "tool": "Cursor GenerateImage",
         "basedOn": [
           "type-d-plan"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "Type D dollhouse"
+        "note": "Type D studio dollhouse"
       }
     },
     "type-d-living": {
       "kind": "image",
-      "source": "assets/source/generated/verde-type-d-living.jpg",
+      "source": "assets/source/generated/verde-type-d-studio-living.jpg",
       "width": 1280,
       "height": 720,
       "widths": [
@@ -1000,12 +1011,12 @@
       ],
       "provenance": {
         "kind": "ai-generated",
-        "tool": "Cursor GenerateImage / GenerateVideo",
+        "tool": "Cursor GenerateImage",
         "basedOn": [
           "type-d-plan"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "Type D living"
+        "note": "Type D studio living/sleep"
       }
     },
     "type-d-bedroom": {
@@ -1039,7 +1050,7 @@
     },
     "type-d-kitchen": {
       "kind": "image",
-      "source": "assets/source/generated/verde-type-d-living.jpg",
+      "source": "assets/source/generated/verde-type-d-studio-kitchen.jpg",
       "width": 1280,
       "height": 720,
       "widths": [
@@ -1053,17 +1064,17 @@
       ],
       "priority": "lazy",
       "focus": [
-        0.3,
-        0.4
+        0.4,
+        0.5
       ],
       "provenance": {
         "kind": "ai-generated",
-        "tool": "Cursor GenerateImage / GenerateVideo",
+        "tool": "Cursor GenerateImage",
         "basedOn": [
           "type-d-plan"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "Type D kitchen pending dedicated still"
+        "note": "Type D studio kitchenette"
       }
     },
     "type-d-dining": {
@@ -1097,7 +1108,7 @@
     },
     "type-d-bathroom": {
       "kind": "image",
-      "source": "assets/source/generated/verde-type-a-bathroom.jpg",
+      "source": "assets/source/generated/verde-type-d-studio-bathroom.jpg",
       "width": 1280,
       "height": 720,
       "widths": [
@@ -1116,12 +1127,12 @@
       ],
       "provenance": {
         "kind": "ai-generated",
-        "tool": "Cursor GenerateImage / GenerateVideo",
+        "tool": "Cursor GenerateImage",
         "basedOn": [
-          "type-a-bathroom"
+          "type-d-plan"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "Placeholder bathroom"
+        "note": "Type D studio bath"
       }
     },
     "type-d-bathroom-2": {
@@ -1155,7 +1166,7 @@
     },
     "type-d-entrance": {
       "kind": "image",
-      "source": "assets/source/generated/verde-type-a-entrance.jpg",
+      "source": "assets/source/generated/verde-type-d-studio-entrance.jpg",
       "width": 1280,
       "height": 720,
       "widths": [
@@ -1174,12 +1185,12 @@
       ],
       "provenance": {
         "kind": "ai-generated",
-        "tool": "Cursor GenerateImage / GenerateVideo",
+        "tool": "Cursor GenerateImage",
         "basedOn": [
-          "type-a-entrance"
+          "type-d-plan"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "Placeholder entrance"
+        "note": "Type D studio entry"
       }
     },
     "type-d-bedroom-2": {
@@ -1239,6 +1250,721 @@
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
         "note": "Roof terrace view from living until dedicated still"
       }
+    },
+    "type-e-plan": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-d-plan.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.48
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "Cursor GenerateImage / GenerateVideo",
+        "basedOn": [],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Type D penthouse plan (aliased as type-e-plan)"
+      }
+    },
+    "type-e-dollhouse": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-d-dollhouse.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "Cursor GenerateImage / GenerateVideo",
+        "basedOn": [
+          "type-d-plan"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Type D dollhouse (aliased as type-e-dollhouse)"
+      }
+    },
+    "type-e-living": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-d-living.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.55,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "Cursor GenerateImage / GenerateVideo",
+        "basedOn": [
+          "type-d-plan"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Type D living (aliased as type-e-living)"
+      }
+    },
+    "type-e-bedroom": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-d-bedroom.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.45,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "Cursor GenerateImage / GenerateVideo",
+        "basedOn": [
+          "type-d-plan"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Type D master bedroom (aliased as type-e-bedroom)"
+      }
+    },
+    "type-e-kitchen": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-d-living.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.3,
+        0.4
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "Cursor GenerateImage / GenerateVideo",
+        "basedOn": [
+          "type-d-plan"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Type D kitchen pending dedicated still (aliased as type-e-kitchen)"
+      }
+    },
+    "type-e-dining": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-d-living.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.65,
+        0.45
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "Cursor GenerateImage / GenerateVideo",
+        "basedOn": [
+          "type-d-plan"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Type D dining pending dedicated still (aliased as type-e-dining)"
+      }
+    },
+    "type-e-bathroom": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-a-bathroom.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "Cursor GenerateImage / GenerateVideo",
+        "basedOn": [
+          "type-a-bathroom"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Placeholder bathroom (aliased as type-e-bathroom)"
+      }
+    },
+    "type-e-bathroom-2": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-a-bathroom.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.55,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "Cursor GenerateImage / GenerateVideo",
+        "basedOn": [
+          "type-a-bathroom"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Placeholder en-suite (aliased as type-e-bathroom-2)"
+      }
+    },
+    "type-e-entrance": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-a-entrance.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "Cursor GenerateImage / GenerateVideo",
+        "basedOn": [
+          "type-a-entrance"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Placeholder entrance (aliased as type-e-entrance)"
+      }
+    },
+    "type-e-bedroom-2": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-d-bedroom.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.55,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "Cursor GenerateImage / GenerateVideo",
+        "basedOn": [
+          "type-d-bedroom"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Guest bedroom pending dedicated still (aliased as type-e-bedroom-2)"
+      }
+    },
+    "type-e-terrace": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-d-living.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.35
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "Cursor GenerateImage / GenerateVideo",
+        "basedOn": [
+          "type-d-living"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Roof terrace view from living until dedicated still (aliased as type-e-terrace)"
+      }
+    },
+    "view-courtyard-l1": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-view-courtyard-l1.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "Cursor GenerateImage",
+        "basedOn": [],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Ground courtyard window view"
+      }
+    },
+    "view-street-l2": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-view-street-l2.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "Cursor GenerateImage",
+        "basedOn": [],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Mid-floor street/neighbor view"
+      }
+    },
+    "view-vitosha-l3": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-view-vitosha-l3.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.55,
+        0.4
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "Cursor GenerateImage",
+        "basedOn": [],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Upper floor mountain glimpse"
+      }
+    },
+    "view-penthouse": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-view-penthouse.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.35
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "Cursor GenerateImage",
+        "basedOn": [],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Penthouse elevated panorama"
+      }
+    },
+    "type-c-pano-living": {
+      "kind": "panorama",
+      "projection": "equirectangular",
+      "source": "assets/source/generated/panoramas/type-c/living.jpg",
+      "width": 4096,
+      "height": 2048,
+      "widths": [
+        2048,
+        4096
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "next",
+      "provenance": {
+        "kind": "placeholder",
+        "tool": "scripts/build-type-c-panoramas.mjs",
+        "basedOn": [
+          "layouts/type-c.json"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+      }
+    },
+    "type-c-pano-kitchen": {
+      "kind": "panorama",
+      "projection": "equirectangular",
+      "source": "assets/source/generated/panoramas/type-c/kitchen.jpg",
+      "width": 4096,
+      "height": 2048,
+      "widths": [
+        2048,
+        4096
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "provenance": {
+        "kind": "placeholder",
+        "tool": "scripts/build-type-c-panoramas.mjs",
+        "basedOn": [
+          "layouts/type-c.json"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+      }
+    },
+    "type-c-pano-entrance": {
+      "kind": "panorama",
+      "projection": "equirectangular",
+      "source": "assets/source/generated/panoramas/type-c/entrance.jpg",
+      "width": 4096,
+      "height": 2048,
+      "widths": [
+        2048,
+        4096
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "provenance": {
+        "kind": "placeholder",
+        "tool": "scripts/build-type-c-panoramas.mjs",
+        "basedOn": [
+          "layouts/type-c.json"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+      }
+    },
+    "type-c-pano-hall": {
+      "kind": "panorama",
+      "projection": "equirectangular",
+      "source": "assets/source/generated/panoramas/type-c/hall.jpg",
+      "width": 4096,
+      "height": 2048,
+      "widths": [
+        2048,
+        4096
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "provenance": {
+        "kind": "placeholder",
+        "tool": "scripts/build-type-c-panoramas.mjs",
+        "basedOn": [
+          "layouts/type-c.json"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+      }
+    },
+    "type-c-pano-bathroom": {
+      "kind": "panorama",
+      "projection": "equirectangular",
+      "source": "assets/source/generated/panoramas/type-c/bathroom.jpg",
+      "width": 4096,
+      "height": 2048,
+      "widths": [
+        2048,
+        4096
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "provenance": {
+        "kind": "placeholder",
+        "tool": "scripts/build-type-c-panoramas.mjs",
+        "basedOn": [
+          "layouts/type-c.json"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+      }
+    },
+    "type-c-pano-study": {
+      "kind": "panorama",
+      "projection": "equirectangular",
+      "source": "assets/source/generated/panoramas/type-c/study.jpg",
+      "width": 4096,
+      "height": 2048,
+      "widths": [
+        2048,
+        4096
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "provenance": {
+        "kind": "placeholder",
+        "tool": "scripts/build-type-c-panoramas.mjs",
+        "basedOn": [
+          "layouts/type-c.json"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+      }
+    },
+    "type-c-pano-bedroom": {
+      "kind": "panorama",
+      "projection": "equirectangular",
+      "source": "assets/source/generated/panoramas/type-c/bedroom.jpg",
+      "width": 4096,
+      "height": 2048,
+      "widths": [
+        2048,
+        4096
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "provenance": {
+        "kind": "placeholder",
+        "tool": "scripts/build-type-c-panoramas.mjs",
+        "basedOn": [
+          "layouts/type-c.json"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+      }
+    },
+    "type-c-pano-bedroom-2": {
+      "kind": "panorama",
+      "projection": "equirectangular",
+      "source": "assets/source/generated/panoramas/type-c/bedroom-2.jpg",
+      "width": 4096,
+      "height": 2048,
+      "widths": [
+        2048,
+        4096
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "provenance": {
+        "kind": "placeholder",
+        "tool": "scripts/build-type-c-panoramas.mjs",
+        "basedOn": [
+          "layouts/type-c.json"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+      }
+    },
+    "type-c-pano-bedroom-3": {
+      "kind": "panorama",
+      "projection": "equirectangular",
+      "source": "assets/source/generated/panoramas/type-c/bedroom-3.jpg",
+      "width": 4096,
+      "height": 2048,
+      "widths": [
+        2048,
+        4096
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "provenance": {
+        "kind": "placeholder",
+        "tool": "scripts/build-type-c-panoramas.mjs",
+        "basedOn": [
+          "layouts/type-c.json"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+      }
+    },
+    "type-c-pano-balcony": {
+      "kind": "panorama",
+      "projection": "equirectangular",
+      "source": "assets/source/generated/panoramas/type-c/balcony.jpg",
+      "width": 4096,
+      "height": 2048,
+      "widths": [
+        2048,
+        4096
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "provenance": {
+        "kind": "placeholder",
+        "tool": "scripts/build-type-c-panoramas.mjs",
+        "basedOn": [
+          "layouts/type-c.json"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+      }
+    },
+    "type-c-hall": {
+      "kind": "image",
+      "source": "assets/source/generated/panoramas/type-c/hall-flat.jpg",
+      "width": 1280,
+      "height": 720,
+      "focus": [
+        0.55,
+        0.42
+      ],
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "reassigned from type-c-entrance corridor still",
+        "basedOn": [
+          "verde-type-c-entrance.jpg",
+          "layouts/type-c.json"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Corridor still for Type C hall; dedicated entrance vestibule still still needed."
+      }
     }
   },
   "apartmentTypes": [
@@ -1263,7 +1989,9 @@
       "disclosure": {
         "bg": "Тип A е демонстрационно разпределение, общо за всички апартаменти в демото.",
         "en": "Type A is a demonstration layout shared by every apartment in this demo."
-      }
+      },
+      "bedrooms": 1,
+      "designCollection": "japandi"
     },
     {
       "id": "type-b",
@@ -1297,7 +2025,9 @@
       "disclosure": {
         "bg": "Тип B е демонстрационно разпределение с две спални.",
         "en": "Type B is a demonstration two-bedroom layout."
-      }
+      },
+      "bedrooms": 2,
+      "designCollection": "scandinavian"
     },
     {
       "id": "type-c",
@@ -1318,7 +2048,8 @@
         "bedroom": "type-c-bedroom",
         "bedroom-2": "type-c-bedroom-2",
         "bedroom-3": "type-c-bedroom-3",
-        "balcony": "type-c-terrace"
+        "balcony": "type-c-terrace",
+        "hall": "type-c-hall"
       },
       "transitions": {
         "planToDollhouse": {
@@ -1333,28 +2064,27 @@
       "disclosure": {
         "bg": "Тип C е демонстрационно семейно разпределение.",
         "en": "Type C is a demonstration family layout."
-      }
+      },
+      "bedrooms": 3,
+      "designCollection": "premium-natural"
     },
     {
       "id": "type-d",
       "name": {
-        "bg": "Тип D · пентхаус",
-        "en": "Type D · penthouse"
+        "bg": "Тип D · студио",
+        "en": "Type D · studio"
       },
       "layout": "type-d",
       "plan": "type-d-plan",
       "dollhouse": "type-d-dollhouse",
       "entryRoom": "living",
+      "bedrooms": 0,
+      "designCollection": "modern-urban",
       "rooms": {
         "living": "type-d-living",
         "kitchen": "type-d-kitchen",
-        "dining": "type-d-dining",
         "entrance": "type-d-entrance",
-        "bathroom": "type-d-bathroom",
-        "bathroom-2": "type-d-bathroom-2",
-        "bedroom": "type-d-bedroom",
-        "bedroom-2": "type-d-bedroom-2",
-        "balcony": "type-d-terrace"
+        "bathroom": "type-d-bathroom"
       },
       "transitions": {
         "planToDollhouse": {
@@ -1367,9 +2097,47 @@
         }
       },
       "disclosure": {
-        "bg": "Тип D е демонстрационен пентхаус с покривна тераса.",
-        "en": "Type D is a demonstration penthouse with a roof terrace."
+        "bg": "Тип D е компактно демонстрационно студио (~45 m²).",
+        "en": "Type D is a compact demonstration studio (~45 m²)."
       }
+    },
+    {
+      "id": "type-e",
+      "name": {
+        "bg": "Тип E · пентхаус",
+        "en": "Type E · penthouse"
+      },
+      "layout": "type-e",
+      "plan": "type-e-plan",
+      "dollhouse": "type-e-dollhouse",
+      "entryRoom": "living",
+      "rooms": {
+        "living": "type-e-living",
+        "kitchen": "type-e-kitchen",
+        "dining": "type-e-dining",
+        "entrance": "type-e-entrance",
+        "bathroom": "type-e-bathroom",
+        "bathroom-2": "type-e-bathroom-2",
+        "bedroom": "type-e-bedroom",
+        "bedroom-2": "type-e-bedroom-2",
+        "balcony": "type-e-terrace"
+      },
+      "transitions": {
+        "planToDollhouse": {
+          "kind": "crossfade",
+          "durationMs": 480
+        },
+        "dollhouseToPlan": {
+          "kind": "crossfade",
+          "durationMs": 480
+        }
+      },
+      "disclosure": {
+        "bg": "Тип E е демонстрационен пентхаус с покривна тераса.",
+        "en": "Type E is a demonstration penthouse with a roof terrace."
+      },
+      "bedrooms": 2,
+      "designCollection": "contemporary-luxury"
     }
   ],
   "entryScene": "exterior",
@@ -2668,7 +3436,12 @@
           0,
           1,
           11
-        ]
+        ],
+        "targetFrameCount": 180,
+        "completeness": "partial",
+        "startAzimuthDeg": 180,
+        "autoOrbitRpm": 0,
+        "facadeHalfAngleDeg": 95
       }
     },
     {
@@ -3207,23 +3980,35 @@
       "apartmentType": "type-c",
       "asset": "type-c-plan",
       "region": [
-        0.16,
-        0.02,
-        0.85,
-        0.95
+        0.202,
+        0.0942,
+        0.798,
+        0.9058
       ],
       "layoutFrame": [
-        0.16,
-        0.04,
-        0.84,
-        0.78
+        0.222,
+        0.1142,
+        0.778,
+        0.8858
       ],
       "rooms": [
         {
-          "roomId": "living"
+          "roomId": "kitchen"
         },
         {
-          "roomId": "kitchen"
+          "roomId": "entrance"
+        },
+        {
+          "roomId": "bathroom"
+        },
+        {
+          "roomId": "study"
+        },
+        {
+          "roomId": "hall"
+        },
+        {
+          "roomId": "living"
         },
         {
           "roomId": "bedroom"
@@ -3235,90 +4020,10 @@
           "roomId": "bedroom-3"
         },
         {
-          "roomId": "study",
-          "polygon": [
-            [
-              0.78,
-              0.05
-            ],
-            [
-              0.94,
-              0.05
-            ],
-            [
-              0.94,
-              0.28
-            ],
-            [
-              0.78,
-              0.28
-            ]
-          ]
-        },
-        {
-          "roomId": "entrance",
-          "polygon": [
-            [
-              0.48,
-              0.05
-            ],
-            [
-              0.6,
-              0.05
-            ],
-            [
-              0.6,
-              0.28
-            ],
-            [
-              0.48,
-              0.28
-            ]
-          ]
-        },
-        {
-          "roomId": "bathroom",
-          "polygon": [
-            [
-              0.62,
-              0.05
-            ],
-            [
-              0.76,
-              0.05
-            ],
-            [
-              0.76,
-              0.28
-            ],
-            [
-              0.62,
-              0.28
-            ]
-          ]
-        },
-        {
-          "roomId": "balcony",
-          "polygon": [
-            [
-              0.05,
-              0.78
-            ],
-            [
-              0.72,
-              0.78
-            ],
-            [
-              0.72,
-              0.96
-            ],
-            [
-              0.05,
-              0.96
-            ]
-          ]
+          "roomId": "balcony"
         }
-      ]
+      ],
+      "fit": "contain"
     },
     {
       "id": "type-c-dollhouse",
@@ -3326,24 +4031,24 @@
       "apartmentType": "type-c",
       "asset": "type-c-dollhouse",
       "region": [
-        0.16,
-        0.02,
-        0.85,
-        0.95
+        0.12,
+        0.06,
+        0.88,
+        0.94
       ],
       "rooms": [
-        {
-          "roomId": "living",
-          "anchor": [
-            0.32,
-            0.55
-          ]
-        },
         {
           "roomId": "kitchen",
           "anchor": [
             0.28,
-            0.25
+            0.22
+          ]
+        },
+        {
+          "roomId": "living",
+          "anchor": [
+            0.3,
+            0.55
           ]
         },
         {
@@ -3356,14 +4061,14 @@
         {
           "roomId": "bathroom",
           "anchor": [
-            0.64,
+            0.62,
             0.22
           ]
         },
         {
           "roomId": "study",
           "anchor": [
-            0.82,
+            0.78,
             0.22
           ]
         },
@@ -3371,20 +4076,20 @@
           "roomId": "bedroom",
           "anchor": [
             0.55,
-            0.45
+            0.55
           ]
         },
         {
           "roomId": "bedroom-2",
           "anchor": [
-            0.8,
-            0.45
+            0.78,
+            0.55
           ]
         },
         {
           "roomId": "bedroom-3",
           "anchor": [
-            0.7,
+            0.68,
             0.72
           ]
         },
@@ -3392,7 +4097,14 @@
           "roomId": "balcony",
           "anchor": [
             0.3,
-            0.82
+            0.84
+          ]
+        },
+        {
+          "roomId": "hall",
+          "anchor": [
+            0.62,
+            0.38
           ]
         }
       ]
@@ -3405,13 +4117,21 @@
       "asset": "type-c-living",
       "links": [
         {
+          "to": "kitchen",
+          "anchor": [
+            0.12,
+            0.38
+          ]
+        },
+        {
           "to": "balcony",
           "anchor": [
-            0.5,
+            0.52,
             0.48
           ]
         }
-      ]
+      ],
+      "panorama": "type-c-pano-living"
     },
     {
       "id": "type-c-kitchen",
@@ -3423,11 +4143,12 @@
         {
           "to": "living",
           "anchor": [
-            0.7,
-            0.7
+            0.78,
+            0.42
           ]
         }
-      ]
+      ],
+      "panorama": "type-c-pano-kitchen"
     },
     {
       "id": "type-c-entrance",
@@ -3435,7 +4156,37 @@
       "apartmentType": "type-c",
       "roomId": "entrance",
       "asset": "type-c-entrance",
-      "links": []
+      "links": [
+        {
+          "to": "living",
+          "anchor": [
+            0.55,
+            0.42
+          ]
+        },
+        {
+          "to": "bathroom",
+          "anchor": [
+            0.72,
+            0.45
+          ]
+        },
+        {
+          "to": "bedroom",
+          "anchor": [
+            0.8,
+            0.45
+          ]
+        },
+        {
+          "to": "bedroom-2",
+          "anchor": [
+            0.88,
+            0.45
+          ]
+        }
+      ],
+      "panorama": "type-c-pano-entrance"
     },
     {
       "id": "type-c-bathroom",
@@ -3443,7 +4194,16 @@
       "apartmentType": "type-c",
       "roomId": "bathroom",
       "asset": "type-c-bathroom",
-      "links": []
+      "links": [
+        {
+          "to": "entrance",
+          "anchor": [
+            0.2,
+            0.55
+          ]
+        }
+      ],
+      "panorama": "type-c-pano-bathroom"
     },
     {
       "id": "type-c-study",
@@ -3451,7 +4211,16 @@
       "apartmentType": "type-c",
       "roomId": "study",
       "asset": "type-c-study",
-      "links": []
+      "links": [
+        {
+          "to": "entrance",
+          "anchor": [
+            0.2,
+            0.55
+          ]
+        }
+      ],
+      "panorama": "type-c-pano-study"
     },
     {
       "id": "type-c-bedroom",
@@ -3459,7 +4228,8 @@
       "apartmentType": "type-c",
       "roomId": "bedroom",
       "asset": "type-c-bedroom",
-      "links": []
+      "links": [],
+      "panorama": "type-c-pano-bedroom"
     },
     {
       "id": "type-c-bedroom-2",
@@ -3467,7 +4237,8 @@
       "apartmentType": "type-c",
       "roomId": "bedroom-2",
       "asset": "type-c-bedroom-2",
-      "links": []
+      "links": [],
+      "panorama": "type-c-pano-bedroom-2"
     },
     {
       "id": "type-c-bedroom-3",
@@ -3475,7 +4246,8 @@
       "apartmentType": "type-c",
       "roomId": "bedroom-3",
       "asset": "type-c-bedroom-3",
-      "links": []
+      "links": [],
+      "panorama": "type-c-pano-bedroom-3"
     },
     {
       "id": "type-c-terrace",
@@ -3487,17 +4259,18 @@
         {
           "to": "living",
           "anchor": [
-            0.85,
-            0.55
+            0.5,
+            0.75
           ]
         }
-      ]
+      ],
+      "panorama": "type-c-pano-balcony"
     },
     {
-      "id": "type-d-plan",
+      "id": "type-e-plan",
       "type": "APARTMENT_PLAN",
-      "apartmentType": "type-d",
-      "asset": "type-d-plan",
+      "apartmentType": "type-e",
+      "asset": "type-e-plan",
       "region": [
         0.16,
         0.02,
@@ -3631,10 +4404,10 @@
       ]
     },
     {
-      "id": "type-d-dollhouse",
+      "id": "type-e-dollhouse",
       "type": "APARTMENT_DOLLHOUSE",
-      "apartmentType": "type-d",
-      "asset": "type-d-dollhouse",
+      "apartmentType": "type-e",
+      "asset": "type-e-dollhouse",
       "region": [
         0.16,
         0.02,
@@ -3708,11 +4481,11 @@
       ]
     },
     {
-      "id": "type-d-living",
+      "id": "type-e-living",
       "type": "INTERIOR_ROOM",
-      "apartmentType": "type-d",
+      "apartmentType": "type-e",
       "roomId": "living",
-      "asset": "type-d-living",
+      "asset": "type-e-living",
       "links": [
         {
           "to": "balcony",
@@ -3724,51 +4497,51 @@
       ]
     },
     {
-      "id": "type-d-kitchen",
+      "id": "type-e-kitchen",
       "type": "INTERIOR_ROOM",
-      "apartmentType": "type-d",
+      "apartmentType": "type-e",
       "roomId": "kitchen",
-      "asset": "type-d-kitchen",
+      "asset": "type-e-kitchen",
       "links": []
     },
     {
-      "id": "type-d-dining",
+      "id": "type-e-dining",
       "type": "INTERIOR_ROOM",
-      "apartmentType": "type-d",
+      "apartmentType": "type-e",
       "roomId": "dining",
-      "asset": "type-d-dining",
+      "asset": "type-e-dining",
       "links": []
     },
     {
-      "id": "type-d-entrance",
+      "id": "type-e-entrance",
       "type": "INTERIOR_ROOM",
-      "apartmentType": "type-d",
+      "apartmentType": "type-e",
       "roomId": "entrance",
-      "asset": "type-d-entrance",
+      "asset": "type-e-entrance",
       "links": []
     },
     {
-      "id": "type-d-bathroom",
+      "id": "type-e-bathroom",
       "type": "INTERIOR_ROOM",
-      "apartmentType": "type-d",
+      "apartmentType": "type-e",
       "roomId": "bathroom",
-      "asset": "type-d-bathroom",
+      "asset": "type-e-bathroom",
       "links": []
     },
     {
-      "id": "type-d-bathroom-2",
+      "id": "type-e-bathroom-2",
       "type": "INTERIOR_ROOM",
-      "apartmentType": "type-d",
+      "apartmentType": "type-e",
       "roomId": "bathroom-2",
-      "asset": "type-d-bathroom-2",
+      "asset": "type-e-bathroom-2",
       "links": []
     },
     {
-      "id": "type-d-bedroom",
+      "id": "type-e-bedroom",
       "type": "INTERIOR_ROOM",
-      "apartmentType": "type-d",
+      "apartmentType": "type-e",
       "roomId": "bedroom",
-      "asset": "type-d-bedroom",
+      "asset": "type-e-bedroom",
       "links": [
         {
           "to": "balcony",
@@ -3780,25 +4553,523 @@
       ]
     },
     {
-      "id": "type-d-bedroom-2",
+      "id": "type-e-bedroom-2",
       "type": "INTERIOR_ROOM",
-      "apartmentType": "type-d",
+      "apartmentType": "type-e",
       "roomId": "bedroom-2",
-      "asset": "type-d-bedroom-2",
+      "asset": "type-e-bedroom-2",
       "links": []
     },
     {
-      "id": "type-d-terrace",
+      "id": "type-e-terrace",
       "type": "INTERIOR_ROOM",
-      "apartmentType": "type-d",
+      "apartmentType": "type-e",
       "roomId": "balcony",
-      "asset": "type-d-terrace",
+      "asset": "type-e-terrace",
       "links": [
         {
           "to": "living",
           "anchor": [
             0.2,
             0.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "type-d-plan",
+      "type": "APARTMENT_PLAN",
+      "apartmentType": "type-d",
+      "asset": "type-d-plan",
+      "region": [
+        0.18,
+        0.05,
+        0.82,
+        0.92
+      ],
+      "layoutFrame": [
+        0.22,
+        0.08,
+        0.78,
+        0.78
+      ],
+      "rooms": [
+        {
+          "roomId": "living"
+        },
+        {
+          "roomId": "kitchen"
+        },
+        {
+          "roomId": "entrance"
+        },
+        {
+          "roomId": "bathroom"
+        }
+      ]
+    },
+    {
+      "id": "type-d-dollhouse",
+      "type": "APARTMENT_DOLLHOUSE",
+      "apartmentType": "type-d",
+      "asset": "type-d-dollhouse",
+      "region": [
+        0.12,
+        0.08,
+        0.88,
+        0.9
+      ],
+      "rooms": [
+        {
+          "roomId": "living",
+          "anchor": [
+            0.42,
+            0.55
+          ]
+        },
+        {
+          "roomId": "kitchen",
+          "anchor": [
+            0.32,
+            0.38
+          ]
+        },
+        {
+          "roomId": "entrance",
+          "anchor": [
+            0.62,
+            0.42
+          ]
+        },
+        {
+          "roomId": "bathroom",
+          "anchor": [
+            0.72,
+            0.48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "type-d-living",
+      "type": "INTERIOR_ROOM",
+      "apartmentType": "type-d",
+      "roomId": "living",
+      "asset": "type-d-living",
+      "links": [
+        {
+          "to": "kitchen",
+          "anchor": [
+            0.22,
+            0.55
+          ]
+        },
+        {
+          "to": "entrance",
+          "anchor": [
+            0.78,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "type-d-kitchen",
+      "type": "INTERIOR_ROOM",
+      "apartmentType": "type-d",
+      "roomId": "kitchen",
+      "asset": "type-d-kitchen",
+      "links": [
+        {
+          "to": "living",
+          "anchor": [
+            0.7,
+            0.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "type-d-entrance",
+      "type": "INTERIOR_ROOM",
+      "apartmentType": "type-d",
+      "roomId": "entrance",
+      "asset": "type-d-entrance",
+      "links": [
+        {
+          "to": "living",
+          "anchor": [
+            0.3,
+            0.55
+          ]
+        },
+        {
+          "to": "bathroom",
+          "anchor": [
+            0.72,
+            0.48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "type-d-bathroom",
+      "type": "INTERIOR_ROOM",
+      "apartmentType": "type-d",
+      "roomId": "bathroom",
+      "asset": "type-d-bathroom",
+      "links": [
+        {
+          "to": "entrance",
+          "anchor": [
+            0.28,
+            0.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "type-c-pano-living",
+      "type": "PANORAMA",
+      "apartmentType": "type-c",
+      "roomId": "living",
+      "asset": "type-c-pano-living",
+      "initialYawDeg": 0,
+      "initialPitchDeg": 0,
+      "hotspots": [
+        {
+          "id": "living-kitchen",
+          "to": "kitchen",
+          "kind": "passage",
+          "yawDeg": -10,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Kitchen",
+            "bg": "Кухня"
+          }
+        },
+        {
+          "id": "living-hall",
+          "to": "hall",
+          "kind": "passage",
+          "yawDeg": 75,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Corridor",
+            "bg": "Коридор"
+          }
+        },
+        {
+          "id": "living-bed3",
+          "to": "bedroom-3",
+          "kind": "door",
+          "yawDeg": 110,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Bedroom 3",
+            "bg": "Спалня 3"
+          }
+        },
+        {
+          "id": "living-terrace",
+          "to": "balcony",
+          "kind": "terrace",
+          "yawDeg": 175,
+          "pitchDeg": -4,
+          "label": {
+            "en": "Terrace",
+            "bg": "Тераса"
+          }
+        }
+      ]
+    },
+    {
+      "id": "type-c-pano-kitchen",
+      "type": "PANORAMA",
+      "apartmentType": "type-c",
+      "roomId": "kitchen",
+      "asset": "type-c-pano-kitchen",
+      "initialYawDeg": 0,
+      "initialPitchDeg": 0,
+      "hotspots": [
+        {
+          "id": "kitchen-living",
+          "to": "living",
+          "kind": "passage",
+          "yawDeg": 170,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Living",
+            "bg": "Дневна"
+          }
+        }
+      ]
+    },
+    {
+      "id": "type-c-pano-entrance",
+      "type": "PANORAMA",
+      "apartmentType": "type-c",
+      "roomId": "entrance",
+      "asset": "type-c-pano-entrance",
+      "initialYawDeg": 0,
+      "initialPitchDeg": 0,
+      "hotspots": [
+        {
+          "id": "entrance-hall",
+          "to": "hall",
+          "kind": "passage",
+          "yawDeg": 175,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Corridor",
+            "bg": "Коридор"
+          }
+        },
+        {
+          "id": "entrance-bath",
+          "to": "bathroom",
+          "kind": "door",
+          "yawDeg": 55,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Bathroom",
+            "bg": "Баня"
+          }
+        },
+        {
+          "id": "entrance-study",
+          "to": "study",
+          "kind": "door",
+          "yawDeg": 95,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Study",
+            "bg": "Кабинет"
+          }
+        }
+      ]
+    },
+    {
+      "id": "type-c-pano-hall",
+      "type": "PANORAMA",
+      "apartmentType": "type-c",
+      "roomId": "hall",
+      "asset": "type-c-pano-hall",
+      "initialYawDeg": 0,
+      "initialPitchDeg": 0,
+      "hotspots": [
+        {
+          "id": "hall-living",
+          "to": "living",
+          "kind": "passage",
+          "yawDeg": -95,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Living",
+            "bg": "Дневна"
+          }
+        },
+        {
+          "id": "hall-entrance",
+          "to": "entrance",
+          "kind": "passage",
+          "yawDeg": -5,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Entrance",
+            "bg": "Антре"
+          }
+        },
+        {
+          "id": "hall-bed1",
+          "to": "bedroom",
+          "kind": "door",
+          "yawDeg": 40,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Bedroom 1",
+            "bg": "Спалня 1"
+          }
+        },
+        {
+          "id": "hall-bed2",
+          "to": "bedroom-2",
+          "kind": "door",
+          "yawDeg": 95,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Bedroom 2",
+            "bg": "Спалня 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "type-c-pano-bathroom",
+      "type": "PANORAMA",
+      "apartmentType": "type-c",
+      "roomId": "bathroom",
+      "asset": "type-c-pano-bathroom",
+      "initialYawDeg": 0,
+      "initialPitchDeg": 0,
+      "hotspots": [
+        {
+          "id": "bath-entrance",
+          "to": "entrance",
+          "kind": "door",
+          "yawDeg": -120,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Entrance",
+            "bg": "Антре"
+          }
+        }
+      ]
+    },
+    {
+      "id": "type-c-pano-study",
+      "type": "PANORAMA",
+      "apartmentType": "type-c",
+      "roomId": "study",
+      "asset": "type-c-pano-study",
+      "initialYawDeg": 0,
+      "initialPitchDeg": 0,
+      "hotspots": [
+        {
+          "id": "study-entrance",
+          "to": "entrance",
+          "kind": "door",
+          "yawDeg": -140,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Entrance",
+            "bg": "Антре"
+          }
+        }
+      ]
+    },
+    {
+      "id": "type-c-pano-bedroom",
+      "type": "PANORAMA",
+      "apartmentType": "type-c",
+      "roomId": "bedroom",
+      "asset": "type-c-pano-bedroom",
+      "initialYawDeg": 0,
+      "initialPitchDeg": 0,
+      "hotspots": [
+        {
+          "id": "bed1-hall",
+          "to": "hall",
+          "kind": "door",
+          "yawDeg": -150,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Corridor",
+            "bg": "Коридор"
+          }
+        }
+      ]
+    },
+    {
+      "id": "type-c-pano-bedroom-2",
+      "type": "PANORAMA",
+      "apartmentType": "type-c",
+      "roomId": "bedroom-2",
+      "asset": "type-c-pano-bedroom-2",
+      "initialYawDeg": 0,
+      "initialPitchDeg": 0,
+      "hotspots": [
+        {
+          "id": "bed2-hall",
+          "to": "hall",
+          "kind": "door",
+          "yawDeg": -160,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Corridor",
+            "bg": "Коридор"
+          }
+        }
+      ]
+    },
+    {
+      "id": "type-c-pano-bedroom-3",
+      "type": "PANORAMA",
+      "apartmentType": "type-c",
+      "roomId": "bedroom-3",
+      "asset": "type-c-pano-bedroom-3",
+      "initialYawDeg": 0,
+      "initialPitchDeg": 0,
+      "hotspots": [
+        {
+          "id": "bed3-living",
+          "to": "living",
+          "kind": "door",
+          "yawDeg": -90,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Living",
+            "bg": "Дневна"
+          }
+        }
+      ]
+    },
+    {
+      "id": "type-c-pano-balcony",
+      "type": "PANORAMA",
+      "apartmentType": "type-c",
+      "roomId": "balcony",
+      "asset": "type-c-pano-balcony",
+      "initialYawDeg": 0,
+      "initialPitchDeg": 0,
+      "hotspots": [
+        {
+          "id": "terrace-living",
+          "to": "living",
+          "kind": "terrace",
+          "yawDeg": 0,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Living",
+            "bg": "Дневна"
+          }
+        }
+      ]
+    },
+    {
+      "id": "type-c-hall",
+      "type": "INTERIOR_ROOM",
+      "apartmentType": "type-c",
+      "roomId": "hall",
+      "asset": "type-c-hall",
+      "panorama": "type-c-pano-hall",
+      "links": [
+        {
+          "to": "living",
+          "anchor": [
+            0.55,
+            0.42
+          ]
+        },
+        {
+          "to": "entrance",
+          "anchor": [
+            0.22,
+            0.55
+          ]
+        },
+        {
+          "to": "bedroom",
+          "anchor": [
+            0.72,
+            0.45
+          ]
+        },
+        {
+          "to": "bedroom-2",
+          "anchor": [
+            0.86,
+            0.45
           ]
         }
       ]

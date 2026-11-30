@@ -1,5 +1,7 @@
 import type { FacadeGrid, Layout, Point, Polygon, UnitHotspots } from "../config/schema";
 
+export type { Polygon };
+
 export interface UnitShape {
   unitId: string;
   polygons: Polygon[];
@@ -144,11 +146,11 @@ export interface Insets {
  * UI insets, centring it. Used for studio presentations so the apartment, not the backdrop,
  * fills small screens. The image may extend past the viewport; its backdrop is the theme colour.
  */
-export function regionFit(imageW: number, imageH: number, viewW: number, viewH: number, region: [number, number, number, number], insets: Insets, padding = 0.04): CoverFit {
+export function regionFit(imageW: number, imageH: number, viewW: number, viewH: number, region: [number, number, number, number], insets: Insets, padding = 0.06): CoverFit {
   const availW = Math.max(1, viewW - insets.left - insets.right);
   const availH = Math.max(1, viewH - insets.top - insets.bottom);
-  const regionW = (region[2] - region[0]) * imageW;
-  const regionH = (region[3] - region[1]) * imageH;
+  const regionW = Math.max(1, (region[2] - region[0]) * imageW);
+  const regionH = Math.max(1, (region[3] - region[1]) * imageH);
   const scale = Math.min((availW * (1 - 2 * padding)) / regionW, (availH * (1 - 2 * padding)) / regionH);
   const width = imageW * scale;
   const height = imageH * scale;

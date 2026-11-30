@@ -1,0 +1,1038 @@
+{
+  "schemaVersion": 1,
+  "id": "harbor",
+  "demo": true,
+  "branding": {
+    "name": "Harbor Quay",
+    "tagline": {
+      "en": "Three storeys on the quay",
+      "bg": "Три етажа на кея"
+    },
+    "wordmark": "HARBOR",
+    "hero": {
+      "eyebrow": {
+        "en": "Demonstration project",
+        "bg": "Демонстрационен проект"
+      },
+      "title": {
+        "en": "A smaller building. Same platform.",
+        "bg": "По-малка сграда. Същата платформа."
+      },
+      "body": {
+        "en": "Harbor Quay validates multi-project configuration: three floors, two layouts, independent branding — no source changes.",
+        "bg": "Harbor Quay валидира multi-project конфигурация: три етажа, два layout-а, независим брандинг — без промени в кода."
+      }
+    },
+    "theme": {
+      "ink": "#15202b",
+      "ivory": "#f3efe6",
+      "accent": "#2f6f6a",
+      "available": "#3d8b6e",
+      "reserved": "#c4a35a",
+      "sold": "#8a6f64"
+    }
+  },
+  "locales": {
+    "default": "en",
+    "available": [
+      "en",
+      "bg"
+    ]
+  },
+  "contact": {
+    "phone": "+359 000 000",
+    "email": "demo@harbor.example",
+    "office": {
+      "en": "Demo quay office",
+      "bg": "Демо офис"
+    }
+  },
+  "disclosure": {
+    "en": "Harbor Quay is a lightweight configuration test, not a real development.",
+    "bg": "Harbor Quay е лек конфигурационен тест, не реален проект."
+  },
+  "inventory": "inventory.json",
+  "layouts": {
+    "loft-a": "layouts/loft-a.json",
+    "cabin": "layouts/cabin.json"
+  },
+  "assets": {
+    "harbor-exterior": {
+      "kind": "image",
+      "source": "assets/source/generated/harbor-exterior.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "hero",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "reused VERDE demonstration masters",
+        "basedOn": [
+          "assets/source/generated/harbor-exterior.jpg"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Single-angle exterior still — no orbit claimed"
+      }
+    },
+    "harbor-loft-plan": {
+      "kind": "image",
+      "source": "assets/source/generated/harbor-loft-plan.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "reused VERDE demonstration masters",
+        "basedOn": [
+          "assets/source/generated/harbor-loft-plan.jpg"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Loft plan"
+      }
+    },
+    "harbor-loft-dollhouse": {
+      "kind": "image",
+      "source": "assets/source/generated/harbor-loft-dollhouse.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "reused VERDE demonstration masters",
+        "basedOn": [
+          "assets/source/generated/harbor-loft-dollhouse.jpg"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Loft dollhouse"
+      }
+    },
+    "harbor-loft-living": {
+      "kind": "image",
+      "source": "assets/source/generated/harbor-loft-living.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "reused VERDE demonstration masters",
+        "basedOn": [
+          "assets/source/generated/harbor-loft-living.jpg"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Loft living"
+      }
+    },
+    "harbor-loft-kitchen": {
+      "kind": "image",
+      "source": "assets/source/generated/harbor-loft-kitchen.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "reused VERDE demonstration masters",
+        "basedOn": [
+          "assets/source/generated/harbor-loft-kitchen.jpg"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Loft kitchen"
+      }
+    },
+    "harbor-loft-bedroom": {
+      "kind": "image",
+      "source": "assets/source/generated/harbor-loft-bedroom.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "reused VERDE demonstration masters",
+        "basedOn": [
+          "assets/source/generated/harbor-loft-bedroom.jpg"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Loft bedroom"
+      }
+    },
+    "harbor-loft-bathroom": {
+      "kind": "image",
+      "source": "assets/source/generated/harbor-loft-bathroom.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "reused VERDE demonstration masters",
+        "basedOn": [
+          "assets/source/generated/harbor-loft-bathroom.jpg"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Loft bathroom"
+      }
+    },
+    "harbor-loft-entrance": {
+      "kind": "image",
+      "source": "assets/source/generated/harbor-loft-entrance.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "reused VERDE demonstration masters",
+        "basedOn": [
+          "assets/source/generated/harbor-loft-entrance.jpg"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Loft entrance"
+      }
+    },
+    "harbor-loft-terrace": {
+      "kind": "image",
+      "source": "assets/source/generated/harbor-loft-terrace.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "reused VERDE demonstration masters",
+        "basedOn": [
+          "assets/source/generated/harbor-loft-terrace.jpg"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Loft terrace"
+      }
+    },
+    "harbor-cabin-plan": {
+      "kind": "image",
+      "source": "assets/source/generated/harbor-cabin-plan.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "reused VERDE demonstration masters",
+        "basedOn": [
+          "assets/source/generated/harbor-cabin-plan.jpg"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Cabin plan"
+      }
+    },
+    "harbor-cabin-dollhouse": {
+      "kind": "image",
+      "source": "assets/source/generated/harbor-cabin-dollhouse.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "reused VERDE demonstration masters",
+        "basedOn": [
+          "assets/source/generated/harbor-cabin-dollhouse.jpg"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Cabin dollhouse"
+      }
+    },
+    "harbor-cabin-living": {
+      "kind": "image",
+      "source": "assets/source/generated/harbor-cabin-living.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "reused VERDE demonstration masters",
+        "basedOn": [
+          "assets/source/generated/harbor-cabin-living.jpg"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Cabin living"
+      }
+    },
+    "harbor-cabin-kitchen": {
+      "kind": "image",
+      "source": "assets/source/generated/harbor-cabin-kitchen.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "reused VERDE demonstration masters",
+        "basedOn": [
+          "assets/source/generated/harbor-cabin-kitchen.jpg"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Cabin kitchen"
+      }
+    },
+    "harbor-cabin-bathroom": {
+      "kind": "image",
+      "source": "assets/source/generated/harbor-cabin-bathroom.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "reused VERDE demonstration masters",
+        "basedOn": [
+          "assets/source/generated/harbor-cabin-bathroom.jpg"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Cabin bathroom"
+      }
+    },
+    "harbor-cabin-entrance": {
+      "kind": "image",
+      "source": "assets/source/generated/harbor-cabin-entrance.jpg",
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        640,
+        1280
+      ],
+      "formats": [
+        "avif",
+        "webp",
+        "jpg"
+      ],
+      "priority": "lazy",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "reused VERDE demonstration masters",
+        "basedOn": [
+          "assets/source/generated/harbor-cabin-entrance.jpg"
+        ],
+        "license": "Generated for this project; see assets/ATTRIBUTION.md",
+        "note": "Cabin entrance"
+      }
+    }
+  },
+  "apartmentTypes": [
+    {
+      "id": "loft-a",
+      "name": {
+        "en": "Quay loft",
+        "bg": "Кей loft"
+      },
+      "layout": "loft-a",
+      "plan": "harbor-loft-plan",
+      "dollhouse": "harbor-loft-dollhouse",
+      "entryRoom": "living",
+      "bedrooms": 1,
+      "designCollection": "scandinavian",
+      "rooms": {
+        "living": "harbor-loft-living",
+        "kitchen": "harbor-loft-kitchen",
+        "entrance": "harbor-loft-entrance",
+        "bedroom": "harbor-loft-bedroom",
+        "bathroom": "harbor-loft-bathroom",
+        "balcony": "harbor-loft-terrace"
+      },
+      "disclosure": {
+        "en": "Demonstration loft.",
+        "bg": "Демонстрационен loft."
+      }
+    },
+    {
+      "id": "cabin",
+      "name": {
+        "en": "Cabin studio",
+        "bg": "Cabin студио"
+      },
+      "layout": "cabin",
+      "plan": "harbor-cabin-plan",
+      "dollhouse": "harbor-cabin-dollhouse",
+      "entryRoom": "living",
+      "bedrooms": 0,
+      "designCollection": "modern-urban",
+      "rooms": {
+        "living": "harbor-cabin-living",
+        "kitchen": "harbor-cabin-kitchen",
+        "entrance": "harbor-cabin-entrance",
+        "bathroom": "harbor-cabin-bathroom"
+      },
+      "disclosure": {
+        "en": "Demonstration studio.",
+        "bg": "Демонстрационно студио."
+      }
+    }
+  ],
+  "entryScene": "exterior",
+  "scenes": [
+    {
+      "id": "exterior",
+      "type": "EXTERIOR",
+      "defaultVariant": "day",
+      "zoom": {
+        "min": 1,
+        "max": 2
+      },
+      "variants": [
+        {
+          "id": "day",
+          "label": {
+            "en": "Day",
+            "bg": "Ден"
+          },
+          "asset": "harbor-exterior",
+          "hotspots": {
+            "polygons": [
+              {
+                "unitId": "H101",
+                "polygon": [
+                  [
+                    0.28,
+                    0.62
+                  ],
+                  [
+                    0.42,
+                    0.62
+                  ],
+                  [
+                    0.42,
+                    0.78
+                  ],
+                  [
+                    0.28,
+                    0.78
+                  ]
+                ]
+              },
+              {
+                "unitId": "H102",
+                "polygon": [
+                  [
+                    0.55,
+                    0.62
+                  ],
+                  [
+                    0.7,
+                    0.62
+                  ],
+                  [
+                    0.7,
+                    0.78
+                  ],
+                  [
+                    0.55,
+                    0.78
+                  ]
+                ]
+              },
+              {
+                "unitId": "H201",
+                "polygon": [
+                  [
+                    0.28,
+                    0.44
+                  ],
+                  [
+                    0.42,
+                    0.44
+                  ],
+                  [
+                    0.42,
+                    0.6
+                  ],
+                  [
+                    0.28,
+                    0.6
+                  ]
+                ]
+              },
+              {
+                "unitId": "H301",
+                "polygon": [
+                  [
+                    0.55,
+                    0.28
+                  ],
+                  [
+                    0.7,
+                    0.28
+                  ],
+                  [
+                    0.7,
+                    0.42
+                  ],
+                  [
+                    0.55,
+                    0.42
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "harbor-loft-plan",
+      "type": "APARTMENT_PLAN",
+      "apartmentType": "loft-a",
+      "asset": "harbor-loft-plan",
+      "region": [
+        0.16,
+        0.02,
+        0.85,
+        0.95
+      ],
+      "layoutFrame": [
+        0.216,
+        0.043,
+        0.784,
+        0.765
+      ],
+      "rooms": [
+        {
+          "roomId": "living"
+        },
+        {
+          "roomId": "kitchen"
+        },
+        {
+          "roomId": "entrance"
+        },
+        {
+          "roomId": "bedroom"
+        },
+        {
+          "roomId": "bathroom"
+        },
+        {
+          "roomId": "balcony"
+        }
+      ]
+    },
+    {
+      "id": "harbor-loft-dollhouse",
+      "type": "APARTMENT_DOLLHOUSE",
+      "apartmentType": "loft-a",
+      "asset": "harbor-loft-dollhouse",
+      "region": [
+        0.1,
+        0.05,
+        0.9,
+        0.92
+      ],
+      "rooms": [
+        {
+          "roomId": "living",
+          "anchor": [
+            0.4,
+            0.55
+          ]
+        },
+        {
+          "roomId": "kitchen",
+          "anchor": [
+            0.3,
+            0.35
+          ]
+        },
+        {
+          "roomId": "bedroom",
+          "anchor": [
+            0.7,
+            0.55
+          ]
+        },
+        {
+          "roomId": "bathroom",
+          "anchor": [
+            0.75,
+            0.35
+          ]
+        },
+        {
+          "roomId": "entrance",
+          "anchor": [
+            0.55,
+            0.35
+          ]
+        },
+        {
+          "roomId": "balcony",
+          "anchor": [
+            0.4,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harbor-loft-living",
+      "type": "INTERIOR_ROOM",
+      "apartmentType": "loft-a",
+      "roomId": "living",
+      "asset": "harbor-loft-living",
+      "links": [
+        {
+          "to": "kitchen",
+          "anchor": [
+            0.25,
+            0.5
+          ]
+        },
+        {
+          "to": "bedroom",
+          "anchor": [
+            0.8,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harbor-loft-kitchen",
+      "type": "INTERIOR_ROOM",
+      "apartmentType": "loft-a",
+      "roomId": "kitchen",
+      "asset": "harbor-loft-kitchen",
+      "links": [
+        {
+          "to": "living",
+          "anchor": [
+            0.7,
+            0.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harbor-loft-bedroom",
+      "type": "INTERIOR_ROOM",
+      "apartmentType": "loft-a",
+      "roomId": "bedroom",
+      "asset": "harbor-loft-bedroom",
+      "links": [
+        {
+          "to": "living",
+          "anchor": [
+            0.2,
+            0.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harbor-loft-bathroom",
+      "type": "INTERIOR_ROOM",
+      "apartmentType": "loft-a",
+      "roomId": "bathroom",
+      "asset": "harbor-loft-bathroom",
+      "links": [
+        {
+          "to": "entrance",
+          "anchor": [
+            0.25,
+            0.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harbor-loft-entrance",
+      "type": "INTERIOR_ROOM",
+      "apartmentType": "loft-a",
+      "roomId": "entrance",
+      "asset": "harbor-loft-entrance",
+      "links": [
+        {
+          "to": "living",
+          "anchor": [
+            0.3,
+            0.55
+          ]
+        },
+        {
+          "to": "bathroom",
+          "anchor": [
+            0.75,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harbor-loft-terrace",
+      "type": "INTERIOR_ROOM",
+      "apartmentType": "loft-a",
+      "roomId": "balcony",
+      "asset": "harbor-loft-terrace",
+      "links": [
+        {
+          "to": "living",
+          "anchor": [
+            0.5,
+            0.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harbor-cabin-plan",
+      "type": "APARTMENT_PLAN",
+      "apartmentType": "cabin",
+      "asset": "harbor-cabin-plan",
+      "region": [
+        0.18,
+        0.05,
+        0.82,
+        0.92
+      ],
+      "layoutFrame": [
+        0.22,
+        0.08,
+        0.78,
+        0.78
+      ],
+      "rooms": [
+        {
+          "roomId": "living"
+        },
+        {
+          "roomId": "kitchen"
+        },
+        {
+          "roomId": "entrance"
+        },
+        {
+          "roomId": "bathroom"
+        }
+      ]
+    },
+    {
+      "id": "harbor-cabin-dollhouse",
+      "type": "APARTMENT_DOLLHOUSE",
+      "apartmentType": "cabin",
+      "asset": "harbor-cabin-dollhouse",
+      "region": [
+        0.12,
+        0.08,
+        0.88,
+        0.9
+      ],
+      "rooms": [
+        {
+          "roomId": "living",
+          "anchor": [
+            0.42,
+            0.55
+          ]
+        },
+        {
+          "roomId": "kitchen",
+          "anchor": [
+            0.32,
+            0.38
+          ]
+        },
+        {
+          "roomId": "entrance",
+          "anchor": [
+            0.62,
+            0.42
+          ]
+        },
+        {
+          "roomId": "bathroom",
+          "anchor": [
+            0.72,
+            0.48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harbor-cabin-living",
+      "type": "INTERIOR_ROOM",
+      "apartmentType": "cabin",
+      "roomId": "living",
+      "asset": "harbor-cabin-living",
+      "links": [
+        {
+          "to": "kitchen",
+          "anchor": [
+            0.22,
+            0.55
+          ]
+        },
+        {
+          "to": "entrance",
+          "anchor": [
+            0.78,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harbor-cabin-kitchen",
+      "type": "INTERIOR_ROOM",
+      "apartmentType": "cabin",
+      "roomId": "kitchen",
+      "asset": "harbor-cabin-kitchen",
+      "links": [
+        {
+          "to": "living",
+          "anchor": [
+            0.7,
+            0.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harbor-cabin-entrance",
+      "type": "INTERIOR_ROOM",
+      "apartmentType": "cabin",
+      "roomId": "entrance",
+      "asset": "harbor-cabin-entrance",
+      "links": [
+        {
+          "to": "living",
+          "anchor": [
+            0.3,
+            0.55
+          ]
+        },
+        {
+          "to": "bathroom",
+          "anchor": [
+            0.72,
+            0.48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harbor-cabin-bathroom",
+      "type": "INTERIOR_ROOM",
+      "apartmentType": "cabin",
+      "roomId": "bathroom",
+      "asset": "harbor-cabin-bathroom",
+      "links": [
+        {
+          "to": "entrance",
+          "anchor": [
+            0.28,
+            0.55
+          ]
+        }
+      ]
+    }
+  ],
+  "transitions": {
+    "exteriorToPlan": {
+      "kind": "crossfade",
+      "durationMs": 520
+    },
+    "planToDollhouse": {
+      "kind": "crossfade",
+      "durationMs": 480
+    },
+    "dollhouseToPlan": {
+      "kind": "crossfade",
+      "durationMs": 480
+    },
+    "apartmentToRoom": {
+      "kind": "push",
+      "durationMs": 520
+    },
+    "roomToRoom": {
+      "kind": "crossfade",
+      "durationMs": 360
+    },
+    "back": {
+      "kind": "crossfade",
+      "durationMs": 360
+    }
+  }
+}

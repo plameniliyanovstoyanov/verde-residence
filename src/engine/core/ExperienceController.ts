@@ -42,6 +42,18 @@ function apartmentTypeFor(context: ControllerContext, unitId: string | null): Ap
   return context.project.apartmentTypes.find((type) => type.id === unit.apartmentType) ?? null;
 }
 
+/** Only approved equirectangular masters may become the default room experience. Placeholders never replace photoreal stills. */
+function approvedPanoramaScene(context: ControllerContext, apartmentTypeId: string, roomId: string) {
+  const scene = context.project.scenes.find(
+    (entry) => entry.type === "PANORAMA" && entry.apartmentType === apartmentTypeId && entry.roomId === roomId,
+  );
+  if (!scene || scene.type !== "PANORAMA") return null;
+  const asset = context.project.assets[scene.asset];
+  if (!asset || asset.kind !== "panorama") return null;
+  if (asset.provenance.kind === "placeholder" || asset.provenance.kind === "test-pattern") return null;
+  return scene;
+}
+
 function sceneType(context: ControllerContext, sceneId: string): ExperienceState {
   const scene = context.project.scenes.find((entry) => entry.id === sceneId);
   if (!scene) throw new Error(`Unknown scene ${sceneId}`);
@@ -114,28 +126,31 @@ export function reduce(context: ControllerContext, current: ExperienceSnapshot, 
     }
     case "ENTER_ROOM": {
       if (!type) return current;
-      const sceneId = type.rooms[event.roomId];
+      const panorama = approvedPanoramaScene(context, type.id, event.roomId);
+      const flatId = type.rooms[event.roomId];
+      // Photoreal INTERIOR_ROOM wins over placeholder panoramas; approved 360 wins when present.
+      const sceneId = panorama?.id ?? flatId;
       if (!sceneId) return current;
-      if (current.state === "INTERIOR_ROOM") {
-        if (current.roomId === event.roomId) return current;
+      if (current.roomId === event.roomId && (current.state === "PANORAMA" || current.state === "INTERIOR_ROOM") && current.sceneId === sceneId) {
+        return current;
+      }
+      if (current.state === "INTERIOR_ROOM" || current.state === "PANORAMA") {
         return go(context, current, sceneId, "roomToRoom", { roomId: event.roomId });
       }
       if (current.state !== "APARTMENT_PLAN" && current.state !== "APARTMENT_DOLLHOUSE") return current;
       return go(context, current, sceneId, "apartmentToRoom", { roomId: event.roomId });
     }
     case "OPEN_PANORAMA": {
-      if (current.state !== "INTERIOR_ROOM" || !type || !current.roomId) return current;
-      const panorama = context.project.scenes.find(
-        (scene) => scene.type === "PANORAMA" && scene.apartmentType === type.id && scene.roomId === current.roomId,
-      );
-      if (!panorama) return current;
+      if ((current.state !== "INTERIOR_ROOM" && current.state !== "PANORAMA") || !type || !current.roomId) return current;
+      const panorama = approvedPanoramaScene(context, type.id, current.roomId);
+      if (!panorama || current.sceneId === panorama.id) return current;
       return go(context, current, panorama.id, "roomToRoom");
     }
     case "BACK": {
       if (current.state === "EXTERIOR") return current;
-      if (current.state === "PANORAMA" && type && current.roomId) {
-        const room = type.rooms[current.roomId];
-        if (room) return go(context, current, room, "back");
+      if (current.state === "PANORAMA" && type) {
+        const view = current.apartmentView === "APARTMENT_DOLLHOUSE" && type.dollhouse ? type.dollhouse : type.plan;
+        return go(context, current, view, "back", { roomId: null });
       }
       if (current.state === "INTERIOR_ROOM" && type) {
         const view = current.apartmentView === "APARTMENT_DOLLHOUSE" && type.dollhouse ? type.dollhouse : type.plan;

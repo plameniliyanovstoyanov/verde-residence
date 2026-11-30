@@ -28,7 +28,11 @@ export async function createEngine(loaded: LoadedProject, adapters: { analytics:
     scenes: new SceneManager(loaded.project, loaded.layouts, loaded.units),
     assets,
     hotspots: new HotspotManager(),
-    selection: new PropertySelectionManager(loaded.units),
+    selection: new PropertySelectionManager(
+      loaded.units,
+      new Map(loaded.project.apartmentTypes.map((type) => [type.id, type])),
+      loaded.project.id,
+    ),
     analytics: adapters.analytics,
     leads: adapters.leads,
     dispose() {

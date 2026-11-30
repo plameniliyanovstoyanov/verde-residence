@@ -1,6 +1,6 @@
 {
   "projectId": "verde",
-  "builtAt": "2026-11-30T15:13:59.013Z",
+  "builtAt": "2026-11-30T21:19:47.400Z",
   "assets": [
     {
       "id": "exterior-day",
@@ -146,8 +146,8 @@
       "id": "type-c-plan",
       "kind": "image",
       "files": 6,
-      "kb": 216,
-      "corner": "#f1e7de"
+      "kb": 104,
+      "corner": "#f3efe6"
     },
     {
       "id": "type-c-dollhouse",
@@ -174,71 +174,71 @@
       "id": "type-c-kitchen",
       "kind": "image",
       "files": 6,
-      "kb": 297,
-      "corner": "#7e593c"
+      "kb": 343,
+      "corner": "#896042"
     },
     {
       "id": "type-c-bathroom",
       "kind": "image",
       "files": 6,
-      "kb": 154,
-      "corner": "#a28d78"
+      "kb": 160,
+      "corner": "#5f4c3b"
     },
     {
       "id": "type-c-entrance",
       "kind": "image",
       "files": 6,
-      "kb": 197,
-      "corner": "#a08a75"
+      "kb": 195,
+      "corner": "#6d543e"
     },
     {
       "id": "type-c-study",
       "kind": "image",
       "files": 6,
-      "kb": 330,
-      "corner": "#4b2f19"
+      "kb": 294,
+      "corner": "#28170d"
     },
     {
       "id": "type-c-bedroom-2",
       "kind": "image",
       "files": 6,
-      "kb": 330,
-      "corner": "#4b2f19"
+      "kb": 232,
+      "corner": "#b7ab9f"
     },
     {
       "id": "type-c-bedroom-3",
       "kind": "image",
       "files": 6,
-      "kb": 330,
-      "corner": "#4b2f19"
+      "kb": 313,
+      "corner": "#6e4d2c"
     },
     {
       "id": "type-c-terrace",
       "kind": "image",
       "files": 6,
-      "kb": 437,
-      "corner": "#583517"
+      "kb": 462,
+      "corner": "#503b26"
     },
     {
       "id": "type-d-plan",
       "kind": "image",
       "files": 6,
-      "kb": 276,
-      "corner": "#ede0d7"
+      "kb": 167,
+      "corner": "#f9f6f1"
     },
     {
       "id": "type-d-dollhouse",
       "kind": "image",
       "files": 6,
-      "kb": 335,
-      "corner": "#e2d4c9"
+      "kb": 234,
+      "corner": "#f4ede7"
     },
     {
       "id": "type-d-living",
       "kind": "image",
       "files": 6,
-      "kb": 387,
-      "corner": "#835734"
+      "kb": 369,
+      "corner": "#523d28"
     },
     {
       "id": "type-d-bedroom",
@@ -251,8 +251,8 @@
       "id": "type-d-kitchen",
       "kind": "image",
       "files": 6,
-      "kb": 387,
-      "corner": "#835734"
+      "kb": 233,
+      "corner": "#cec5be"
     },
     {
       "id": "type-d-dining",
@@ -265,8 +265,8 @@
       "id": "type-d-bathroom",
       "kind": "image",
       "files": 6,
-      "kb": 154,
-      "corner": "#a28d78"
+      "kb": 268,
+      "corner": "#433a31"
     },
     {
       "id": "type-d-bathroom-2",
@@ -279,8 +279,8 @@
       "id": "type-d-entrance",
       "kind": "image",
       "files": 6,
-      "kb": 197,
-      "corner": "#a08a75"
+      "kb": 209,
+      "corner": "#5c554d"
     },
     {
       "id": "type-d-bedroom-2",
@@ -295,6 +295,188 @@
       "files": 6,
       "kb": 387,
       "corner": "#835734"
+    },
+    {
+      "id": "type-e-plan",
+      "kind": "image",
+      "files": 6,
+      "kb": 276,
+      "corner": "#ede0d7"
+    },
+    {
+      "id": "type-e-dollhouse",
+      "kind": "image",
+      "files": 6,
+      "kb": 335,
+      "corner": "#e2d4c9"
+    },
+    {
+      "id": "type-e-living",
+      "kind": "image",
+      "files": 6,
+      "kb": 387,
+      "corner": "#835734"
+    },
+    {
+      "id": "type-e-bedroom",
+      "kind": "image",
+      "files": 6,
+      "kb": 390,
+      "corner": "#6f4d31"
+    },
+    {
+      "id": "type-e-kitchen",
+      "kind": "image",
+      "files": 6,
+      "kb": 387,
+      "corner": "#835734"
+    },
+    {
+      "id": "type-e-dining",
+      "kind": "image",
+      "files": 6,
+      "kb": 387,
+      "corner": "#835734"
+    },
+    {
+      "id": "type-e-bathroom",
+      "kind": "image",
+      "files": 6,
+      "kb": 154,
+      "corner": "#a28d78"
+    },
+    {
+      "id": "type-e-bathroom-2",
+      "kind": "image",
+      "files": 6,
+      "kb": 154,
+      "corner": "#a28d78"
+    },
+    {
+      "id": "type-e-entrance",
+      "kind": "image",
+      "files": 6,
+      "kb": 197,
+      "corner": "#a08a75"
+    },
+    {
+      "id": "type-e-bedroom-2",
+      "kind": "image",
+      "files": 6,
+      "kb": 390,
+      "corner": "#6f4d31"
+    },
+    {
+      "id": "type-e-terrace",
+      "kind": "image",
+      "files": 6,
+      "kb": 387,
+      "corner": "#835734"
+    },
+    {
+      "id": "view-courtyard-l1",
+      "kind": "image",
+      "files": 6,
+      "kb": 369,
+      "corner": "#4e453e"
+    },
+    {
+      "id": "view-street-l2",
+      "kind": "image",
+      "files": 6,
+      "kb": 325,
+      "corner": "#262523"
+    },
+    {
+      "id": "view-vitosha-l3",
+      "kind": "image",
+      "files": 6,
+      "kb": 442,
+      "corner": "#453e36"
+    },
+    {
+      "id": "view-penthouse",
+      "kind": "image",
+      "files": 6,
+      "kb": 503,
+      "corner": "#2b3340"
+    },
+    {
+      "id": "type-c-pano-living",
+      "kind": "panorama",
+      "files": 6,
+      "kb": 232,
+      "corner": "#708797"
+    },
+    {
+      "id": "type-c-pano-kitchen",
+      "kind": "panorama",
+      "files": 6,
+      "kb": 231,
+      "corner": "#708797"
+    },
+    {
+      "id": "type-c-pano-entrance",
+      "kind": "panorama",
+      "files": 6,
+      "kb": 231,
+      "corner": "#708797"
+    },
+    {
+      "id": "type-c-pano-hall",
+      "kind": "panorama",
+      "files": 6,
+      "kb": 229,
+      "corner": "#708797"
+    },
+    {
+      "id": "type-c-pano-bathroom",
+      "kind": "panorama",
+      "files": 6,
+      "kb": 223,
+      "corner": "#708797"
+    },
+    {
+      "id": "type-c-pano-study",
+      "kind": "panorama",
+      "files": 6,
+      "kb": 219,
+      "corner": "#708797"
+    },
+    {
+      "id": "type-c-pano-bedroom",
+      "kind": "panorama",
+      "files": 6,
+      "kb": 221,
+      "corner": "#708797"
+    },
+    {
+      "id": "type-c-pano-bedroom-2",
+      "kind": "panorama",
+      "files": 6,
+      "kb": 222,
+      "corner": "#708797"
+    },
+    {
+      "id": "type-c-pano-bedroom-3",
+      "kind": "panorama",
+      "files": 6,
+      "kb": 223,
+      "corner": "#708797"
+    },
+    {
+      "id": "type-c-pano-balcony",
+      "kind": "panorama",
+      "files": 6,
+      "kb": 218,
+      "corner": "#708797"
+    },
+    {
+      "id": "type-c-hall",
+      "kind": "image",
+      "files": 6,
+      "kb": 7,
+      "corner": "#6d543e"
     }
   ]
 }

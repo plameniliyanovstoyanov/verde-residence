@@ -36,6 +36,7 @@ try {
   const loaded = await new ProjectConfigurationManager("/", (url) => new StaticInventoryProvider(url)).load(projectId);
   console.log(`✓ ${projectId}: configuration, ${loaded.layouts.size} layout(s) and ${loaded.units.size} unit(s) are valid`);
   for (const warning of loaded.warnings) console.warn(`  warning: ${warning}`);
+  console.log(`  note: structural validation ≠ visual room approval — see docs/TYPE_C_AUDIT.md`);
   let missing = 0;
   if (checkMedia) {
     const mediaDir = path.join(publicDir, "projects", projectId, "media");

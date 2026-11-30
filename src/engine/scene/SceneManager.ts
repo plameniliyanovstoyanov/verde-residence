@@ -49,9 +49,20 @@ export class SceneManager {
   }
 
   /** Primary still image shown for a scene (variant-aware for exteriors). */
-  primaryAsset(sceneId: string, variantId: string): string {
+  primaryAsset(sceneId: string, variantId: string, unitId?: string | null): string {
     const scene = this.scene(sceneId);
     if (scene.type === "EXTERIOR") return (scene.variants.find((variant) => variant.id === variantId) ?? scene.variants[0]!).asset;
+    // Instance window views may override terrace / balcony only — never replace a living-room interior.
+    if (scene.type === "INTERIOR_ROOM" && unitId && scene.roomId === "balcony") {
+      const unit = this.units.get(unitId);
+      if (unit?.windowViewAsset && this.project.assets[unit.windowViewAsset]) return unit.windowViewAsset;
+    }
+    if (scene.type === "PANORAMA" && unitId) {
+      const unit = this.units.get(unitId);
+      if (unit?.windowViewAsset && this.project.assets[unit.windowViewAsset]?.kind === "panorama") {
+        return unit.windowViewAsset;
+      }
+    }
     return scene.asset;
   }
 
@@ -59,9 +70,10 @@ export class SceneManager {
   presentation(
     sceneId: string,
     variantId: string,
+    unitId?: string | null,
   ): { assetId: string; width: number; height: number; focus: [number, number]; fit: "cover" | "contain"; region: [number, number, number, number] } {
     const scene = this.scene(sceneId);
-    const assetId = this.primaryAsset(sceneId, variantId);
+    const assetId = this.primaryAsset(sceneId, variantId, unitId);
     const asset = this.project.assets[assetId];
     if (!asset) throw new Error(`Unknown asset "${assetId}"`);
     const focus: [number, number] = "focus" in asset ? asset.focus : [0.5, 0.5];
@@ -105,8 +117,19 @@ export class SceneManager {
         add(this.primaryAsset(type.plan, snapshot.variantId));
         break;
       }
-      case "PANORAMA":
+      case "PANORAMA": {
+        const scene = this.scene(snapshot.sceneId);
+        if (scene.type !== "PANORAMA" || !type) break;
+        add(scene.asset);
+        for (const hotspot of scene.hotspots) {
+          const next = this.project.scenes.find(
+            (entry) => entry.type === "PANORAMA" && entry.apartmentType === type.id && entry.roomId === hotspot.to,
+          );
+          if (next?.type === "PANORAMA") add(next.asset);
+        }
+        add(this.primaryAsset(type.plan, snapshot.variantId));
         break;
+      }
     }
     return out;
   }

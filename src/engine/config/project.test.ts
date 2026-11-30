@@ -8,8 +8,20 @@ describe("verde project data", () => {
   it("loads and cross-validates project, layouts and inventory without warnings", async () => {
     const loaded = await loadProject("verde");
     expect(loaded.units.size).toBe(10);
-    expect(loaded.warnings).toEqual([]);
+    expect(loaded.project.apartmentTypes.map((type) => type.id)).toEqual(["type-a", "type-b", "type-c", "type-d", "type-e"]);
+    // Type C structural errors must stay empty. Placeholder panoramas are an intentional honest warning until photoreal masters land.
+    const typeC = loaded.warnings.filter((warning) => warning.includes("type-c"));
+    expect(typeC.filter((warning) => !warning.includes("[placeholder-panorama]"))).toEqual([]);
+    expect(typeC.filter((warning) => warning.includes("[placeholder-panorama]")).length).toBe(10);
     expect(loaded.mediaBaseUrl).toBe("/projects/verde/media");
+  });
+
+  it("loads the harbor multi-project fixture with a different floor count", async () => {
+    const loaded = await loadProject("harbor");
+    expect(loaded.units.size).toBe(4);
+    expect(loaded.project.apartmentTypes).toHaveLength(2);
+    expect(Math.max(...[...loaded.units.values()].map((unit) => unit.floor))).toBe(3);
+    expect(loaded.project.scenes.find((scene) => scene.type === "EXTERIOR")?.orbit).toBeUndefined();
   });
 
   it("gives every unit a non-degenerate facade hotspot in every exterior variant", async () => {

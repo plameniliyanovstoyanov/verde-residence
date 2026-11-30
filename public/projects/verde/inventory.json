@@ -4,15 +4,216 @@
   "currency": "EUR",
   "updatedAt": "2026-11-30",
   "units": [
-    { "id": "A101", "floorId": "F01", "floor": 1, "apartmentType": "type-a", "status": "sold", "areaSqm": 79, "rooms": 2, "price": 214000, "orientation": { "bg": "запад · юг", "en": "west · south" }, "viewVariant": "courtyard", "demo": true },
-    { "id": "A102", "floorId": "F01", "floor": 1, "apartmentType": "type-a", "status": "available", "areaSqm": 79, "rooms": 2, "price": 209000, "orientation": { "bg": "юг · изток", "en": "south · east" }, "mirrored": true, "demo": true },
-    { "id": "A201", "floorId": "F02", "floor": 2, "apartmentType": "type-b", "status": "available", "areaSqm": 112, "rooms": 3, "price": 298000, "orientation": { "bg": "запад · юг", "en": "west · south" }, "demo": true },
-    { "id": "A202", "floorId": "F02", "floor": 2, "apartmentType": "type-b", "status": "reserved", "areaSqm": 112, "rooms": 3, "price": 289000, "orientation": { "bg": "юг · изток", "en": "south · east" }, "mirrored": true, "demo": true },
-    { "id": "A301", "floorId": "F03", "floor": 3, "apartmentType": "type-c", "status": "available", "areaSqm": 146, "rooms": 4, "price": 412000, "orientation": { "bg": "запад · юг", "en": "west · south" }, "viewVariant": "vitosha", "demo": true },
-    { "id": "A302", "floorId": "F03", "floor": 3, "apartmentType": "type-a", "status": "available", "areaSqm": 79, "rooms": 2, "price": 223000, "orientation": { "bg": "юг · изток", "en": "south · east" }, "mirrored": true, "demo": true },
-    { "id": "A401", "floorId": "F04", "floor": 4, "apartmentType": "type-c", "status": "reserved", "areaSqm": 146, "rooms": 4, "price": 428000, "orientation": { "bg": "запад · юг", "en": "west · south" }, "demo": true },
-    { "id": "A402", "floorId": "F04", "floor": 4, "apartmentType": "type-b", "status": "available", "areaSqm": 112, "rooms": 3, "price": 318000, "orientation": { "bg": "юг · изток", "en": "south · east" }, "mirrored": true, "demo": true },
-    { "id": "A501", "floorId": "F05", "floor": 5, "apartmentType": "type-d", "status": "available", "areaSqm": 180, "rooms": 4, "price": 625000, "orientation": { "bg": "панорама · запад-юг-изток", "en": "panorama · west-south-east" }, "viewVariant": "penthouse", "demo": true },
-    { "id": "A502", "floorId": "F05", "floor": 5, "apartmentType": "type-d", "status": "sold", "areaSqm": 180, "rooms": 4, "price": 640000, "orientation": { "bg": "панорама · юг-изток", "en": "panorama · south-east" }, "viewVariant": "penthouse", "demo": true }
+    {
+      "id": "A101",
+      "floorId": "F01",
+      "floor": 1,
+      "apartmentType": "type-d",
+      "status": "sold",
+      "areaSqm": 46,
+      "interiorAreaSqm": 44,
+      "terraceAreaSqm": 0,
+      "rooms": 1,
+      "price": 148000,
+      "orientation": {
+        "bg": "двор · юг",
+        "en": "courtyard · south"
+      },
+      "facade": "SW",
+      "viewDirection": "S",
+      "viewVariant": "courtyard",
+      "windowViewAsset": "view-courtyard-l1",
+      "designCollection": "modern-urban",
+      "demo": true
+    },
+    {
+      "id": "A102",
+      "floorId": "F01",
+      "floor": 1,
+      "apartmentType": "type-a",
+      "status": "available",
+      "areaSqm": 79,
+      "interiorAreaSqm": 72,
+      "terraceAreaSqm": 7,
+      "rooms": 2,
+      "price": 209000,
+      "orientation": {
+        "bg": "юг · изток",
+        "en": "south · east"
+      },
+      "facade": "SE",
+      "viewDirection": "SE",
+      "mirrored": true,
+      "windowViewAsset": "view-courtyard-l1",
+      "demo": true
+    },
+    {
+      "id": "A201",
+      "floorId": "F02",
+      "floor": 2,
+      "apartmentType": "type-b",
+      "status": "available",
+      "areaSqm": 112,
+      "interiorAreaSqm": 102,
+      "terraceAreaSqm": 10,
+      "rooms": 3,
+      "price": 298000,
+      "orientation": {
+        "bg": "запад · юг",
+        "en": "west · south"
+      },
+      "facade": "SW",
+      "viewDirection": "SW",
+      "windowViewAsset": "view-street-l2",
+      "demo": true
+    },
+    {
+      "id": "A202",
+      "floorId": "F02",
+      "floor": 2,
+      "apartmentType": "type-b",
+      "status": "reserved",
+      "areaSqm": 112,
+      "interiorAreaSqm": 102,
+      "terraceAreaSqm": 10,
+      "rooms": 3,
+      "price": 289000,
+      "orientation": {
+        "bg": "юг · изток",
+        "en": "south · east"
+      },
+      "facade": "SE",
+      "viewDirection": "SE",
+      "mirrored": true,
+      "windowViewAsset": "view-street-l2",
+      "demo": true
+    },
+    {
+      "id": "A301",
+      "floorId": "F03",
+      "floor": 3,
+      "apartmentType": "type-c",
+      "status": "available",
+      "areaSqm": 136,
+      "interiorAreaSqm": 114,
+      "terraceAreaSqm": 22,
+      "rooms": 4,
+      "price": 412000,
+      "orientation": {
+        "bg": "запад · юг",
+        "en": "west · south"
+      },
+      "facade": "SW",
+      "viewDirection": "SW",
+      "viewVariant": "vitosha",
+      "windowViewAsset": "view-vitosha-l3",
+      "demo": true
+    },
+    {
+      "id": "A302",
+      "floorId": "F03",
+      "floor": 3,
+      "apartmentType": "type-a",
+      "status": "available",
+      "areaSqm": 79,
+      "interiorAreaSqm": 72,
+      "terraceAreaSqm": 7,
+      "rooms": 2,
+      "price": 223000,
+      "orientation": {
+        "bg": "юг · изток",
+        "en": "south · east"
+      },
+      "facade": "SE",
+      "viewDirection": "SE",
+      "mirrored": true,
+      "windowViewAsset": "view-vitosha-l3",
+      "demo": true
+    },
+    {
+      "id": "A401",
+      "floorId": "F04",
+      "floor": 4,
+      "apartmentType": "type-c",
+      "status": "reserved",
+      "areaSqm": 136,
+      "interiorAreaSqm": 114,
+      "terraceAreaSqm": 22,
+      "rooms": 4,
+      "price": 428000,
+      "orientation": {
+        "bg": "запад · юг",
+        "en": "west · south"
+      },
+      "facade": "SW",
+      "viewDirection": "W",
+      "windowViewAsset": "view-vitosha-l3",
+      "demo": true
+    },
+    {
+      "id": "A402",
+      "floorId": "F04",
+      "floor": 4,
+      "apartmentType": "type-b",
+      "status": "available",
+      "areaSqm": 112,
+      "interiorAreaSqm": 102,
+      "terraceAreaSqm": 10,
+      "rooms": 3,
+      "price": 318000,
+      "orientation": {
+        "bg": "юг · изток",
+        "en": "south · east"
+      },
+      "facade": "SE",
+      "viewDirection": "E",
+      "mirrored": true,
+      "windowViewAsset": "view-street-l2",
+      "demo": true
+    },
+    {
+      "id": "A501",
+      "floorId": "F05",
+      "floor": 5,
+      "apartmentType": "type-e",
+      "status": "available",
+      "areaSqm": 198,
+      "interiorAreaSqm": 168,
+      "terraceAreaSqm": 30,
+      "rooms": 4,
+      "price": 625000,
+      "orientation": {
+        "bg": "панорама · запад-юг-изток",
+        "en": "panorama · west-south-east"
+      },
+      "facade": "SW",
+      "viewDirection": "S",
+      "viewVariant": "penthouse",
+      "windowViewAsset": "view-penthouse",
+      "designCollection": "contemporary-luxury",
+      "demo": true
+    },
+    {
+      "id": "A502",
+      "floorId": "F05",
+      "floor": 5,
+      "apartmentType": "type-e",
+      "status": "sold",
+      "areaSqm": 198,
+      "interiorAreaSqm": 168,
+      "terraceAreaSqm": 30,
+      "rooms": 4,
+      "price": 640000,
+      "orientation": {
+        "bg": "панорама · юг-изток",
+        "en": "panorama · south-east"
+      },
+      "facade": "SE",
+      "viewDirection": "SE",
+      "viewVariant": "penthouse",
+      "windowViewAsset": "view-penthouse",
+      "designCollection": "contemporary-luxury",
+      "demo": true
+    }
   ]
 }

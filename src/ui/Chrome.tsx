@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { useEngine, useLocale, useMediaQuery, useSelection, useSnapshot } from "../app/context";
+import { useEngine, useLocale, useSelection, useSnapshot } from "../app/context";
 import type { Unit } from "../engine/config/schema";
 import { formatPrice, pick } from "./strings";
 
@@ -117,7 +117,6 @@ function ExteriorIntro({ onOpenUnits }: { onOpenUnits: () => void }) {
   const engine = useEngine();
   const { t, locale } = useLocale();
   const fallback = useFallbackLocale();
-  const touch = useMediaQuery("(hover: none)");
   const counts = engine.selection.counts();
   const hero = engine.loaded.project.branding.hero;
   return (
@@ -143,8 +142,12 @@ function UnitDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const engine = useEngine();
   const selection = useSelection();
   const { t, locale } = useLocale();
-  const units = engine.selection.orderedUnits();
-  const filters: Array<Unit["status"] | null> = [null, "available", "reserved", "sold"];
+  const fallback = useFallbackLocale();
+  const units = engine.selection.orderedUnits(true);
+  const types = engine.loaded.project.apartmentTypes;
+  const statusFilters: Array<Unit["status"] | null> = [null, "available", "reserved", "sold"];
+  const compare = engine.selection.compareUnits();
+  const floors = [...new Set(engine.loaded.inventory.units.map((unit) => unit.floor))].sort((a, b) => a - b);
   return (
     <aside className="unit-drawer glass" data-open={open ? "true" : "false"} aria-hidden={!open} aria-label={t("apartments")}>
       <div className="drawer-head">
@@ -154,12 +157,12 @@ function UnitDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
         </button>
       </div>
       <div className="filter-row" role="group">
-        {filters.map((status) => (
+        {statusFilters.map((status) => (
           <button
             key={status ?? "all"}
             type="button"
             className="filter-chip"
-            aria-pressed={selection.statusFilter === status}
+            aria-pressed={selection.filters.status === status}
             data-status={status ?? "all"}
             tabIndex={open ? 0 : -1}
             onClick={() => engine.selection.setStatusFilter(status)}
@@ -167,10 +170,111 @@ function UnitDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
             {status ? t(status) : t("all")}
           </button>
         ))}
+        <button
+          type="button"
+          className="filter-chip"
+          aria-pressed={selection.filters.favoritesOnly}
+          tabIndex={open ? 0 : -1}
+          onClick={() => engine.selection.setFilters({ favoritesOnly: !selection.filters.favoritesOnly })}
+        >
+          {t("favorites")}
+        </button>
       </div>
+      <div className="filter-grid">
+        <label>
+          <span>{t("filterType")}</span>
+          <select
+            tabIndex={open ? 0 : -1}
+            value={selection.filters.apartmentType ?? ""}
+            onChange={(event) => engine.selection.setFilters({ apartmentType: event.target.value || null })}
+          >
+            <option value="">{t("all")}</option>
+            {types.map((type) => (
+              <option key={type.id} value={type.id}>
+                {pick(type.name, locale, fallback)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>{t("filterFloor")}</span>
+          <select
+            tabIndex={open ? 0 : -1}
+            value={selection.filters.floorMin ?? ""}
+            onChange={(event) => {
+              const value = event.target.value ? Number(event.target.value) : null;
+              engine.selection.setFilters({ floorMin: value, floorMax: value });
+            }}
+          >
+            <option value="">{t("all")}</option>
+            {floors.map((floor) => (
+              <option key={floor} value={floor}>
+                {t("floorShort", { n: floor })}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>{t("filterBeds")}</span>
+          <select
+            tabIndex={open ? 0 : -1}
+            value={selection.filters.bedroomsMin ?? ""}
+            onChange={(event) => {
+              const value = event.target.value === "" ? null : Number(event.target.value);
+              engine.selection.setFilters({ bedroomsMin: value, bedroomsMax: value });
+            }}
+          >
+            <option value="">{t("all")}</option>
+            {[0, 1, 2, 3].map((beds) => (
+              <option key={beds} value={beds}>
+                {beds}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>{t("filterTerrace")}</span>
+          <select
+            tabIndex={open ? 0 : -1}
+            value={selection.filters.hasTerrace === null ? "" : selection.filters.hasTerrace ? "1" : "0"}
+            onChange={(event) => {
+              const raw = event.target.value;
+              engine.selection.setFilters({ hasTerrace: raw === "" ? null : raw === "1" });
+            }}
+          >
+            <option value="">{t("all")}</option>
+            <option value="1">{t("filterTerrace")}</option>
+          </select>
+        </label>
+      </div>
+      <button type="button" className="text-button" tabIndex={open ? 0 : -1} onClick={() => engine.selection.clearFilters()}>
+        {t("clearFilters")}
+      </button>
+      {compare.length > 0 ? (
+        <div className="compare-bar" aria-label={t("compare")}>
+          <strong>
+            {t("compare")} · {compare.length}/3
+          </strong>
+          <ul>
+            {compare.map((unit) => (
+              <li key={unit.id}>
+                {unit.id}
+                <button type="button" tabIndex={open ? 0 : -1} onClick={() => engine.selection.toggleCompare(unit.id)} aria-label={`${t("compare")} ${unit.id}`}>
+                  ×
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button type="button" className="text-button" tabIndex={open ? 0 : -1} onClick={() => engine.selection.clearCompare()}>
+            {t("clearFilters")}
+          </button>
+        </div>
+      ) : (
+        <p className="compare-hint">{t("compareLimit")}</p>
+      )}
       <ul className="unit-list">
         {units.map((unit) => (
-          <li key={unit.id} data-dimmed={engine.selection.isDimmed(unit.id) ? "true" : "false"}>
+          <li key={unit.id}>
             <button
               type="button"
               data-unit={unit.id}
@@ -195,6 +299,28 @@ function UnitDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
                 {t(unit.status)}
               </span>
             </button>
+            <div className="unit-list-actions">
+              <button
+                type="button"
+                className="icon-button"
+                aria-pressed={engine.selection.isFavorite(unit.id)}
+                aria-label={t("favorites")}
+                tabIndex={open ? 0 : -1}
+                onClick={() => engine.selection.toggleFavorite(unit.id)}
+              >
+                {engine.selection.isFavorite(unit.id) ? "★" : "☆"}
+              </button>
+              <button
+                type="button"
+                className="icon-button"
+                aria-pressed={engine.selection.isCompared(unit.id)}
+                aria-label={t("compare")}
+                tabIndex={open ? 0 : -1}
+                onClick={() => engine.selection.toggleCompare(unit.id)}
+              >
+                ⇄
+              </button>
+            </div>
           </li>
         ))}
       </ul>
@@ -212,7 +338,17 @@ function ApartmentPanel({ onRequest }: { onRequest: () => void }) {
   const [expanded, setExpanded] = useState(false);
   if (!unit || !type) return null;
   const layout = engine.scenes.layoutFor(type);
-  const terrace = layout.rooms.find((room) => room.outdoor);
+  const terraceFromLayout = layout.rooms.find((room) => room.outdoor);
+  const terraceSqm =
+    unit.terraceAreaSqm ?? (terraceFromLayout ? Number((terraceFromLayout.rect[2] * terraceFromLayout.rect[3]).toFixed(1)) : undefined);
+  const interiorSqm =
+    unit.interiorAreaSqm ??
+    Number(
+      layout.rooms
+        .filter((room) => !room.outdoor)
+        .reduce((sum, room) => sum + room.rect[2] * room.rect[3], 0)
+        .toFixed(1),
+    );
   const compact = snapshot.state === "INTERIOR_ROOM" || snapshot.state === "PANORAMA";
   return (
     <section className="apartment-panel glass" data-compact={compact ? "true" : "false"} data-expanded={expanded ? "true" : "false"} aria-label={unit.id}>
@@ -234,10 +370,14 @@ function ApartmentPanel({ onRequest }: { onRequest: () => void }) {
           <dt>{t("rooms")}</dt>
           <dd>{unit.rooms}</dd>
         </div>
-        {terrace ? (
+        <div>
+          <dt>{t("filterArea")}</dt>
+          <dd>{interiorSqm}</dd>
+        </div>
+        {terraceSqm ? (
           <div>
             <dt>{t("terrace")}</dt>
-            <dd>{(terrace.rect[2] * terrace.rect[3]).toFixed(1)} m²</dd>
+            <dd>{terraceSqm} m²</dd>
           </div>
         ) : null}
         {unit.orientation ? (
@@ -339,9 +479,28 @@ function RoomNav() {
   const type = engine.scenes.apartmentTypeForUnit(snapshot.unitId);
   if (!type) return null;
   const layout = engine.scenes.layoutFor(type);
-  const roomIds = layout.rooms.map((room) => room.id).filter((id) => type.rooms[id]);
+  const roomIds = layout.rooms
+    .map((room) => room.id)
+    .filter((id) => {
+      const sceneId = type.rooms[id];
+      if (!sceneId) return false;
+      const roomScene = engine.loaded.project.scenes.find((entry) => entry.id === sceneId);
+      if (!roomScene || roomScene.type !== "INTERIOR_ROOM") return Boolean(sceneId);
+      const asset = engine.loaded.project.assets[roomScene.asset];
+      // Do not offer placeholder flat masters in the customer room rail.
+      if (asset && "provenance" in asset && (asset.provenance.kind === "placeholder" || asset.provenance.kind === "test-pattern")) return false;
+      return true;
+    });
   const scene = engine.scenes.scene(snapshot.sceneId);
-  const hasPanorama = scene.type === "INTERIOR_ROOM" && Boolean(scene.panorama);
+  const panoramaScene = engine.loaded.project.scenes.find(
+    (entry) => entry.type === "PANORAMA" && entry.apartmentType === type.id && entry.roomId === snapshot.roomId,
+  );
+  const panoramaAsset = panoramaScene?.type === "PANORAMA" ? engine.loaded.project.assets[panoramaScene.asset] : undefined;
+  const hasApprovedPanorama =
+    panoramaAsset?.kind === "panorama" &&
+    panoramaAsset.provenance.kind !== "placeholder" &&
+    panoramaAsset.provenance.kind !== "test-pattern";
+  const showingFlat = scene.type === "INTERIOR_ROOM" && hasApprovedPanorama;
   return (
     <nav className="room-nav glass" aria-label={t("rooms")}>
       {roomIds.map((roomId) => {
@@ -358,7 +517,7 @@ function RoomNav() {
           </button>
         );
       })}
-      {hasPanorama ? (
+      {showingFlat ? (
         <button type="button" className="pano-button" onClick={() => engine.controller.dispatch({ type: "OPEN_PANORAMA" })}>
           {t("panorama")}
         </button>
@@ -467,7 +626,7 @@ export function Chrome() {
       <UnitDrawer open={unitsOpen && state === "EXTERIOR"} onClose={() => setUnitsOpen(false)} />
       {state !== "EXTERIOR" ? <ApartmentPanel onRequest={() => setLeadOpen(true)} /> : null}
       {state === "APARTMENT_PLAN" || state === "APARTMENT_DOLLHOUSE" ? <ViewSwitch /> : null}
-      {state === "INTERIOR_ROOM" ? (
+      {state === "INTERIOR_ROOM" || state === "PANORAMA" ? (
         <>
           <Minimap />
           <RoomNav />
