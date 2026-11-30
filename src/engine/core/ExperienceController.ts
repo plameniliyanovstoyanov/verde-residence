@@ -65,6 +65,13 @@ export function initialSnapshot(context: ControllerContext): ExperienceSnapshot 
   };
 }
 
+function resolveTransition(context: ControllerContext, unitId: string | null, key: TransitionKey): TransitionRef {
+  const base = context.project.transitions[key];
+  const type = apartmentTypeFor(context, unitId);
+  const override = type?.transitions?.[key as "planToDollhouse" | "dollhouseToPlan"];
+  return override ?? base;
+}
+
 function go(
   context: ControllerContext,
   current: ExperienceSnapshot,
@@ -72,6 +79,7 @@ function go(
   key: TransitionKey,
   patch: Partial<ExperienceSnapshot> = {},
 ): ExperienceSnapshot {
+  const unitId = patch.unitId !== undefined ? patch.unitId : current.unitId;
   return {
     ...current,
     ...patch,
@@ -79,7 +87,7 @@ function go(
     sceneId,
     previousSceneId: current.sceneId,
     navigationId: current.navigationId + 1,
-    transition: context.project.transitions[key],
+    transition: resolveTransition(context, unitId, key),
     transitionKey: key,
   };
 }

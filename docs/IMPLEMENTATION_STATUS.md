@@ -7,7 +7,8 @@ Realtime-3D prototype archived under `docs/history/`. Default product path is th
 - [x] Audit prior codebase, references, inventory and camera/navigation systems.
 - [x] Remove default Three.js / R3F / Rapier / CC0 brick-block runtime (`public/assets` GLBs gone; deps removed).
 - [x] Ship reusable engine: `ExperienceController`, `SceneManager`, `AssetManager`, `ImageSequencePlayer`, `VideoTransitionPlayer`, `HotspotManager`, `PanoramaViewer`, `TransitionController`, `PropertySelectionManager`, `ProjectConfigurationManager`.
-- [x] VERDE demo: photoreal exterior day/evening, facade hotspots + tooltips, plan, dollhouse, sequence morph, six guided rooms.
+- [x] VERDE demo: photoreal exterior day/evening **12-frame orbit**, facade hotspots + tooltips (frame-aware), four apartment types (A/B/C/D) with distinct plans/dollhouses/interiors.
+- [x] `ExteriorSequenceViewer` — drag/click orbit, preload window, selection radius, day/evening sequence switching.
 - [x] Premium UI (Cormorant / Manrope), BG/EN, lead form adapter, analytics adapter, deep links, reduced-motion.
 - [x] Media pipeline (`scripts/build-media.mjs`), project validation, unit + e2e tests, desktop/mobile journey capture.
 - [x] Document `ASSET_CONTRACT.md`, `ASSET_PIPELINE.md`, attribution for AI masters.

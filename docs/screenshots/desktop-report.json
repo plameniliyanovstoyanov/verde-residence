@@ -1,29 +1,39 @@
 {
-  "baseUrl": "http://127.0.0.1:5173/?lang=en",
+  "baseUrl": "http://127.0.0.1:5173/",
   "viewport": {
     "width": 1600,
     "height": 900
   },
-  "firstViewMs": 516,
+  "firstViewMs": 519,
   "timings": [
     {
       "key": "exteriorToPlan",
-      "ms": 670,
+      "ms": 668,
       "kind": "zoom"
     },
     {
       "key": "planToDollhouse",
-      "ms": 593,
-      "kind": "sequence"
+      "ms": 477,
+      "kind": "crossfade"
     },
     {
       "key": "apartmentToRoom",
-      "ms": 859,
+      "ms": 858,
       "kind": "push"
     },
     {
       "key": "roomToRoom",
-      "ms": 556,
+      "ms": 559,
+      "kind": "crossfade"
+    },
+    {
+      "key": "roomToRoom",
+      "ms": 543,
+      "kind": "crossfade"
+    },
+    {
+      "key": "roomToRoom",
+      "ms": 559,
       "kind": "crossfade"
     },
     {
@@ -37,23 +47,58 @@
       "kind": "crossfade"
     },
     {
-      "key": "roomToRoom",
-      "ms": 542,
-      "kind": "crossfade"
-    },
-    {
-      "key": "roomToRoom",
-      "ms": 558,
-      "kind": "crossfade"
-    },
-    {
       "key": "back",
-      "ms": 390,
+      "ms": 393,
       "kind": "crossfade"
     },
     {
       "key": "back",
       "ms": 409,
+      "kind": "crossfade"
+    },
+    {
+      "key": "exteriorToPlan",
+      "ms": 633,
+      "kind": "zoom"
+    },
+    {
+      "key": "planToDollhouse",
+      "ms": 591,
+      "kind": "sequence"
+    },
+    {
+      "key": "back",
+      "ms": 393,
+      "kind": "crossfade"
+    },
+    {
+      "key": "exteriorToPlan",
+      "ms": 627,
+      "kind": "zoom"
+    },
+    {
+      "key": "planToDollhouse",
+      "ms": 494,
+      "kind": "crossfade"
+    },
+    {
+      "key": "back",
+      "ms": 392,
+      "kind": "crossfade"
+    },
+    {
+      "key": "exteriorToPlan",
+      "ms": 656,
+      "kind": "zoom"
+    },
+    {
+      "key": "planToDollhouse",
+      "ms": 476,
+      "kind": "crossfade"
+    },
+    {
+      "key": "back",
+      "ms": 410,
       "kind": "crossfade"
     }
   ],

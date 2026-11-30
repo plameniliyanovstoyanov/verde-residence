@@ -1,0 +1,59 @@
+{
+  "id": "type-c",
+  "name": { "bg": "Тип C · четиристаен", "en": "Type C · three bedroom" },
+  "provenance": "Demonstration layout authored in metres for VERDE Type C. Distinct larger family apartment. Not an architect-supplied drawing.",
+  "units": "m",
+  "orientation": { "north": "up" },
+  "outline": { "width": 14.8, "depth": 9.2 },
+  "wallThickness": { "exterior": 0.25, "interior": 0.12 },
+  "ceilingHeight": 2.75,
+  "rooms": [
+    { "id": "living", "kind": "living", "label": { "bg": "Дневна", "en": "Living room" }, "rect": [0.25, 3.6, 6.4, 5.35] },
+    { "id": "kitchen", "kind": "kitchen", "label": { "bg": "Кухня и трапезария", "en": "Kitchen and dining" }, "rect": [0.25, 0.25, 6.4, 3.2] },
+    { "id": "entrance", "kind": "entrance", "label": { "bg": "Антре", "en": "Entrance" }, "rect": [6.8, 0.25, 2.0, 2.6] },
+    { "id": "bathroom", "kind": "bathroom", "label": { "bg": "Баня", "en": "Bathroom" }, "rect": [9.0, 0.25, 2.5, 2.6] },
+    { "id": "study", "kind": "study", "label": { "bg": "Кабинет", "en": "Study" }, "rect": [11.7, 0.25, 2.85, 2.6] },
+    { "id": "bedroom", "kind": "bedroom", "label": { "bg": "Спалня 1", "en": "Bedroom 1" }, "rect": [6.8, 3.0, 3.8, 3.0] },
+    { "id": "bedroom-2", "kind": "bedroom", "label": { "bg": "Спалня 2", "en": "Bedroom 2" }, "rect": [10.8, 3.0, 3.75, 3.0] },
+    { "id": "bedroom-3", "kind": "bedroom", "label": { "bg": "Спалня 3", "en": "Bedroom 3" }, "rect": [6.8, 6.2, 7.75, 2.75] },
+    { "id": "balcony", "kind": "balcony", "label": { "bg": "Тераса", "en": "Terrace" }, "rect": [0.0, 9.2, 10.5, 2.4], "outdoor": true }
+  ],
+  "openRooms": [["living", "kitchen"]],
+  "openings": [
+    { "id": "entry", "kind": "entry-door", "wall": "north", "at": [7.7, 0.125], "width": 1.1, "rooms": ["entrance"] },
+    { "id": "hall-living", "kind": "passage", "wall": "core", "at": [6.7, 3.3], "width": 1.3, "rooms": ["entrance", "living"] },
+    { "id": "bath-door", "kind": "door", "wall": "hall", "at": [8.9, 1.5], "width": 0.8, "rooms": ["entrance", "bathroom"] },
+    { "id": "study-door", "kind": "door", "wall": "hall", "at": [11.6, 1.5], "width": 0.8, "rooms": ["entrance", "study"] },
+    { "id": "bed1-door", "kind": "door", "wall": "mid", "at": [7.8, 2.9], "width": 0.9, "rooms": ["entrance", "bedroom"] },
+    { "id": "bed2-door", "kind": "door", "wall": "mid", "at": [11.5, 2.9], "width": 0.9, "rooms": ["entrance", "bedroom-2"] },
+    { "id": "bed3-door", "kind": "door", "wall": "mid", "at": [9.5, 6.1], "width": 0.9, "rooms": ["living", "bedroom-3"] },
+    { "id": "slider", "kind": "sliding-door", "wall": "south", "at": [3.2, 9.075], "width": 3.6, "rooms": ["living", "balcony"] },
+    { "id": "w-kitchen", "kind": "window", "wall": "west", "at": [0.125, 1.8], "width": 1.8, "sill": 0.85, "rooms": ["kitchen"] },
+    { "id": "w-study", "kind": "window", "wall": "east", "at": [14.675, 1.5], "width": 1.2, "sill": 0.8, "rooms": ["study"] },
+    { "id": "w-bed2", "kind": "window", "wall": "east", "at": [14.675, 4.4], "width": 1.4, "sill": 0.8, "rooms": ["bedroom-2"] },
+    { "id": "w-bed3", "kind": "window", "wall": "south", "at": [11.0, 9.075], "width": 2.2, "sill": 0.05, "rooms": ["bedroom-3"] }
+  ],
+  "walls": [
+    { "id": "north", "from": [0, 0.125], "to": [14.8, 0.125], "kind": "exterior" },
+    { "id": "south", "from": [0, 9.075], "to": [14.8, 9.075], "kind": "exterior" },
+    { "id": "west", "from": [0.125, 0], "to": [0.125, 9.2], "kind": "exterior" },
+    { "id": "east", "from": [14.675, 0], "to": [14.675, 9.2], "kind": "exterior" },
+    { "id": "core", "from": [6.7, 0.25], "to": [6.7, 9.0], "kind": "interior" },
+    { "id": "hall", "from": [6.8, 2.85], "to": [14.55, 2.85], "kind": "interior" },
+    { "id": "mid", "from": [6.8, 2.9], "to": [14.55, 2.9], "kind": "interior" },
+    { "id": "bed-split", "from": [10.7, 3.0], "to": [10.7, 6.0], "kind": "interior" },
+    { "id": "bed3-wall", "from": [6.8, 6.1], "to": [14.55, 6.1], "kind": "interior" }
+  ],
+  "furniture": [
+    { "id": "kitchen-run", "room": "kitchen", "label": "Long oak kitchen run with island seating for four", "rect": [0.4, 0.35, 5.2, 0.7] },
+    { "id": "dining", "room": "kitchen", "label": "Solid oak dining table for eight", "rect": [1.8, 1.7, 3.0, 1.2] },
+    { "id": "sofa", "room": "living", "label": "Deep ivory sofa facing terrace with travertine tables", "rect": [1.0, 4.6, 3.6, 2.6] },
+    { "id": "lounge", "room": "living", "label": "Reading chairs and oak shelving", "rect": [4.6, 6.4, 1.6, 1.8] },
+    { "id": "desk", "room": "study", "label": "Walnut desk and shelving", "rect": [12.0, 0.6, 2.2, 1.4] },
+    { "id": "bed1", "room": "bedroom", "label": "Master-size oak bed", "rect": [7.4, 3.6, 2.4, 1.9] },
+    { "id": "bed2", "room": "bedroom-2", "label": "Double bed with wardrobe", "rect": [11.4, 3.6, 2.4, 1.9] },
+    { "id": "bed3", "room": "bedroom-3", "label": "Twin beds / guest suite", "rect": [8.0, 6.6, 4.4, 1.8] },
+    { "id": "bath", "room": "bathroom", "label": "Freestanding bath and double vanity", "rect": [9.3, 0.5, 1.8, 2.0] },
+    { "id": "terrace", "room": "balcony", "label": "Outdoor dining, lounge and planters", "rect": [1.2, 9.5, 7.0, 1.6] }
+  ]
+}

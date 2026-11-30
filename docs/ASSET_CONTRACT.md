@@ -19,11 +19,15 @@ Validate with `npm run validate:project -- <projectId>`.
 
 Scenes declare one of:
 
-- `EXTERIOR` — hero building imagery; hotspots for unit selection; optional day/evening (or sequence) variants
+- `EXTERIOR` — hero building imagery or an orbit **image sequence** (12–36 frames); hotspots for unit selection; day/evening variants; optional `orbit` + `frameHotspots`
 - `APARTMENT_PLAN` — photoreal top-down plan on a studio background
 - `APARTMENT_DOLLHOUSE` — isometric / cutaway dollhouse
 - `INTERIOR_ROOM` — guided room stills with optional link anchors
 - `PANORAMA` — equirectangular 360 only when a true panorama asset exists (never a perspective still)
+
+### Apartment types
+
+`apartmentTypes[]` is the reusable product model. Each type owns layout, plan, dollhouse, room scenes and optional transition overrides. Inventory units reference a type plus commercial fields (`price`, `status`, `mirrored`, `viewVariant`). Do not hardcode a single layout for every unit.
 
 Navigation and timing are owned by `ExperienceController` + `TransitionController`. Transition kinds: `zoom`, `push`, `crossfade`, `sequence`, `video`.
 

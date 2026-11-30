@@ -42,10 +42,22 @@ const shot = async (name) => {
 };
 
 const t0 = Date.now();
-await page.goto(baseUrl);
+await page.goto(`${baseUrl}${baseUrl.includes("?") ? "&" : "?"}lang=en`);
 await settled();
 const firstView = Date.now() - t0;
 await shot("01-exterior-day");
+
+if (!mobile) {
+  const orbitRight = page.getByRole("button", { name: /next angle|следващ/i });
+  if (await orbitRight.count()) {
+    for (let i = 0; i < 4; i += 1) await orbitRight.click();
+    await page.waitForTimeout(200);
+    await shot("01b-exterior-orbit");
+    const reset = page.getByRole("button", { name: /full view|цял изглед/i });
+    if (await reset.count()) await reset.click();
+    await page.waitForTimeout(200);
+  }
+}
 
 const unit = page.locator('.unit-hotspot[data-unit="A301"]');
 const box = await unit.boundingBox();
@@ -94,6 +106,22 @@ await shot("08-back-to-apartment");
 await page.locator(".back-button").click();
 await settled("EXTERIOR");
 await shot("09-back-to-exterior");
+
+// Distinct apartment types for visual QA
+for (const [unitId, label] of [
+  ["A102", "type-a"],
+  ["A201", "type-b"],
+  ["A501", "type-d"],
+]) {
+  await page.locator(`.unit-hotspot[data-unit="${unitId}"]`).click({ force: true });
+  await settled("APARTMENT_PLAN");
+  await shot(`10-plan-${label}`);
+  await page.locator(".view-switch .segmented button").nth(1).click();
+  await settled("APARTMENT_DOLLHOUSE");
+  await shot(`11-dollhouse-${label}`);
+  await page.locator(".back-button").click();
+  await settled("EXTERIOR");
+}
 
 const timings = await page.evaluate(() => window.__VERDE_TIMINGS__ ?? []);
 await writeFile(

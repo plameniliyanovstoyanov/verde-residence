@@ -28,13 +28,13 @@ describe("ExperienceController reducer", () => {
 
     const dollhouse = run([{ type: "SET_APARTMENT_VIEW", view: "APARTMENT_DOLLHOUSE" }], plan);
     expect(dollhouse).toMatchObject({ state: "APARTMENT_DOLLHOUSE", transitionKey: "planToDollhouse" });
-    expect(dollhouse.transition?.kind).toBe("sequence");
+    expect(dollhouse.transition?.kind).toBe("crossfade");
 
     const living = run([{ type: "ENTER_ROOM", roomId: "living" }], dollhouse);
-    expect(living).toMatchObject({ state: "INTERIOR_ROOM", roomId: "living", sceneId: "type-a-living", transitionKey: "apartmentToRoom" });
+    expect(living).toMatchObject({ state: "INTERIOR_ROOM", roomId: "living", sceneId: "type-c-living", transitionKey: "apartmentToRoom" });
 
     const kitchen = run([{ type: "ENTER_ROOM", roomId: "kitchen" }], living);
-    expect(kitchen).toMatchObject({ roomId: "kitchen", transitionKey: "roomToRoom", previousSceneId: "type-a-living" });
+    expect(kitchen).toMatchObject({ roomId: "kitchen", transitionKey: "roomToRoom", previousSceneId: "type-c-living" });
   });
 
   it("goes back hierarchically: room → last apartment view → exterior", () => {

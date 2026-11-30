@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
-import { useEngine, useLocale, useSelection, useSnapshot, useViewport } from "../../app/context";
+import { useEngine, useLocale, useReducedMotion, useSelection, useSnapshot, useViewport } from "../../app/context";
 import type { ExteriorScene, Point, Unit } from "../../engine/config/schema";
 import { polygonBounds, shapeAnchor } from "../../engine/hotspots/geometry";
+import { ExteriorSequenceViewer } from "../../engine/media/ExteriorSequenceViewer";
 import { formatPrice } from "../strings";
 import type { SceneLayerProps } from "./SceneLayer";
 import { percent, usePresentation } from "./frame";
@@ -23,6 +24,7 @@ function clampView(view: View, width: number, height: number, vw: number, vh: nu
 export function UnitTooltip({ unit, style, onOpen, touch }: { unit: Unit; style: CSSProperties; onOpen: () => void; touch: boolean }) {
   const { t, locale } = useLocale();
   const { loaded } = useEngine();
+  const type = loaded.project.apartmentTypes.find((entry) => entry.id === unit.apartmentType);
   return (
     <div className="unit-tooltip" style={style} role="tooltip" data-status={unit.status} onPointerDown={(event) => event.stopPropagation()}>
       <div className="unit-tooltip-head">
@@ -31,6 +33,7 @@ export function UnitTooltip({ unit, style, onOpen, touch }: { unit: Unit; style:
           {t(unit.status)}
         </span>
       </div>
+      {type ? <div className="unit-tooltip-type">{type.name[locale] ?? type.name[loaded.project.locales.default]}</div> : null}
       <div className="unit-tooltip-facts">
         <span>{t("floorN", { n: unit.floor })}</span>
         <span>{t("roomsN", { n: unit.rooms })}</span>
@@ -51,20 +54,79 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
   const snapshot = useSnapshot();
   const selection = useSelection();
   const viewport = useViewport();
+  const reducedMotion = useReducedMotion();
   const { t } = useLocale();
   const variantId = snapshot.variantId;
   const presentation = usePresentation(scene.id, variantId);
+  const asset = engine.assets.asset(presentation.assetId);
+  const isSequence = asset.kind === "sequence";
+  const frameCount = isSequence ? asset.frames : 1;
+  const orbitConfig = scene.orbit;
   const base = presentation.fit;
   const initial = useMemo<View>(() => ({ scale: 1, left: base.offsetX, top: base.offsetY }), [base]);
   const [view, setView] = useState<View>(initial);
   const [animate, setAnimate] = useState(true);
+  const [frame, setFrame] = useState(orbitConfig?.primaryFrame ?? 0);
+  const [frameSrc, setFrameSrc] = useState(() => engine.assets.url(presentation.assetId, isSequence ? orbitConfig?.primaryFrame ?? 0 : undefined));
   const [shownVariants, setShownVariants] = useState<string[]>([variantId]);
   const [touchPreview, setTouchPreview] = useState(false);
+  const [orbitBusy, setOrbitBusy] = useState(false);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
-  const gesture = useRef<{ startX: number; startY: number; view: View; distance: number; moved: boolean } | null>(null);
+  const gesture = useRef<{ startX: number; startY: number; view: View; distance: number; moved: boolean; mode: "pan" | "orbit" | "pinch" } | null>(null);
   const lastPointerType = useRef<string>("mouse");
   const hoverTracked = useRef(new Set<string>());
+  const orbit = useRef<ExteriorSequenceViewer | null>(null);
   const { min, max } = scene.zoom;
+
+  useEffect(() => {
+    if (!isSequence) {
+      orbit.current?.dispose();
+      orbit.current = null;
+      setFrame(0);
+      setFrameSrc(engine.assets.url(presentation.assetId));
+      return;
+    }
+    const day = scene.variants.find((entry) => entry.id === "day")?.asset ?? presentation.assetId;
+    const evening = scene.variants.find((entry) => entry.id === "evening")?.asset ?? day;
+    const viewer = new ExteriorSequenceViewer(
+      {
+        frameCount,
+        primaryFrame: orbitConfig?.primaryFrame ?? 0,
+        selectionRadius: orbitConfig?.selectionRadius ?? 2,
+        pixelsPerFrame: orbitConfig?.pixelsPerFrame ?? 28,
+      },
+      { day, evening },
+      { initialFrame: orbitConfig?.primaryFrame ?? 0, reducedMotion },
+    );
+    viewer.setVariant(variantId === "evening" ? "evening" : "day");
+    orbit.current = viewer;
+    setFrame(viewer.currentFrame);
+    setFrameSrc(engine.assets.url(viewer.assetId, viewer.currentFrame));
+    const unsubscribe = viewer.subscribe((nextFrame, nextVariant) => {
+      setFrame(nextFrame);
+      setFrameSrc(engine.assets.url(nextVariant === "evening" ? evening : day, nextFrame));
+    });
+    const order = viewer.preloadOrder();
+    void (async () => {
+      for (const index of order.slice(0, 7)) {
+        try {
+          await engine.assets.load(viewer.assetId, index, index === viewer.currentFrame ? "hero" : "next");
+        } catch {
+          /* media error surface handled by Stage */
+        }
+      }
+      engine.assets.prefetch([viewer.assetId], "lazy");
+    })();
+    return () => {
+      unsubscribe();
+      viewer.dispose();
+      if (orbit.current === viewer) orbit.current = null;
+    };
+  }, [engine, isSequence, frameCount, presentation.assetId, orbitConfig, reducedMotion, scene.variants, variantId]);
+
+  useEffect(() => {
+    orbit.current?.setVariant(variantId === "evening" ? "evening" : "day");
+  }, [variantId]);
 
   useEffect(() => setView(initial), [initial]);
   useEffect(() => {
@@ -72,6 +134,8 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
   }, [variantId]);
 
   const clamp = useCallback((next: View) => clampView(next, base.width, base.height, viewport.width, viewport.height), [base, viewport]);
+  const keyFrames = orbitConfig?.selectionFrames ?? [orbitConfig?.primaryFrame ?? 0];
+  const selectable = !isSequence || (orbit.current?.isSelectableFrame(frame, keyFrames) ?? frame <= (orbitConfig?.selectionRadius ?? 2));
 
   const zoomAt = useCallback(
     (factor: number, px: number, py: number, smooth = true) => {
@@ -85,8 +149,8 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
     [clamp, max, min],
   );
 
-  const shapes = engine.hotspots.unitShapes(scene, variantId);
-  const hovered = interactive ? selection.hoveredUnitId : null;
+  const shapes = engine.hotspots.unitShapes(scene, variantId, isSequence ? frame : undefined);
+  const hovered = interactive && selectable ? selection.hoveredUnitId : null;
   const hoveredUnit = engine.selection.unit(hovered);
   const hoveredShape = shapes.find((shape) => shape.unitId === hovered);
 
@@ -97,6 +161,7 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
 
   const select = useCallback(
     (unitId: string) => {
+      if (!selectable) return;
       const shape = shapes.find((entry) => entry.unitId === unitId);
       if (shape) {
         const [x, y] = toViewport(shapeAnchor(shape.polygons));
@@ -107,22 +172,26 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
       engine.analytics.track({ name: "unit_select", unitId });
       engine.controller.dispatch({ type: "SELECT_UNIT", unitId });
     },
-    [shapes, toViewport, originRef, viewport, engine],
+    [selectable, shapes, toViewport, originRef, viewport, engine],
   );
 
   const hover = useCallback(
     (unitId: string | null) => {
+      if (!selectable) {
+        engine.selection.hover(null);
+        return;
+      }
       engine.selection.hover(unitId);
       if (unitId && !hoverTracked.current.has(unitId)) {
         hoverTracked.current.add(unitId);
         engine.analytics.track({ name: "unit_hover", unitId });
       }
     },
-    [engine],
+    [engine, selectable],
   );
 
   const onUnitClick = (unitId: string) => {
-    if (gesture.current?.moved) return;
+    if (gesture.current?.moved || !selectable) return;
     if (lastPointerType.current === "touch" && (hovered !== unitId || !touchPreview)) {
       hover(unitId);
       setTouchPreview(true);
@@ -136,7 +205,10 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
     pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
     const points = [...pointers.current.values()];
     const distance = points.length === 2 ? Math.hypot(points[0]!.x - points[1]!.x, points[0]!.y - points[1]!.y) : 0;
-    gesture.current = { startX: event.clientX, startY: event.clientY, view, distance, moved: false };
+    const pannable = base.width * view.scale > viewport.width + 1 || base.height * view.scale > viewport.height + 1;
+    const mode = points.length === 2 ? "pinch" : isSequence && view.scale <= 1.05 ? "orbit" : pannable ? "pan" : isSequence ? "orbit" : "pan";
+    gesture.current = { startX: event.clientX, startY: event.clientY, view, distance, moved: false, mode };
+    if (mode === "orbit") orbit.current?.beginDrag(event.clientX);
   };
 
   const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -151,6 +223,7 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
       const scale = Math.min(max, Math.max(min, g.view.scale * (distance / g.distance)));
       const ratio = scale / g.view.scale;
       g.moved = true;
+      g.mode = "pinch";
       setAnimate(false);
       setView(clamp({ scale, left: cx - (cx - g.view.left) * ratio, top: cy - (cy - g.view.top) * ratio }));
       return;
@@ -158,8 +231,11 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
     const dx = event.clientX - g.startX;
     const dy = event.clientY - g.startY;
     if (!g.moved && Math.hypot(dx, dy) < 6) return;
-    const pannable = base.width * view.scale > viewport.width + 1 || base.height * view.scale > viewport.height + 1;
-    if (!pannable) return;
+    if (g.mode === "orbit" && orbit.current) {
+      g.moved = orbit.current.drag(event.clientX) || g.moved;
+      setOrbitBusy(true);
+      return;
+    }
     if (!g.moved) event.currentTarget.setPointerCapture(event.pointerId);
     g.moved = true;
     setAnimate(false);
@@ -168,7 +244,11 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
 
   const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
     pointers.current.delete(event.pointerId);
-    if (pointers.current.size === 0) window.setTimeout(() => (gesture.current = null), 0);
+    if (gesture.current?.mode === "orbit") orbit.current?.endDrag();
+    if (pointers.current.size === 0) {
+      setOrbitBusy(false);
+      window.setTimeout(() => (gesture.current = null), 0);
+    }
   };
 
   const tooltipStyle = useMemo<CSSProperties | null>(() => {
@@ -183,7 +263,7 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
       : { left: clampedX, top: Math.min(viewport.height - 20, yBottom + 12), transform: "translate(-50%, 0)" };
   }, [hoveredShape, toViewport, viewport]);
 
-  const frame: CSSProperties = {
+  const frameStyle: CSSProperties = {
     width: base.width,
     height: base.height,
     transform: `translate3d(${view.left}px, ${view.top}px, 0) scale(${view.scale})`,
@@ -196,6 +276,9 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
       className="scene scene-exterior"
       data-scene-type="EXTERIOR"
       data-variant={variantId}
+      data-frame={frame}
+      data-orbit={isSequence ? "true" : "false"}
+      data-selectable={selectable ? "true" : "false"}
       data-zoom={view.scale.toFixed(2)}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -204,23 +287,34 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
       onPointerLeave={(event) => {
         if (event.pointerType === "mouse") hover(null);
       }}
-      onWheel={(event) => zoomAt(Math.exp(-event.deltaY * 0.0012), event.clientX, event.clientY, false)}
+      onWheel={(event) => {
+        if (isSequence && view.scale <= 1.02 && Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+          event.preventDefault();
+          orbit.current?.step(Math.sign(event.deltaX) || Math.sign(event.deltaY));
+          return;
+        }
+        zoomAt(Math.exp(-event.deltaY * 0.0012), event.clientX, event.clientY, false);
+      }}
       onDoubleClick={(event) => zoomAt(view.scale > 1.4 ? min / view.scale : 1.6, event.clientX, event.clientY)}
     >
-      <div className="scene-frame zoomable" style={frame}>
-        {scene.variants
-          .filter((variant) => shownVariants.includes(variant.id))
-          .map((variant) => (
-            <img
-              key={variant.id}
-              className="scene-image variant-image"
-              src={engine.assets.url(variant.asset)}
-              alt=""
-              draggable={false}
-              data-visible={variant.id === variantId ? "true" : "false"}
-            />
-          ))}
-        <svg className="hotspots" viewBox="0 0 1 1" preserveAspectRatio="none" aria-label={t("apartments")}>
+      <div className="scene-frame zoomable" style={frameStyle}>
+        {isSequence ? (
+          <img className="scene-image variant-image" src={frameSrc} alt="" draggable={false} data-visible="true" data-frame={frame} />
+        ) : (
+          scene.variants
+            .filter((variant) => shownVariants.includes(variant.id))
+            .map((variant) => (
+              <img
+                key={variant.id}
+                className="scene-image variant-image"
+                src={engine.assets.url(variant.asset)}
+                alt=""
+                draggable={false}
+                data-visible={variant.id === variantId ? "true" : "false"}
+              />
+            ))
+        )}
+        <svg className="hotspots" viewBox="0 0 1 1" preserveAspectRatio="none" aria-label={t("apartments")} data-active={selectable ? "true" : "false"}>
           {shapes.map((shape) => {
             const unit = engine.selection.unit(shape.unitId);
             if (!unit) return null;
@@ -231,9 +325,10 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
                 data-unit={shape.unitId}
                 data-status={unit.status}
                 data-hovered={hovered === shape.unitId ? "true" : "false"}
-                data-dimmed={engine.selection.isDimmed(shape.unitId) ? "true" : "false"}
+                data-dimmed={!selectable || engine.selection.isDimmed(shape.unitId) ? "true" : "false"}
                 role="button"
-                tabIndex={interactive ? 0 : -1}
+                tabIndex={interactive && selectable ? 0 : -1}
+                aria-disabled={selectable ? undefined : true}
                 aria-label={`${unit.id}, ${t("floorN", { n: unit.floor })}, ${t("roomsN", { n: unit.rooms })}, ${t("area", { n: unit.areaSqm })}, ${t(unit.status)}`}
                 onPointerEnter={(event) => {
                   if (event.pointerType === "mouse") hover(shape.unitId);
@@ -268,7 +363,7 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
                 className="unit-marker"
                 data-status={unit.status}
                 data-hovered={hovered === shape.unitId ? "true" : "false"}
-                data-dimmed={engine.selection.isDimmed(shape.unitId) ? "true" : "false"}
+                data-dimmed={!selectable || engine.selection.isDimmed(shape.unitId) ? "true" : "false"}
                 style={percent(shapeAnchor(shape.polygons))}
               />
             );
@@ -279,26 +374,45 @@ export function ExteriorLayer({ scene, interactive, originRef }: SceneLayerProps
         <UnitTooltip unit={hoveredUnit} style={tooltipStyle} touch={touchPreview} onOpen={() => select(hoveredUnit.id)} />
       ) : null}
       {interactive ? (
-        <div className="zoom-controls" onPointerDown={(event) => event.stopPropagation()}>
-          <button type="button" className="icon-button" aria-label={t("zoomIn")} onClick={() => zoomAt(1.35, viewport.width / 2, viewport.height / 2)}>
-            +
-          </button>
-          <button type="button" className="icon-button" aria-label={t("zoomOut")} onClick={() => zoomAt(1 / 1.35, viewport.width / 2, viewport.height / 2)}>
-            −
-          </button>
-          <button
-            type="button"
-            className="icon-button"
-            aria-label={t("resetZoom")}
-            disabled={view.scale === 1}
-            onClick={() => {
-              setAnimate(true);
-              setView(initial);
-            }}
-          >
-            ⤢
-          </button>
-        </div>
+        <>
+          {isSequence ? (
+            <div className="orbit-controls" onPointerDown={(event) => event.stopPropagation()}>
+              <button type="button" className="icon-button" aria-label={t("orbitLeft")} onClick={() => orbit.current?.step(-1)}>
+                ‹
+              </button>
+              <span className="orbit-meter" aria-live="polite">
+                {frame + 1}/{frameCount}
+              </span>
+              <button type="button" className="icon-button" aria-label={t("orbitRight")} onClick={() => orbit.current?.step(1)}>
+                ›
+              </button>
+            </div>
+          ) : null}
+          <div className="zoom-controls" onPointerDown={(event) => event.stopPropagation()}>
+            <button type="button" className="icon-button" aria-label={t("zoomIn")} onClick={() => zoomAt(1.35, viewport.width / 2, viewport.height / 2)}>
+              +
+            </button>
+            <button type="button" className="icon-button" aria-label={t("zoomOut")} onClick={() => zoomAt(1 / 1.35, viewport.width / 2, viewport.height / 2)}>
+              −
+            </button>
+            <button
+              type="button"
+              className="icon-button"
+              aria-label={t("resetZoom")}
+              disabled={view.scale === 1 && (!isSequence || frame === (orbitConfig?.primaryFrame ?? 0))}
+              onClick={() => {
+                setAnimate(true);
+                setView(initial);
+                orbit.current?.seek(orbitConfig?.primaryFrame ?? 0);
+              }}
+            >
+              ⤢
+            </button>
+          </div>
+          <p className="orbit-hint" data-busy={orbitBusy ? "true" : "false"}>
+            {isSequence ? (selectable ? t("orbitHintSelect") : t("orbitHintRotate")) : t("facadeHint")}
+          </p>
+        </>
       ) : null}
     </div>
   );

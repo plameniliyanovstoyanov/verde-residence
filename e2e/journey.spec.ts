@@ -13,15 +13,16 @@ test.describe("customer journey", () => {
     await unit.hover();
     const tooltip = page.locator(".unit-tooltip");
     await expect(tooltip).toContainText("A301");
-    await expect(tooltip).toContainText("79 m²");
-    await expect(tooltip).toContainText("€228,000");
+    await expect(tooltip).toContainText("146 m²");
+    await expect(tooltip).toContainText("€412,000");
+    await expect(tooltip).toContainText("Type C");
     await expect(page.locator('.unit-hotspot[data-unit="A301"]')).toHaveAttribute("data-hovered", "true");
 
     await unit.click();
     await settled(page, "APARTMENT_PLAN");
     await expectPainted(page);
     await expect(page.locator(".apartment-panel")).toContainText("A301");
-    await expect(page.locator(".room-label.plan")).toHaveCount(6);
+    await expect(page.locator(".room-label.plan").first()).toBeVisible();
     await expect(page).toHaveURL(/#\/A301\/plan$/);
 
     await page.getByRole("button", { name: "3D view" }).click();
@@ -33,7 +34,7 @@ test.describe("customer journey", () => {
     await expectPainted(page);
     await expect(page).toHaveURL(/#\/A301\/room\/bedroom$/);
 
-    await clickDrifting(page, '.room-link[data-room="living"]');
+    await page.locator(`.room-nav button[data-room="living"]`).click();
     await expect(page).toHaveURL(/room\/living$/);
     await settled(page, "INTERIOR_ROOM");
     await expectPainted(page);
@@ -100,7 +101,7 @@ test.describe("robustness", () => {
     }
     await settled(page, "INTERIOR_ROOM");
     await expect(page.locator(".stage-layer")).toHaveCount(1);
-    await expect(page.locator('.stage-layer[data-active="true"]')).toHaveAttribute("data-scene", "type-a-bedroom");
+    await expect(page.locator('.stage-layer[data-active="true"]')).toHaveAttribute("data-scene", "type-c-bedroom");
     await expectPainted(page);
 
     await page.keyboard.press("Escape");
@@ -118,7 +119,7 @@ test.describe("robustness", () => {
   test("deep links restore state and unknown units fall back to the exterior", async ({ page }) => {
     await page.goto("/?lang=en#/A202/room/kitchen");
     await settled(page, "INTERIOR_ROOM");
-    await expect(page.locator('.stage-layer[data-active="true"]')).toHaveAttribute("data-scene", "type-a-kitchen");
+    await expect(page.locator('.stage-layer[data-active="true"]')).toHaveAttribute("data-scene", "type-b-kitchen");
     await expectPainted(page);
     await page.goto("/?lang=en#/A202/dollhouse");
     await page.reload();

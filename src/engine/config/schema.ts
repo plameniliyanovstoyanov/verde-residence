@@ -128,12 +128,23 @@ const sceneBase = {
   title: localizedSchema.optional(),
 };
 
+const exteriorOrbitSchema = z.object({
+  /** Prefer sequence assets on variants; still images remain valid for single-angle projects. */
+  primaryFrame: z.number().int().min(0).default(0),
+  /** Apartment picking is enabled within this ring-distance of a frameHotspots key. */
+  selectionRadius: z.number().int().min(0).default(2),
+  pixelsPerFrame: z.number().positive().default(28),
+  /** Explicit keyframes that carry hotspot maps; defaults to primaryFrame only. */
+  selectionFrames: z.array(z.number().int().min(0)).optional(),
+});
+
 const exteriorSceneSchema = z.object({
   ...sceneBase,
   type: z.literal("EXTERIOR"),
   variants: z.array(variantSchema).min(1),
   defaultVariant: z.string().min(1),
   zoom: z.object({ min: z.number().positive().default(1), max: z.number().positive().default(2) }).default({ min: 1, max: 2 }),
+  orbit: exteriorOrbitSchema.optional(),
 });
 
 const apartmentSceneSchema = z.object({
@@ -187,6 +198,15 @@ const apartmentTypeSchema = z.object({
   entryRoom: z.string().min(1),
   /** roomId -> INTERIOR_ROOM scene id */
   rooms: z.record(z.string(), z.string()),
+  /** Optional mirrored sibling type used by inventory instances. */
+  mirroredOf: z.string().optional(),
+  /** Per-type transition overrides (e.g. plan↔dollhouse sequence unique to this layout). */
+  transitions: z
+    .object({
+      planToDollhouse: transitionRefSchema.optional(),
+      dollhouseToPlan: transitionRefSchema.optional(),
+    })
+    .optional(),
   disclosure: localizedSchema,
 });
 
@@ -323,6 +343,10 @@ export const unitSchema = z.object({
   rooms: z.number().int().positive(),
   price: z.number().positive(),
   orientation: localizedSchema.optional(),
+  /** When true, presentation may flip the layout / prefer mirroredOf media. */
+  mirrored: z.boolean().optional(),
+  /** Optional marketing view label override (e.g. mountain / courtyard). */
+  viewVariant: z.string().optional(),
   demo: z.boolean(),
 });
 
@@ -352,6 +376,7 @@ export type UnitHotspots = z.infer<typeof unitHotspotsSchema>;
 export type Variant = z.infer<typeof variantSchema>;
 export type TransitionRef = z.infer<typeof transitionRefSchema>;
 export type ApartmentType = z.infer<typeof apartmentTypeSchema>;
+export type ExteriorOrbit = z.infer<typeof exteriorOrbitSchema>;
 export type Layout = z.infer<typeof layoutSchema>;
 export type LayoutRoom = Layout["rooms"][number];
 export type Unit = z.infer<typeof unitSchema>;

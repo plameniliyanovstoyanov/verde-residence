@@ -135,7 +135,6 @@ function ExteriorIntro({ onOpenUnits }: { onOpenUnits: () => void }) {
           {t("explore")}
         </button>
       </section>
-      <p className="hint">{touch ? t("facadeHintTouch") : t("facadeHint")}</p>
     </>
   );
 }

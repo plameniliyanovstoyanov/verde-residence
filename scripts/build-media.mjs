@@ -49,7 +49,13 @@ for (const [id, asset] of Object.entries(project.assets)) {
     }
     continue;
   }
-  const frames = asset.kind === "sequence" ? readdirSync(source).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).sort().map((f) => join(source, f)) : [source];
+  const frames =
+    asset.kind === "sequence"
+      ? readdirSync(source)
+          .filter((f) => /\.(jpe?g|png|webp)$/i.test(f) && !/^key-/i.test(f))
+          .sort()
+          .map((f) => join(source, f))
+      : [source];
   if (asset.kind === "sequence" && frames.length !== asset.frames) {
     console.error(`Sequence ${id} declares ${asset.frames} frames but ${frames.length} were found`);
     process.exitCode = 2;

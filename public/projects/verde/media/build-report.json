@@ -1,20 +1,20 @@
 {
   "projectId": "verde",
-  "builtAt": "2026-11-29T10:20:55.732Z",
+  "builtAt": "2026-11-30T15:13:59.013Z",
   "assets": [
     {
       "id": "exterior-day",
-      "kind": "image",
-      "files": 6,
-      "kb": 652,
+      "kind": "sequence",
+      "files": 48,
+      "kb": 5348,
       "corner": "#859ec6"
     },
     {
       "id": "exterior-evening",
-      "kind": "image",
-      "files": 6,
-      "kb": 505,
-      "corner": "#40558c"
+      "kind": "sequence",
+      "files": 48,
+      "kb": 4096,
+      "corner": "#415288"
     },
     {
       "id": "type-a-plan",
@@ -78,6 +78,223 @@
       "files": 6,
       "kb": 370,
       "corner": "#d2deec"
+    },
+    {
+      "id": "type-b-plan",
+      "kind": "image",
+      "files": 6,
+      "kb": 189,
+      "corner": "#f3e9df"
+    },
+    {
+      "id": "type-b-dollhouse",
+      "kind": "image",
+      "files": 6,
+      "kb": 221,
+      "corner": "#ead8ca"
+    },
+    {
+      "id": "type-b-living",
+      "kind": "image",
+      "files": 6,
+      "kb": 285,
+      "corner": "#623b1c"
+    },
+    {
+      "id": "type-b-bedroom",
+      "kind": "image",
+      "files": 6,
+      "kb": 300,
+      "corner": "#885b34"
+    },
+    {
+      "id": "type-b-terrace",
+      "kind": "image",
+      "files": 6,
+      "kb": 437,
+      "corner": "#583517"
+    },
+    {
+      "id": "type-b-kitchen",
+      "kind": "image",
+      "files": 6,
+      "kb": 285,
+      "corner": "#623b1c"
+    },
+    {
+      "id": "type-b-bathroom",
+      "kind": "image",
+      "files": 6,
+      "kb": 154,
+      "corner": "#a28d78"
+    },
+    {
+      "id": "type-b-entrance",
+      "kind": "image",
+      "files": 6,
+      "kb": 197,
+      "corner": "#a08a75"
+    },
+    {
+      "id": "type-b-bedroom-2",
+      "kind": "image",
+      "files": 6,
+      "kb": 300,
+      "corner": "#885b34"
+    },
+    {
+      "id": "type-c-plan",
+      "kind": "image",
+      "files": 6,
+      "kb": 216,
+      "corner": "#f1e7de"
+    },
+    {
+      "id": "type-c-dollhouse",
+      "kind": "image",
+      "files": 6,
+      "kb": 257,
+      "corner": "#ebddd2"
+    },
+    {
+      "id": "type-c-living",
+      "kind": "image",
+      "files": 6,
+      "kb": 297,
+      "corner": "#7e593c"
+    },
+    {
+      "id": "type-c-bedroom",
+      "kind": "image",
+      "files": 6,
+      "kb": 330,
+      "corner": "#4b2f19"
+    },
+    {
+      "id": "type-c-kitchen",
+      "kind": "image",
+      "files": 6,
+      "kb": 297,
+      "corner": "#7e593c"
+    },
+    {
+      "id": "type-c-bathroom",
+      "kind": "image",
+      "files": 6,
+      "kb": 154,
+      "corner": "#a28d78"
+    },
+    {
+      "id": "type-c-entrance",
+      "kind": "image",
+      "files": 6,
+      "kb": 197,
+      "corner": "#a08a75"
+    },
+    {
+      "id": "type-c-study",
+      "kind": "image",
+      "files": 6,
+      "kb": 330,
+      "corner": "#4b2f19"
+    },
+    {
+      "id": "type-c-bedroom-2",
+      "kind": "image",
+      "files": 6,
+      "kb": 330,
+      "corner": "#4b2f19"
+    },
+    {
+      "id": "type-c-bedroom-3",
+      "kind": "image",
+      "files": 6,
+      "kb": 330,
+      "corner": "#4b2f19"
+    },
+    {
+      "id": "type-c-terrace",
+      "kind": "image",
+      "files": 6,
+      "kb": 437,
+      "corner": "#583517"
+    },
+    {
+      "id": "type-d-plan",
+      "kind": "image",
+      "files": 6,
+      "kb": 276,
+      "corner": "#ede0d7"
+    },
+    {
+      "id": "type-d-dollhouse",
+      "kind": "image",
+      "files": 6,
+      "kb": 335,
+      "corner": "#e2d4c9"
+    },
+    {
+      "id": "type-d-living",
+      "kind": "image",
+      "files": 6,
+      "kb": 387,
+      "corner": "#835734"
+    },
+    {
+      "id": "type-d-bedroom",
+      "kind": "image",
+      "files": 6,
+      "kb": 390,
+      "corner": "#6f4d31"
+    },
+    {
+      "id": "type-d-kitchen",
+      "kind": "image",
+      "files": 6,
+      "kb": 387,
+      "corner": "#835734"
+    },
+    {
+      "id": "type-d-dining",
+      "kind": "image",
+      "files": 6,
+      "kb": 387,
+      "corner": "#835734"
+    },
+    {
+      "id": "type-d-bathroom",
+      "kind": "image",
+      "files": 6,
+      "kb": 154,
+      "corner": "#a28d78"
+    },
+    {
+      "id": "type-d-bathroom-2",
+      "kind": "image",
+      "files": 6,
+      "kb": 154,
+      "corner": "#a28d78"
+    },
+    {
+      "id": "type-d-entrance",
+      "kind": "image",
+      "files": 6,
+      "kb": 197,
+      "corner": "#a08a75"
+    },
+    {
+      "id": "type-d-bedroom-2",
+      "kind": "image",
+      "files": 6,
+      "kb": 390,
+      "corner": "#6f4d31"
+    },
+    {
+      "id": "type-d-terrace",
+      "kind": "image",
+      "files": 6,
+      "kb": 387,
+      "corner": "#835734"
     }
   ]
 }

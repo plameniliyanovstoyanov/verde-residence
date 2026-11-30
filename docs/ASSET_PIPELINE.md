@@ -34,7 +34,8 @@ Prioritize **one exterior** and **one apartment type** before multiplying invent
 
 | Asset ID | Purpose | Format | Resolution | Camera / lighting | Consistency |
 |---|---|---|---|---|---|
-| `exterior-day` | Hero facade + neighbourhood | JPG/PNG master | ≥1920×1080 (16:9); demo may ship 1280×720 | ¾ street view, eye–slightly elevated; clear daylight, warm stone/timber, glass balconies, landscaping, distant context | Facade bay rhythm must match unit grid |
+| `exterior-day` (sequence) | Hero orbit around the building | 12–36 JPG frames in a folder | ≥1280×720 (prefer 1920×1080) | Consistent clockwise (or surveyed) angles; same materials/lighting family | `frameHotspots` for selection angles; do not invent unrelated buildings between frames |
+| `exterior-evening` (sequence) | Matching evening orbit | Same frame count/framing as day | Same | Relight of the same angles | Hotspot keys identical to day |
 | `exterior-evening` | Blue-hour / warm window glow | Same framing as day | Same | Relight of the **same** building geometry — not a new invention | Hotspot grid identical to day |
 | `type-*-plan` | Photoreal top-down plan | Studio ivory background | ≥1920×1080 | Orthographic / soft top light, oak floors, soft shadows, room labels baked or overlaid in UI | Matches `layouts/*.json` |
 | `type-*-dollhouse` | Isometric cutaway | Same studio | Same | Matching furniture & openings as plan | Same layout |

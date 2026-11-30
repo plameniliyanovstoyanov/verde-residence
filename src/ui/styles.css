@@ -289,6 +289,14 @@ textarea:focus-visible {
   letter-spacing: 0.02em;
 }
 
+.unit-tooltip-type {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(31, 29, 26, 0.58);
+}
+
 .unit-tooltip-facts {
   display: flex;
   gap: 10px;
@@ -371,6 +379,55 @@ textarea:focus-visible {
   flex-direction: column;
   gap: 8px;
   z-index: 10;
+}
+
+.orbit-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: var(--glass-dark);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  z-index: 10;
+}
+
+.orbit-meter {
+  min-width: 48px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: rgba(247, 238, 229, 0.82);
+}
+
+.orbit-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 36px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(20, 18, 16, 0.42);
+  color: rgba(247, 238, 229, 0.88);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.scene-exterior[data-selectable="false"] .hotspots {
+  opacity: 0.35;
+}
+
+.scene-exterior .hotspots[data-active="false"] .unit-hotspot {
+  pointer-events: none;
 }
 
 /* ─────────────────────────── Studio (plan / dollhouse) ─────────────────────────── */
