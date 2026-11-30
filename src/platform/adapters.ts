@@ -5,7 +5,7 @@ export class StaticInventoryProvider implements InventoryProvider {
   constructor(private readonly url: string) {}
 
   async load(projectId: string): Promise<Inventory> {
-    const response = await fetch(this.url);
+    const response = await fetch(this.url, { cache: "no-cache" });
     if (!response.ok) throw new Error(`Inventory not found (${response.status}): ${this.url}`);
     const parsed = inventorySchema.safeParse(await response.json());
     if (!parsed.success) throw new Error(`Invalid inventory: ${formatIssues(parsed.error)}`);

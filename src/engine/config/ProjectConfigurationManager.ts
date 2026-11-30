@@ -23,10 +23,16 @@ export class ProjectLoadError extends Error {
   }
 }
 
+function withAssetVersion(url: string): string {
+  const version = import.meta.env.VITE_ASSET_VERSION;
+  if (!version) return url;
+  return `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(String(version))}`;
+}
+
 async function fetchJson(url: string): Promise<unknown> {
   let response: Response;
   try {
-    response = await fetch(url);
+    response = await fetch(withAssetVersion(url), { cache: "no-cache" });
   } catch (error) {
     throw new ProjectLoadError(`Network error loading ${url}: ${String(error)}`, "network");
   }
@@ -110,7 +116,7 @@ export class ProjectConfigurationManager {
 
     let inventory: Inventory;
     try {
-      inventory = await this.inventoryProvider(`${root}/${project.inventory}`).load(projectId);
+      inventory = await this.inventoryProvider(withAssetVersion(`${root}/${project.inventory}`)).load(projectId);
     } catch (error) {
       throw new ProjectLoadError(error instanceof Error ? error.message : String(error), "invalid");
     }
