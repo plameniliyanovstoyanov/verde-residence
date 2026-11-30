@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "verde",
+  "demo": true,
+  "branding": {
+    "name": "VERDE Residence",
+    "wordmark": "VERDE",
+    "tagline": { "bg": "Резиденция · Лозенец, София", "en": "Residence · Lozenets, Sofia" },
+    "hero": {
+      "eyebrow": { "bg": "Нова сграда · Лозенец, София", "en": "New residence · Lozenets, Sofia" },
+      "title": { "bg": "Живот, проектиран около светлината.", "en": "Living, designed around light." },
+      "body": { "bg": "Пет етажа, десет апартамента с тераси към Витоша. Изберете дом директно върху фасадата.", "en": "Five storeys, ten apartments with terraces facing Vitosha. Choose a home directly on the facade." }
+    },
+    "theme": {
+      "ink": "#1f1d1a",
+      "ivory": "#f7eee5",
+      "accent": "#9a7650",
+      "available": "#5d8a66",
+      "reserved": "#c0924a",
+      "sold": "#a0584c"
+    }
+  },
+  "locales": { "default": "bg", "available": ["bg", "en"] },
+  "contact": {
+    "phone": "+359 2 000 0000",
+    "email": "sales@verde.example",
+    "office": { "bg": "Офис продажби · демо контакт", "en": "Sales office · demo contact" }
+  },
+  "disclosure": {
+    "bg": "Концептуална AI визуализация и демонстрационни данни. Не е реален имот, оферта или архитектурен проект.",
+    "en": "Conceptual AI visualisation with demo data. Not a real property, offer or architectural design."
+  },
+  "inventory": "inventory.json",
+  "layouts": { "type-a": "layouts/type-a.json" },
+  "assets": {
+    "exterior-day": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-exterior-day.jpg",
+      "width": 1280, "height": 720, "widths": [640, 1280], "formats": ["avif", "webp", "jpg"],
+      "priority": "hero", "focus": [0.52, 0.5],
+      "provenance": { "kind": "ai-generated", "tool": "Cursor GenerateImage", "basedOn": ["references/visuals/exterior-day.png", "references/visuals/concept.png"], "license": "Generated for this project; see assets/ATTRIBUTION.md" }
+    },
+    "exterior-evening": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-exterior-evening.jpg",
+      "width": 1280, "height": 720, "widths": [640, 1280], "formats": ["avif", "webp", "jpg"],
+      "priority": "next", "focus": [0.52, 0.5],
+      "provenance": { "kind": "ai-generated", "tool": "Cursor GenerateImage (relight of exterior-day)", "basedOn": ["exterior-day"], "license": "Generated for this project; see assets/ATTRIBUTION.md" }
+    },
+    "type-a-plan": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-a-plan.jpg",
+      "width": 1280, "height": 720, "widths": [640, 1280], "formats": ["avif", "webp", "jpg"],
+      "priority": "next",
+      "provenance": { "kind": "ai-generated", "tool": "Cursor GenerateImage", "basedOn": ["assets/source/type-a-layout-clean.png"], "license": "Generated for this project; see assets/ATTRIBUTION.md" }
+    },
+    "type-a-dollhouse": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-a-dollhouse.jpg",
+      "width": 1280, "height": 720, "widths": [640, 1280], "formats": ["avif", "webp", "jpg"],
+      "provenance": { "kind": "ai-generated", "tool": "Cursor GenerateImage", "basedOn": ["type-a-plan", "assets/source/type-a-layout-clean.png"], "license": "Generated for this project; see assets/ATTRIBUTION.md" }
+    },
+    "type-a-plan-to-dollhouse": {
+      "kind": "sequence",
+      "source": "assets/source/generated/plan-to-dollhouse-frames",
+      "frames": 30, "width": 1280, "height": 720, "widths": [640, 1280], "formats": ["webp", "jpg"],
+      "provenance": { "kind": "ai-generated", "tool": "Cursor GenerateVideo (first frame: plan, last frame: dollhouse), 30 frames extracted", "basedOn": ["type-a-plan", "type-a-dollhouse"], "license": "Generated for this project; see assets/ATTRIBUTION.md" }
+    },
+    "type-a-living": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-a-living.jpg",
+      "width": 1280, "height": 720, "widths": [640, 1280], "formats": ["avif", "webp", "jpg"], "focus": [0.55, 0.5],
+      "provenance": { "kind": "ai-generated", "tool": "Cursor GenerateImage", "basedOn": ["type-a-plan", "type-a-dollhouse", "references/visuals/interior.png"], "license": "Generated for this project; see assets/ATTRIBUTION.md" }
+    },
+    "type-a-kitchen": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-a-kitchen.jpg",
+      "width": 1280, "height": 720, "widths": [640, 1280], "formats": ["avif", "webp", "jpg"],
+      "provenance": { "kind": "ai-generated", "tool": "Cursor GenerateImage (edited to remove an island not in the plan)", "basedOn": ["type-a-plan", "type-a-dollhouse"], "license": "Generated for this project; see assets/ATTRIBUTION.md" }
+    },
+    "type-a-bedroom": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-a-bedroom.jpg",
+      "width": 1280, "height": 720, "widths": [640, 1280], "formats": ["avif", "webp", "jpg"], "focus": [0.45, 0.5],
+      "provenance": { "kind": "ai-generated", "tool": "Cursor GenerateImage", "basedOn": ["type-a-plan", "type-a-dollhouse"], "license": "Generated for this project; see assets/ATTRIBUTION.md" }
+    },
+    "type-a-bathroom": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-a-bathroom.jpg",
+      "width": 1280, "height": 720, "widths": [640, 1280], "formats": ["avif", "webp", "jpg"],
+      "provenance": { "kind": "ai-generated", "tool": "Cursor GenerateImage", "basedOn": ["type-a-plan", "type-a-dollhouse"], "license": "Generated for this project; see assets/ATTRIBUTION.md" }
+    },
+    "type-a-entrance": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-a-entrance.jpg",
+      "width": 1280, "height": 720, "widths": [640, 1280], "formats": ["avif", "webp", "jpg"],
+      "provenance": { "kind": "ai-generated", "tool": "Cursor GenerateImage", "basedOn": ["type-a-plan", "type-a-dollhouse"], "license": "Generated for this project; see assets/ATTRIBUTION.md" }
+    },
+    "type-a-terrace": {
+      "kind": "image",
+      "source": "assets/source/generated/verde-type-a-terrace.jpg",
+      "width": 1280, "height": 720, "widths": [640, 1280], "formats": ["avif", "webp", "jpg"], "focus": [0.45, 0.5],
+      "provenance": { "kind": "ai-generated", "tool": "Cursor GenerateImage", "basedOn": ["type-a-plan", "type-a-dollhouse", "exterior-day"], "license": "Generated for this project; see assets/ATTRIBUTION.md" }
+    }
+  },
+  "apartmentTypes": [
+    {
+      "id": "type-a",
+      "name": { "bg": "Тип A · двустаен с тераса", "en": "Type A · one bedroom with terrace" },
+      "layout": "type-a",
+      "plan": "type-a-plan",
+      "dollhouse": "type-a-dollhouse",
+      "entryRoom": "living",
+      "rooms": {
+        "living": "type-a-living",
+        "kitchen": "type-a-kitchen",
+        "entrance": "type-a-entrance",
+        "bedroom": "type-a-bedroom",
+        "bathroom": "type-a-bathroom",
+        "balcony": "type-a-terrace"
+      },
+      "disclosure": {
+        "bg": "Тип A е демонстрационно разпределение, общо за всички апартаменти в демото.",
+        "en": "Type A is a demonstration layout shared by every apartment in this demo."
+      }
+    }
+  ],
+  "entryScene": "exterior",
+  "scenes": [
+    {
+      "id": "exterior",
+      "type": "EXTERIOR",
+      "defaultVariant": "day",
+      "zoom": { "min": 1, "max": 2.2 },
+      "variants": [
+        {
+          "id": "day",
+          "label": { "bg": "Ден", "en": "Day" },
+          "asset": "exterior-day",
+          "hotspots": {
+            "grid": {
+              "stations": [0.272, 0.345, 0.544, 0.587, 0.764],
+              "lines": [
+                [0.220, 0.193, 0.186, 0.195, 0.225],
+                [0.300, 0.302, 0.291, 0.302, 0.308],
+                [0.393, 0.405, 0.402, 0.402, 0.406],
+                [0.481, 0.511, 0.515, 0.502, 0.496],
+                [0.564, 0.618, 0.625, 0.602, 0.586],
+                [0.655, 0.724, 0.733, 0.698, 0.668]
+              ],
+              "cells": [
+                { "unitId": "A501", "row": 0, "spans": [[0, 2]] },
+                { "unitId": "A502", "row": 0, "spans": [[3, 4]] },
+                { "unitId": "A401", "row": 1, "spans": [[0, 2]] },
+                { "unitId": "A402", "row": 1, "spans": [[3, 4]] },
+                { "unitId": "A301", "row": 2, "spans": [[0, 2]] },
+                { "unitId": "A302", "row": 2, "spans": [[3, 4]] },
+                { "unitId": "A201", "row": 3, "spans": [[0, 2]] },
+                { "unitId": "A202", "row": 3, "spans": [[3, 4]] },
+                { "unitId": "A101", "row": 4, "spans": [[0, 2]] },
+                { "unitId": "A102", "row": 4, "spans": [[3, 4]] }
+              ]
+            }
+          }
+        },
+        {
+          "id": "evening",
+          "label": { "bg": "Вечер", "en": "Evening" },
+          "asset": "exterior-evening",
+          "hotspots": {
+            "grid": {
+              "stations": [0.272, 0.345, 0.544, 0.587, 0.764],
+              "lines": [
+                [0.220, 0.193, 0.186, 0.195, 0.225],
+                [0.300, 0.302, 0.291, 0.302, 0.308],
+                [0.393, 0.405, 0.402, 0.402, 0.406],
+                [0.481, 0.511, 0.515, 0.502, 0.496],
+                [0.564, 0.618, 0.625, 0.602, 0.586],
+                [0.655, 0.724, 0.733, 0.698, 0.668]
+              ],
+              "cells": [
+                { "unitId": "A501", "row": 0, "spans": [[0, 2]] },
+                { "unitId": "A502", "row": 0, "spans": [[3, 4]] },
+                { "unitId": "A401", "row": 1, "spans": [[0, 2]] },
+                { "unitId": "A402", "row": 1, "spans": [[3, 4]] },
+                { "unitId": "A301", "row": 2, "spans": [[0, 2]] },
+                { "unitId": "A302", "row": 2, "spans": [[3, 4]] },
+                { "unitId": "A201", "row": 3, "spans": [[0, 2]] },
+                { "unitId": "A202", "row": 3, "spans": [[3, 4]] },
+                { "unitId": "A101", "row": 4, "spans": [[0, 2]] },
+                { "unitId": "A102", "row": 4, "spans": [[3, 4]] }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "type-a-plan",
+      "type": "APARTMENT_PLAN",
+      "apartmentType": "type-a",
+      "asset": "type-a-plan",
+      "region": [0.16, 0.02, 0.85, 0.95],
+      "layoutFrame": [0.216, 0.043, 0.784, 0.765],
+      "rooms": [
+        { "roomId": "living" },
+        { "roomId": "kitchen" },
+        { "roomId": "bedroom" },
+        { "roomId": "entrance", "polygon": [[0.551, 0.058], [0.616, 0.058], [0.616, 0.341], [0.551, 0.341]] },
+        { "roomId": "bathroom", "polygon": [[0.622, 0.058], [0.768, 0.058], [0.768, 0.341], [0.622, 0.341]] },
+        { "roomId": "balcony", "polygon": [[0.232, 0.775], [0.562, 0.775], [0.562, 0.944], [0.232, 0.944]] }
+      ]
+    },
+    {
+      "id": "type-a-dollhouse",
+      "type": "APARTMENT_DOLLHOUSE",
+      "apartmentType": "type-a",
+      "asset": "type-a-dollhouse",
+      "region": [0.16, 0.02, 0.85, 0.95],
+      "rooms": [
+        { "roomId": "living", "anchor": [0.418, 0.53] },
+        { "roomId": "kitchen", "anchor": [0.431, 0.25] },
+        { "roomId": "entrance", "anchor": [0.644, 0.27] },
+        { "roomId": "bathroom", "anchor": [0.76, 0.3] },
+        { "roomId": "bedroom", "anchor": [0.667, 0.545] },
+        { "roomId": "balcony", "anchor": [0.344, 0.71] }
+      ]
+    },
+    {
+      "id": "type-a-living", "type": "INTERIOR_ROOM", "apartmentType": "type-a", "roomId": "living", "asset": "type-a-living",
+      "links": [{ "to": "balcony", "anchor": [0.5, 0.46] }]
+    },
+    {
+      "id": "type-a-kitchen", "type": "INTERIOR_ROOM", "apartmentType": "type-a", "roomId": "kitchen", "asset": "type-a-kitchen",
+      "links": [{ "to": "entrance", "anchor": [0.84, 0.47] }]
+    },
+    {
+      "id": "type-a-entrance", "type": "INTERIOR_ROOM", "apartmentType": "type-a", "roomId": "entrance", "asset": "type-a-entrance",
+      "links": [
+        { "to": "bathroom", "anchor": [0.16, 0.48] },
+        { "to": "kitchen", "anchor": [0.86, 0.56] }
+      ]
+    },
+    {
+      "id": "type-a-bedroom", "type": "INTERIOR_ROOM", "apartmentType": "type-a", "roomId": "bedroom", "asset": "type-a-bedroom",
+      "links": [{ "to": "living", "anchor": [0.06, 0.46] }]
+    },
+    {
+      "id": "type-a-bathroom", "type": "INTERIOR_ROOM", "apartmentType": "type-a", "roomId": "bathroom", "asset": "type-a-bathroom",
+      "links": []
+    },
+    {
+      "id": "type-a-terrace", "type": "INTERIOR_ROOM", "apartmentType": "type-a", "roomId": "balcony", "asset": "type-a-terrace",
+      "links": [{ "to": "living", "anchor": [0.84, 0.58] }]
+    }
+  ],
+  "transitions": {
+    "exteriorToPlan": { "kind": "zoom", "durationMs": 650 },
+    "planToDollhouse": { "kind": "sequence", "durationMs": 440, "asset": "type-a-plan-to-dollhouse" },
+    "dollhouseToPlan": { "kind": "sequence", "durationMs": 400, "asset": "type-a-plan-to-dollhouse", "reverse": true },
+    "apartmentToRoom": { "kind": "push", "durationMs": 850 },
+    "roomToRoom": { "kind": "crossfade", "durationMs": 550 },
+    "back": { "kind": "crossfade", "durationMs": 400 }
+  }
+}

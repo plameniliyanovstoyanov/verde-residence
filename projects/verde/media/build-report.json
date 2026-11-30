@@ -1,0 +1,83 @@
+{
+  "projectId": "verde",
+  "builtAt": "2026-11-29T10:20:55.732Z",
+  "assets": [
+    {
+      "id": "exterior-day",
+      "kind": "image",
+      "files": 6,
+      "kb": 652,
+      "corner": "#859ec6"
+    },
+    {
+      "id": "exterior-evening",
+      "kind": "image",
+      "files": 6,
+      "kb": 505,
+      "corner": "#40558c"
+    },
+    {
+      "id": "type-a-plan",
+      "kind": "image",
+      "files": 6,
+      "kb": 162,
+      "corner": "#f8eee4"
+    },
+    {
+      "id": "type-a-dollhouse",
+      "kind": "image",
+      "files": 6,
+      "kb": 205,
+      "corner": "#f7ede4"
+    },
+    {
+      "id": "type-a-plan-to-dollhouse",
+      "kind": "sequence",
+      "files": 120,
+      "kb": 4101,
+      "corner": "#f7eee5"
+    },
+    {
+      "id": "type-a-living",
+      "kind": "image",
+      "files": 6,
+      "kb": 319,
+      "corner": "#643d1c"
+    },
+    {
+      "id": "type-a-kitchen",
+      "kind": "image",
+      "files": 6,
+      "kb": 190,
+      "corner": "#a88c76"
+    },
+    {
+      "id": "type-a-bedroom",
+      "kind": "image",
+      "files": 6,
+      "kb": 219,
+      "corner": "#7d5635"
+    },
+    {
+      "id": "type-a-bathroom",
+      "kind": "image",
+      "files": 6,
+      "kb": 154,
+      "corner": "#a28d78"
+    },
+    {
+      "id": "type-a-entrance",
+      "kind": "image",
+      "files": 6,
+      "kb": 197,
+      "corner": "#a08a75"
+    },
+    {
+      "id": "type-a-terrace",
+      "kind": "image",
+      "files": 6,
+      "kb": 370,
+      "corner": "#d2deec"
+    }
+  ]
+}

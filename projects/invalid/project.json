@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "invalid",
+  "demo": true,
+  "branding": {
+    "name": "Invalid fixture"
+  },
+  "scenes": [],
+  "entryScene": "nowhere"
+}
