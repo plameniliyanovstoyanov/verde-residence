@@ -1,0 +1,61 @@
+{
+  "baseUrl": "http://127.0.0.1:5173/?lang=en",
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "firstViewMs": 516,
+  "timings": [
+    {
+      "key": "exteriorToPlan",
+      "ms": 670,
+      "kind": "zoom"
+    },
+    {
+      "key": "planToDollhouse",
+      "ms": 593,
+      "kind": "sequence"
+    },
+    {
+      "key": "apartmentToRoom",
+      "ms": 859,
+      "kind": "push"
+    },
+    {
+      "key": "roomToRoom",
+      "ms": 556,
+      "kind": "crossfade"
+    },
+    {
+      "key": "roomToRoom",
+      "ms": 541,
+      "kind": "crossfade"
+    },
+    {
+      "key": "roomToRoom",
+      "ms": 559,
+      "kind": "crossfade"
+    },
+    {
+      "key": "roomToRoom",
+      "ms": 542,
+      "kind": "crossfade"
+    },
+    {
+      "key": "roomToRoom",
+      "ms": 558,
+      "kind": "crossfade"
+    },
+    {
+      "key": "back",
+      "ms": 390,
+      "kind": "crossfade"
+    },
+    {
+      "key": "back",
+      "ms": 409,
+      "kind": "crossfade"
+    }
+  ],
+  "consoleErrors": []
+}

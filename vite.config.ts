@@ -2,6 +2,8 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+  // GitHub Pages project sites live under /<repo>/; local/dev and most hosts use /.
+  base: process.env.GITHUB_PAGES === "true" ? "/verde-residence/" : "/",
   plugins: [react()],
   server: {
     host: "127.0.0.1",
@@ -13,7 +15,6 @@ export default defineConfig({
   },
   build: {
     target: "es2022",
-    chunkSizeWarningLimit: 2500,
   },
   test: {
     environment: "node",

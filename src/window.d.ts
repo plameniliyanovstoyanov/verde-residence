@@ -1,14 +1,10 @@
-import type { ExperienceEvent, ExperienceState } from "./experience/machine";
+/// <reference types="vite/client" />
 
-declare global {
-  interface Window {
-    __VERDE__?: {
-      getState: () => ExperienceState & { stage: string; cutaway: boolean };
-      dispatch: (event: ExperienceEvent) => void;
-    };
-    __VERDE_DEBUG__?: { scene: import("three").Scene; camera: import("three").Camera; gl: import("three").WebGLRenderer };
-    __VERDE_STATS__?: { calls: number; triangles: number; fps: number | null; worstFrameMs?: number };
-  }
+interface ImportMetaEnv {
+  /** Optional CDN origin for built media, e.g. https://cdn.example.com/projects */
+  readonly VITE_MEDIA_BASE_URL?: string;
 }
 
-export {};
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}

@@ -1,10 +1,12 @@
-# VERDE Residence
+# VERDE Residence — cinematic sales experience
 
-Browser-based 3D property explorer for a fictional six-storey residence. The scene is a real-time WebGL2 world (Three.js), not the old image or box prototypes in `references/`.
+Configuration-driven **premium cinematic real estate** demo. The default journey is photorealistic architectural imagery, interactive facade selection, floor-plan / dollhouse presentation and guided room exploration — not a real-time WebGL building simulator.
 
-**Technical gate:** met for the controller, loading, navigation, day/night lighting, and a walk-in viewpoint on CC0 geometry.
+VERDE is the first demonstration project for a reusable PropTech experience engine. Customer projects are data under `public/projects/<id>/`.
 
-**Visual gate:** not met. The hero is a CC0 brick apartment block with a demonstration interior inscribed in its shell. It is not the limestone-and-timber concept in `references/visuals/`, and that concept is not an architectural model. See `docs/ASSET_HANDOFF.md`.
+**Functional gate:** exterior → apartment → rooms → back works without WebGL geometry; inventory, locales, day/evening and deep links are live.
+
+**Visual gate:** conceptual AI architectural visualisation, clearly labelled in the UI. Suitable as a commercial *demo* of the product shape; not a survey-grade CGI package for a real building.
 
 ## Run
 
@@ -22,35 +24,37 @@ npm run build
 npm run preview
 npm run test:e2e
 npm run validate:project -- verde
-npm run inspect:glb -- public/assets/models/apartment-block.glb
+npm run assets:build -- verde
+npm run capture:journey
 ```
 
-`npm test` uses `scripts/node20-preload.mjs` because Vitest 5's reporter calls `Map.groupBy`, which this machine's Node 20 does not provide. Node 22 or newer can run `vitest` directly. No `--legacy-peer-deps` and no `--force`.
+`npm test` uses `scripts/node20-preload.mjs` because Vitest 5's reporter calls `Map.groupBy`, which Node 20 on this machine does not provide. Node 22+ can run `vitest` directly.
 
-Assets are already in `public/assets/`. To fetch them again (CC0, from tevy.dev): `npm run assets:download`. That script expects the catalog JSON previously saved under the system temp `verde-audit` folder; the committed files are the source of truth for a normal checkout.
+## Journey
 
-## What you can do
+1. Opens on a completed residential exterior (day). No construction intro.
+2. Hover / focus facade apartments for refined highlights and tooltips (number, floor, rooms, m², price, status).
+3. Select a unit → short cinematic zoom into the Type A floor plan on an ivory studio stage.
+4. Toggle **Plan / 3D view** — sequence transition into the dollhouse cutaway.
+5. Enter a room from the dollhouse or plan → guided photoreal interiors with room nav and minimap.
+6. Day / evening variants on the exterior. Back / Escape / breadcrumbs reverse the stack. Hash deep links restore state.
 
-1. Intro builds the real exterior mesh in storey phases. Skip and Replay reset or finish those transforms.
-2. Orbit the block (full yaw, limited pitch and distance). Floors are raycast proxies and a keyboard/button list.
-3. Choosing a floor loads the interior set, then cuts the shell open on a horizontal plane and shows two apartment layouts.
-4. An apartment opens a dollhouse view with demo price, area, rooms and status. Sold units can be viewed and cannot be reserved.
-5. Enter moves the camera through open space into the unit at eye height. WASD / arrows, drag or pointer lock to look, Rapier collision plus a footprint clamp. Room buttons guide you. Back returns one level.
+Bulgarian is the default locale; **EN** switches copy. All inventory prices and statuses are demo data.
 
-The UI is Bulgarian by default. EN switches the dictionary in `src/ui/strings.ts`. Data is fictional.
-
-`?nowebgl=1` shows the no-WebGL message. `?project=invalid` and `?project=missing` show validation and missing-model errors.
-
-## Second development
+## Second project
 
 1. Copy `public/projects/verde` to `public/projects/my-building`.
-2. Put GLBs in `public/assets/models/` and point `models` in the manifest at them.
-3. Set storeys, plan numbers, interior model keys, and context placements. Inventory is a separate JSON file with the same `projectId`.
+2. Replace masters under `assets/source/` (or point `assets.*.source` elsewhere) and rebuild with `npm run assets:build -- my-building`.
+3. Edit `project.json` (branding, scenes, hotspots, transitions) and `inventory.json`.
 4. `npm run validate:project -- my-building`
 5. Open `http://127.0.0.1:5173/?project=my-building`
 
-Camera distances come from the measured bounds of the loaded building, not from a hardcoded VERDE size. Keep commercial fields (price, status) in the inventory, not on the meshes.
+See `docs/ASSET_PIPELINE.md` for production prompts, naming and formats. See `docs/ASSET_CONTRACT.md` for the data model.
 
 ## Stack
 
-Vite 8.4, React 19.3.1, TypeScript 7, Three 0.187, React Three Fiber 9.8.2, drei 10.7.9, Rapier 2.2, GSAP 3.15, Zustand 5.1, Zod 4.6, Vitest 5.1, Playwright 1.65. WebGL2 only. No backend, account, or runtime CDN. Draco is not requested from Google; KTX2 uses `public/assets/basis/`.
+Vite 8.4, React 19.3, TypeScript 7, GSAP 3.15, Zod 4.6, Vitest 5.1, Playwright 1.65, Sharp (media build). No Three.js / R3F / physics in the default path. Optional panorama WebGL is code-split and only loads when a `PANORAMA` scene is configured.
+
+## Evidence
+
+Desktop and mobile journey screenshots plus short WebM captures live in `docs/screenshots/`. Historical realtime-3D briefs are archived under `docs/history/`.
