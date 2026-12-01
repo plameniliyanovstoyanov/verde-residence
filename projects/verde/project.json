@@ -659,11 +659,10 @@
         "kind": "ai-generated",
         "tool": "Cursor GenerateImage",
         "basedOn": [
-          "type-c-plan",
           "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "Type C dollhouse conditioned on authoritative plan"
+        "note": "Type C dollhouse regenerated to match authoritative layout room functions (entrance/bathroom/study/bedrooms)."
       }
     },
     "type-c-living": {
@@ -1280,7 +1279,7 @@
     },
     "type-e-dollhouse": {
       "kind": "image",
-      "source": "assets/source/generated/verde-type-d-dollhouse.jpg",
+      "source": "assets/source/generated/verde-type-e-dollhouse.jpg",
       "width": 1280,
       "height": 720,
       "widths": [
@@ -1299,12 +1298,12 @@
       ],
       "provenance": {
         "kind": "ai-generated",
-        "tool": "Cursor GenerateImage / GenerateVideo",
+        "tool": "Cursor GenerateImage",
         "basedOn": [
-          "type-d-plan"
+          "layouts/type-e.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "Type D dollhouse (aliased as type-e-dollhouse)"
+        "note": "Dedicated Type E penthouse dollhouse matching layout rooms (was wrongly aliased to Type D)."
       }
     },
     "type-e-living": {
@@ -1693,13 +1692,14 @@
       ],
       "priority": "next",
       "provenance": {
-        "kind": "placeholder",
+        "kind": "ai-generated",
         "tool": "scripts/build-type-c-panoramas.mjs",
         "basedOn": [
+          "assets/source/generated/verde-type-c-living.jpg",
           "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+        "note": "Guided 360 node from room still + layout doorway yaw. Replace with true photoreal equirectangular masters when available."
       }
     },
     "type-c-pano-kitchen": {
@@ -1719,13 +1719,14 @@
       ],
       "priority": "lazy",
       "provenance": {
-        "kind": "placeholder",
+        "kind": "ai-generated",
         "tool": "scripts/build-type-c-panoramas.mjs",
         "basedOn": [
+          "assets/source/generated/verde-type-c-kitchen.jpg",
           "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+        "note": "Guided 360 node from room still + layout doorway yaw. Replace with true photoreal equirectangular masters when available."
       }
     },
     "type-c-pano-entrance": {
@@ -1745,13 +1746,14 @@
       ],
       "priority": "lazy",
       "provenance": {
-        "kind": "placeholder",
+        "kind": "ai-generated",
         "tool": "scripts/build-type-c-panoramas.mjs",
         "basedOn": [
+          "assets/source/generated/verde-type-c-entrance.jpg",
           "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+        "note": "Guided 360 node from room still + layout doorway yaw. Replace with true photoreal equirectangular masters when available."
       }
     },
     "type-c-pano-hall": {
@@ -1771,13 +1773,14 @@
       ],
       "priority": "lazy",
       "provenance": {
-        "kind": "placeholder",
+        "kind": "ai-generated",
         "tool": "scripts/build-type-c-panoramas.mjs",
         "basedOn": [
+          "assets/source/generated/panoramas/type-c/hall-flat.jpg",
           "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+        "note": "Guided 360 node from room still + layout doorway yaw. Replace with true photoreal equirectangular masters when available."
       }
     },
     "type-c-pano-bathroom": {
@@ -1797,13 +1800,14 @@
       ],
       "priority": "lazy",
       "provenance": {
-        "kind": "placeholder",
+        "kind": "ai-generated",
         "tool": "scripts/build-type-c-panoramas.mjs",
         "basedOn": [
+          "assets/source/generated/verde-type-c-bathroom.jpg",
           "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+        "note": "Guided 360 node from room still + layout doorway yaw. Replace with true photoreal equirectangular masters when available."
       }
     },
     "type-c-pano-study": {
@@ -1823,13 +1827,14 @@
       ],
       "priority": "lazy",
       "provenance": {
-        "kind": "placeholder",
+        "kind": "ai-generated",
         "tool": "scripts/build-type-c-panoramas.mjs",
         "basedOn": [
+          "assets/source/generated/verde-type-c-study.jpg",
           "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+        "note": "Guided 360 node from room still + layout doorway yaw. Replace with true photoreal equirectangular masters when available."
       }
     },
     "type-c-pano-bedroom": {
@@ -1849,13 +1854,14 @@
       ],
       "priority": "lazy",
       "provenance": {
-        "kind": "placeholder",
+        "kind": "ai-generated",
         "tool": "scripts/build-type-c-panoramas.mjs",
         "basedOn": [
+          "assets/source/generated/verde-type-c-bedroom.jpg",
           "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+        "note": "Guided 360 node from room still + layout doorway yaw. Replace with true photoreal equirectangular masters when available."
       }
     },
     "type-c-pano-bedroom-2": {
@@ -1875,13 +1881,14 @@
       ],
       "priority": "lazy",
       "provenance": {
-        "kind": "placeholder",
+        "kind": "ai-generated",
         "tool": "scripts/build-type-c-panoramas.mjs",
         "basedOn": [
+          "assets/source/generated/verde-type-c-bedroom-2.jpg",
           "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+        "note": "Guided 360 node from room still + layout doorway yaw. Replace with true photoreal equirectangular masters when available."
       }
     },
     "type-c-pano-bedroom-3": {
@@ -1901,13 +1908,14 @@
       ],
       "priority": "lazy",
       "provenance": {
-        "kind": "placeholder",
+        "kind": "ai-generated",
         "tool": "scripts/build-type-c-panoramas.mjs",
         "basedOn": [
+          "assets/source/generated/verde-type-c-bedroom-3.jpg",
           "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+        "note": "Guided 360 node from room still + layout doorway yaw. Replace with true photoreal equirectangular masters when available."
       }
     },
     "type-c-pano-balcony": {
@@ -1927,13 +1935,14 @@
       ],
       "priority": "lazy",
       "provenance": {
-        "kind": "placeholder",
+        "kind": "ai-generated",
         "tool": "scripts/build-type-c-panoramas.mjs",
         "basedOn": [
+          "assets/source/generated/verde-type-c-terrace.jpg",
           "layouts/type-c.json"
         ],
         "license": "Generated for this project; see assets/ATTRIBUTION.md",
-        "note": "PLACEHOLDER equirectangular — not photoreal. Must be replaced with approved Type C room panorama before commercial use."
+        "note": "Guided 360 node from room still + layout doorway yaw. Replace with true photoreal equirectangular masters when available."
       }
     },
     "type-c-hall": {
@@ -4031,83 +4040,90 @@
       "apartmentType": "type-c",
       "asset": "type-c-dollhouse",
       "region": [
-        0.12,
-        0.06,
-        0.88,
-        0.94
+        0.04,
+        0.03,
+        0.96,
+        0.97
       ],
       "rooms": [
         {
           "roomId": "kitchen",
           "anchor": [
             0.28,
-            0.22
-          ]
-        },
-        {
-          "roomId": "living",
-          "anchor": [
-            0.3,
-            0.55
+            0.2
           ]
         },
         {
           "roomId": "entrance",
           "anchor": [
-            0.52,
-            0.22
+            0.48,
+            0.18
           ]
         },
         {
           "roomId": "bathroom",
           "anchor": [
-            0.62,
-            0.22
+            0.58,
+            0.18
           ]
         },
         {
           "roomId": "study",
           "anchor": [
             0.78,
-            0.22
-          ]
-        },
-        {
-          "roomId": "bedroom",
-          "anchor": [
-            0.55,
-            0.55
-          ]
-        },
-        {
-          "roomId": "bedroom-2",
-          "anchor": [
-            0.78,
-            0.55
-          ]
-        },
-        {
-          "roomId": "bedroom-3",
-          "anchor": [
-            0.68,
-            0.72
-          ]
-        },
-        {
-          "roomId": "balcony",
-          "anchor": [
-            0.3,
-            0.84
+            0.2
           ]
         },
         {
           "roomId": "hall",
           "anchor": [
-            0.62,
-            0.38
+            0.58,
+            0.36
+          ]
+        },
+        {
+          "roomId": "living",
+          "anchor": [
+            0.28,
+            0.52
+          ]
+        },
+        {
+          "roomId": "bedroom",
+          "anchor": [
+            0.58,
+            0.52
+          ]
+        },
+        {
+          "roomId": "bedroom-2",
+          "anchor": [
+            0.8,
+            0.52
+          ]
+        },
+        {
+          "roomId": "bedroom-3",
+          "anchor": [
+            0.76,
+            0.82
+          ]
+        },
+        {
+          "roomId": "balcony",
+          "anchor": [
+            0.34,
+            0.88
           ]
         }
-      ]
+      ],
+      "layoutFrame": [
+        0.055,
+        0.045,
+        0.945,
+        0.955
+      ],
+      "fit": "contain"
     },
     {
       "id": "type-c-living",
@@ -4409,76 +4425,83 @@
       "apartmentType": "type-e",
       "asset": "type-e-dollhouse",
       "region": [
-        0.16,
+        0.04,
         0.02,
-        0.85,
-        0.95
+        0.96,
+        0.98
       ],
       "rooms": [
-        {
-          "roomId": "living",
-          "anchor": [
-            0.32,
-            0.55
-          ]
-        },
         {
           "roomId": "kitchen",
           "anchor": [
             0.22,
-            0.25
+            0.18
           ]
         },
         {
           "roomId": "dining",
           "anchor": [
             0.4,
-            0.25
+            0.22
           ]
         },
         {
           "roomId": "entrance",
           "anchor": [
-            0.58,
-            0.25
+            0.52,
+            0.18
           ]
         },
         {
           "roomId": "bathroom",
           "anchor": [
-            0.72,
-            0.2
+            0.68,
+            0.15
           ]
         },
         {
           "roomId": "bathroom-2",
           "anchor": [
-            0.88,
-            0.2
+            0.82,
+            0.15
           ]
         },
         {
           "roomId": "bedroom",
           "anchor": [
             0.78,
-            0.48
+            0.42
           ]
         },
         {
           "roomId": "bedroom-2",
           "anchor": [
-            0.62,
-            0.78
+            0.72,
+            0.62
+          ]
+        },
+        {
+          "roomId": "living",
+          "anchor": [
+            0.32,
+            0.5
           ]
         },
         {
           "roomId": "balcony",
           "anchor": [
-            0.45,
-            0.86
+            0.4,
+            0.84
           ]
         }
-      ]
+      ],
+      "layoutFrame": [
+        0.06,
+        0.04,
+        0.94,
+        0.96
+      ],
+      "fit": "contain"
     },
     {
       "id": "type-e-living",
@@ -4738,21 +4761,10 @@
       "initialPitchDeg": 0,
       "hotspots": [
         {
-          "id": "living-kitchen",
-          "to": "kitchen",
-          "kind": "passage",
-          "yawDeg": -10,
-          "pitchDeg": -2,
-          "label": {
-            "en": "Kitchen",
-            "bg": "Кухня"
-          }
-        },
-        {
-          "id": "living-hall",
+          "id": "hall-living:living>hall",
           "to": "hall",
           "kind": "passage",
-          "yawDeg": 75,
+          "yawDeg": 55.1,
           "pitchDeg": -2,
           "label": {
             "en": "Corridor",
@@ -4760,10 +4772,10 @@
           }
         },
         {
-          "id": "living-bed3",
+          "id": "bed3-door:living>bedroom-3",
           "to": "bedroom-3",
           "kind": "door",
-          "yawDeg": 110,
+          "yawDeg": 123.7,
           "pitchDeg": -2,
           "label": {
             "en": "Bedroom 3",
@@ -4771,14 +4783,25 @@
           }
         },
         {
-          "id": "living-terrace",
+          "id": "slider:living>balcony",
           "to": "balcony",
           "kind": "terrace",
-          "yawDeg": 175,
-          "pitchDeg": -4,
+          "yawDeg": -176,
+          "pitchDeg": -2,
           "label": {
             "en": "Terrace",
             "bg": "Тераса"
+          }
+        },
+        {
+          "id": "open:living>kitchen",
+          "to": "kitchen",
+          "kind": "passage",
+          "yawDeg": 0,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Kitchen",
+            "bg": "Кухня"
           }
         }
       ]
@@ -4793,10 +4816,10 @@
       "initialPitchDeg": 0,
       "hotspots": [
         {
-          "id": "kitchen-living",
+          "id": "open:kitchen>living",
           "to": "living",
           "kind": "passage",
-          "yawDeg": 170,
+          "yawDeg": 180,
           "pitchDeg": -2,
           "label": {
             "en": "Living",
@@ -4815,10 +4838,10 @@
       "initialPitchDeg": 0,
       "hotspots": [
         {
-          "id": "entrance-hall",
+          "id": "entry-hall:entrance>hall",
           "to": "hall",
           "kind": "passage",
-          "yawDeg": 175,
+          "yawDeg": 180,
           "pitchDeg": -2,
           "label": {
             "en": "Corridor",
@@ -4826,10 +4849,10 @@
           }
         },
         {
-          "id": "entrance-bath",
+          "id": "bath-door:entrance>bathroom",
           "to": "bathroom",
           "kind": "door",
-          "yawDeg": 55,
+          "yawDeg": 79.7,
           "pitchDeg": -2,
           "label": {
             "en": "Bathroom",
@@ -4837,10 +4860,10 @@
           }
         },
         {
-          "id": "entrance-study",
+          "id": "study-door:entrance>study",
           "to": "study",
           "kind": "door",
-          "yawDeg": 95,
+          "yawDeg": 86.9,
           "pitchDeg": -2,
           "label": {
             "en": "Study",
@@ -4859,21 +4882,10 @@
       "initialPitchDeg": 0,
       "hotspots": [
         {
-          "id": "hall-living",
-          "to": "living",
-          "kind": "passage",
-          "yawDeg": -95,
-          "pitchDeg": -2,
-          "label": {
-            "en": "Living",
-            "bg": "Дневна"
-          }
-        },
-        {
-          "id": "hall-entrance",
+          "id": "entry-hall:hall>entrance",
           "to": "entrance",
           "kind": "passage",
-          "yawDeg": -5,
+          "yawDeg": -79,
           "pitchDeg": -2,
           "label": {
             "en": "Entrance",
@@ -4881,10 +4893,21 @@
           }
         },
         {
-          "id": "hall-bed1",
+          "id": "hall-living:hall>living",
+          "to": "living",
+          "kind": "passage",
+          "yawDeg": -88.5,
+          "pitchDeg": -2,
+          "label": {
+            "en": "Living",
+            "bg": "Дневна"
+          }
+        },
+        {
+          "id": "bed1-door:hall>bedroom",
           "to": "bedroom",
           "kind": "door",
-          "yawDeg": 40,
+          "yawDeg": -106.6,
           "pitchDeg": -2,
           "label": {
             "en": "Bedroom 1",
@@ -4892,10 +4915,10 @@
           }
         },
         {
-          "id": "hall-bed2",
+          "id": "bed2-door:hall>bedroom-2",
           "to": "bedroom-2",
           "kind": "door",
-          "yawDeg": 95,
+          "yawDeg": 111.8,
           "pitchDeg": -2,
           "label": {
             "en": "Bedroom 2",
@@ -4914,10 +4937,10 @@
       "initialPitchDeg": 0,
       "hotspots": [
         {
-          "id": "bath-entrance",
+          "id": "bath-door:bathroom>entrance",
           "to": "entrance",
           "kind": "door",
-          "yawDeg": -120,
+          "yawDeg": -80.9,
           "pitchDeg": -2,
           "label": {
             "en": "Entrance",
@@ -4936,10 +4959,10 @@
       "initialPitchDeg": 0,
       "hotspots": [
         {
-          "id": "study-entrance",
+          "id": "study-door:study>entrance",
           "to": "entrance",
           "kind": "door",
-          "yawDeg": -140,
+          "yawDeg": -82.3,
           "pitchDeg": -2,
           "label": {
             "en": "Entrance",
@@ -4958,10 +4981,10 @@
       "initialPitchDeg": 0,
       "hotspots": [
         {
-          "id": "bed1-hall",
+          "id": "bed1-door:bedroom>hall",
           "to": "hall",
           "kind": "door",
-          "yawDeg": -150,
+          "yawDeg": -9.5,
           "pitchDeg": -2,
           "label": {
             "en": "Corridor",
@@ -4980,10 +5003,10 @@
       "initialPitchDeg": 0,
       "hotspots": [
         {
-          "id": "bed2-hall",
+          "id": "bed2-door:bedroom-2>hall",
           "to": "hall",
           "kind": "door",
-          "yawDeg": -160,
+          "yawDeg": -12.2,
           "pitchDeg": -2,
           "label": {
             "en": "Corridor",
@@ -5002,10 +5025,10 @@
       "initialPitchDeg": 0,
       "hotspots": [
         {
-          "id": "bed3-living",
+          "id": "bed3-door:bedroom-3>living",
           "to": "living",
           "kind": "door",
-          "yawDeg": -90,
+          "yawDeg": -86.7,
           "pitchDeg": -2,
           "label": {
             "en": "Living",
@@ -5024,10 +5047,10 @@
       "initialPitchDeg": 0,
       "hotspots": [
         {
-          "id": "terrace-living",
+          "id": "slider:balcony>living",
           "to": "living",
           "kind": "terrace",
-          "yawDeg": 0,
+          "yawDeg": -58.9,
           "pitchDeg": -2,
           "label": {
             "en": "Living",
